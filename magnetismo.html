@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magnetismo | Física 5° Año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="page.css"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    :root {
+      --page-accent: #06d6a0;
+      --hero-bg-dark:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(6,214,160,.32) 0%, transparent 68%),
+        linear-gradient(180deg, #010810 0%, #001a12 55%, #010810 100%);
+      --hero-bg-light:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(6,214,160,.22) 0%, transparent 68%),
+        linear-gradient(180deg, #e6faf5 0%, #c4f3e6 55%, #e6faf5 100%);
+    }
+  </style>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span id="themeLabel">Claro</span>
+</button>
+
+<nav class="topnav">
+  <a class="nav-home" href="index.html">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    Inicio
+  </a>
+  <div class="nav-links">
+    <a href="vectores.html">Vectores</a>
+    <a href="electricidad.html">Electricidad</a>
+    <a href="magnetismo.html" class="active">Magnetismo</a>
+    <a href="circuitos.html">Circuitos</a>
+    <a href="electromagnetismo.html">Electromag.</a>
+    <a href="optica.html">Óptica</a>
+  </div>
+  <button class="nav-hamburger">&#9776;</button>
+</nav>
+<div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span> Eje 2 — Magnetismo</div>
+
+<header class="page-hero" style="--page-accent:#06d6a0;">
+  <div class="page-eje" style="color:#06d6a0;border-color:#06d6a0;">Eje 2 — Magnetismo y Campo Magnético</div>
+  <h1 class="page-title" style="filter:drop-shadow(0 0 20px rgba(6,214,160,0.4));">Magnetismo</h1>
+  <p class="page-intro">
+    Los fenómenos magnéticos fascinaron a los humanos desde la antigüedad. Hoy sabemos que el magnetismo y
+    la electricidad son dos aspectos de una misma fuerza fundamental: el electromagnetismo.
+  </p>
+</header>
+
+<main class="content">
+
+  <!-- 1. FUNDAMENTOS -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Fundamentos del Magnetismo</h2>
+    <p>Los imanes tienen siempre dos polos: <strong>Norte (N)</strong> y <strong>Sur (S)</strong>.
+    Polos iguales se repelen, polos opuestos se atraen. A diferencia de las cargas eléctricas,
+    no existen <em>monopolos magnéticos</em> aislados: si cortas un imán, obtenés dos imanes.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(6,214,160,0.3);">
+        <div class="concept-icon" style="background:rgba(6,214,160,0.1);">🧲</div>
+        <h4>Imanes permanentes</h4>
+        <p>Materiales como el hierro, níquel y cobalto pueden magnetizarse permanentemente.
+        Los dominios magnéticos se alinean en la misma dirección.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(6,214,160,0.3);">
+        <div class="concept-icon" style="background:rgba(6,214,160,0.1);">🔌</div>
+        <h4>Electroimanes</h4>
+        <p>Una corriente eléctrica genera un campo magnético a su alrededor (Oersted, 1820).
+        Un solenoide con núcleo de hierro se convierte en un imán cuando circula corriente.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(6,214,160,0.3);">
+        <div class="concept-icon" style="background:rgba(6,214,160,0.1);">🌍</div>
+        <h4>Magnetosfera terrestre</h4>
+        <p>La Tierra actúa como un enorme imán. Su campo magnético desvía el viento solar
+        y protege la vida en la superficie.</p>
+      </div>
+    </div>
+
+    <div class="note-box" style="border-color:#06d6a0;">
+      <strong>Unidades:</strong> El campo magnético $\vec{B}$ se mide en <strong>Tesla (T)</strong>.
+      $1\,\text{T} = 1\,\text{kg/(A·s}^2\text{)} = 1\,\text{V·s/m}^2$.
+      El campo magnético terrestre en superficie es aproximadamente $5\times10^{-5}\,\text{T} = 50\,\mu\text{T}$.
+    </div>
+  </section>
+
+  <!-- 2. VECTOR B -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">El Vector Campo Magnético $\vec{B}$</h2>
+    <p>El campo magnético es un <strong>campo vectorial</strong>: en cada punto del espacio tiene módulo,
+    dirección y sentido. Se representa con líneas de campo que:</p>
+    <ul>
+      <li>Son cerradas (nunca comienzan ni terminan en un punto).</li>
+      <li>Salen del polo Norte y entran por el polo Sur (fuera del imán).</li>
+      <li>Dentro del imán van de Sur a Norte.</li>
+      <li>Son más densas donde el campo es más intenso.</li>
+    </ul>
+
+    <div class="svg-figure" style="padding:1rem;">
+      <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="bArr" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto">
+            <path d="M0,0 L0,5 L7,2.5 z" fill="#06d6a0"/>
+          </marker>
+        </defs>
+        <!-- Bar magnet -->
+        <rect x="220" y="95" width="75" height="40" rx="6" fill="#c0392b" opacity="0.85"/>
+        <rect x="295" y="95" width="75" height="40" rx="6" fill="#2980b9" opacity="0.85"/>
+        <text x="257" y="120" text-anchor="middle" fill="white" font-size="18" font-weight="bold" font-family="Rajdhani">N</text>
+        <text x="332" y="120" text-anchor="middle" fill="white" font-size="18" font-weight="bold" font-family="Rajdhani">S</text>
+
+        <!-- Field lines — pulsing opacity animation -->
+        <g fill="none" stroke="#06d6a0" stroke-width="1.5" opacity="0.8"
+           style="animation: svg-pulse 2.8s ease-in-out infinite">
+          <!-- Over top -->
+          <path d="M 257,95 Q 257,55 295,50 Q 333,55 333,95" marker-end="url(#bArr)"/>
+          <path d="M 257,95 Q 200,20 140,60 Q 100,95 140,130 Q 200,165 257,135" marker-end="url(#bArr)"/>
+          <path d="M 257,95 Q 180,0 80,50 Q 40,90 80,140 Q 150,185 257,135"/>
+          <!-- Bottom -->
+          <path d="M 257,135 Q 257,165 295,170 Q 333,165 333,135" marker-end="url(#bArr)"/>
+          <path d="M 333,95 Q 390,20 450,60 Q 490,95 450,130 Q 390,165 333,135" marker-end="url(#bArr)"/>
+          <path d="M 333,95 Q 420,5 510,50 Q 550,90 510,140 Q 440,180 333,135"/>
+          <!-- Inside (implied) -->
+          <line x1="295" y1="115" x2="258" y2="115" stroke="#06d6a0" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
+        <!-- Animated field flow: dashed overlay that scrolls -->
+        <g fill="none" stroke="#06d6a0" stroke-width="1" opacity="0.45"
+           stroke-dasharray="8,12">
+          <path d="M 257,95 Q 257,55 295,50 Q 333,55 333,95"
+                style="stroke-dashoffset:0;animation:svg-dash-flow 3s linear infinite"/>
+          <path d="M 257,95 Q 200,20 140,60 Q 100,95 140,130 Q 200,165 257,135"
+                style="stroke-dashoffset:0;animation:svg-dash-flow 4s linear infinite"/>
+          <path d="M 333,95 Q 390,20 450,60 Q 490,95 450,130 Q 390,165 333,135"
+                style="stroke-dashoffset:0;animation:svg-dash-flow 4s linear .5s infinite"/>
+        </g>
+
+        <!-- B vector at point -->
+        <circle cx="160" cy="80" r="3" fill="#ffffff"/>
+        <line x1="160" y1="80" x2="140" y2="62" stroke="#ffffff" stroke-width="2" marker-end="url(#bArr)"/>
+        <text x="128" y="57" fill="white" font-size="12" font-family="Rajdhani">B⃗</text>
+
+        <text x="295" y="200" text-anchor="middle" fill="rgba(6,214,160,0.6)" font-size="12" font-family="Rajdhani">Las líneas de B⃗ son siempre cerradas</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 4 — Líneas de campo magnético de un imán de barra</p>
+  </section>
+
+  <!-- 3. FUERZA SOBRE CARGA -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Fuerza de Lorentz</h2>
+    <p>Una carga $q$ que se mueve con velocidad $\vec{v}$ en un campo magnético $\vec{B}$ experimenta
+    una fuerza perpendicular tanto a $\vec{v}$ como a $\vec{B}$.</p>
+
+    <div class="formula-box" style="border-color:#06d6a0;">
+      <div class="formula-label" style="color:#06d6a0;">Fuerza magnética sobre una carga</div>
+      $$\vec{F}_B = q\,\vec{v} \times \vec{B}$$
+      $$|\vec{F}_B| = |q|\,v\,B\,\text{sen}\,\theta$$
+      <div class="formula-desc">
+        $\theta$ es el ángulo entre $\vec{v}$ y $\vec{B}$.
+        Si la carga se mueve paralela a $\vec{B}$ ($\theta=0°$): $F_B = 0$.
+        Si se mueve perpendicular ($\theta=90°$): $F_B$ es máxima.
+        La fuerza magnética <strong>no realiza trabajo</strong> (es siempre perpendicular al movimiento).
+      </div>
+    </div>
+
+    <div class="note-box" style="border-color:#06d6a0;">
+      <strong>Regla de la mano derecha:</strong> Apuntá los dedos en dirección de $\vec{v}$,
+      curválos hacia $\vec{B}$. El pulgar señala la dirección de $\vec{F}$ para cargas positivas.
+      Para cargas negativas, la fuerza es opuesta.
+    </div>
+
+    <h3>Movimiento circular en campo magnético uniforme</h3>
+    <p>Cuando $\vec{v} \perp \vec{B}$, la fuerza magnética actúa como fuerza centrípeta,
+    produciendo movimiento circular uniforme:</p>
+
+    <div class="formula-box" style="border-color:#06d6a0;">
+      <div class="formula-label" style="color:#06d6a0;">Radio de la trayectoria circular</div>
+      $$qvB = \frac{mv^2}{r} \quad \Rightarrow \quad r = \frac{mv}{qB}$$
+      <br/>
+      $$\text{Período: } T = \frac{2\pi m}{qB} \qquad \text{(independiente de } v\text{)}$$
+      <div class="formula-desc">
+        Este principio es la base de los <strong>ciclotrón</strong> y los espectrómetros de masas.
+        Nótese que el período no depende de la velocidad del la partícula.
+      </div>
+    </div>
+
+    <div class="svg-figure" style="padding:1rem;">
+      <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="cArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#06d6a0"/>
+          </marker>
+          <marker id="vArrW" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="white"/>
+          </marker>
+          <marker id="fArrY" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#ffd166"/>
+          </marker>
+        </defs>
+
+        <!-- B field dots (into page: dots = out of page) -->
+        <g fill="#06d6a0" opacity="0.3">
+          <circle cx="30"  cy="30"  r="2.5"/><circle cx="80"  cy="30"  r="2.5"/>
+          <circle cx="130" cy="30"  r="2.5"/><circle cx="180" cy="30"  r="2.5"/>
+          <circle cx="30"  cy="80"  r="2.5"/><circle cx="80"  cy="80"  r="2.5"/>
+          <circle cx="130" cy="80"  r="2.5"/><circle cx="180" cy="80"  r="2.5"/>
+          <circle cx="30"  cy="130" r="2.5"/><circle cx="80"  cy="130" r="2.5"/>
+          <circle cx="130" cy="130" r="2.5"/><circle cx="180" cy="130" r="2.5"/>
+          <circle cx="30"  cy="175" r="2.5"/><circle cx="80"  cy="175" r="2.5"/>
+          <circle cx="130" cy="175" r="2.5"/><circle cx="180" cy="175" r="2.5"/>
+        </g>
+        <!-- Crosses (B into page) -->
+        <g stroke="#06d6a0" stroke-width="1.5" opacity="0.5">
+          <line x1="56" y1="55" x2="68" y2="67"/><line x1="68" y1="55" x2="56" y2="67"/>
+          <line x1="106" y1="55" x2="118" y2="67"/><line x1="118" y1="55" x2="106" y2="67"/>
+          <line x1="56" y1="105" x2="68" y2="117"/><line x1="68" y1="105" x2="56" y2="117"/>
+          <line x1="106" y1="155" x2="118" y2="167"/><line x1="118" y1="155" x2="106" y2="167"/>
+        </g>
+        <text x="90" y="195" fill="#06d6a0" font-size="11" font-family="Rajdhani" opacity="0.7">B⃗ entrando a la página</text>
+
+        <!-- Circular path -->
+        <circle cx="270" cy="110" r="70" fill="none" stroke="#06d6a0" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+
+        <!-- Particle — orbits the circle using animateMotion -->
+        <g id="orbit-particle">
+          <circle r="8" fill="#ff9f1c">
+            <animateMotion dur="4s" repeatCount="indefinite"
+              path="M 270,40 A 70,70 0 1 1 269.99,40"/>
+          </circle>
+          <text text-anchor="middle" dominant-baseline="middle" fill="white" font-size="9" font-weight="bold">+q
+            <animateMotion dur="4s" repeatCount="indefinite"
+              path="M 270,40 A 70,70 0 1 1 269.99,40"/>
+          </text>
+        </g>
+
+        <!-- v arrow (static, at initial position) -->
+        <line x1="270" y1="40" x2="320" y2="40" stroke="white" stroke-width="2.5" marker-end="url(#vArrW)" opacity="0.5"/>
+        <text x="335" y="37" fill="white" font-size="12" font-family="Rajdhani" opacity="0.5">v⃗</text>
+
+        <!-- F arrow (toward center) — shown at top -->
+        <line x1="270" y1="40" x2="270" y2="80" stroke="#ffd166" stroke-width="2.5" marker-end="url(#fArrY)" opacity="0.5"/>
+        <text x="276" y="65" fill="#ffd166" font-size="12" font-family="Rajdhani" opacity="0.5">F⃗B</text>
+
+        <!-- r label -->
+        <line x1="270" y1="110" x2="270" y2="44" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="276" y="80" fill="rgba(255,255,255,0.5)" font-size="11" font-family="Rajdhani">r</text>
+
+        <text x="270" y="192" text-anchor="middle" fill="rgba(6,214,160,0.6)" font-size="11" font-family="Rajdhani">r = mv / (qB)</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 5 — Movimiento circular de una carga en campo magnético uniforme</p>
+  </section>
+
+  <!-- 4. FUERZA SOBRE CONDUCTOR -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Fuerza sobre un Conductor con Corriente</h2>
+    <p>Un conductor recorrido por corriente en un campo magnético experimenta una fuerza.
+    Este es el principio del motor eléctrico.</p>
+
+    <div class="formula-box" style="border-color:#06d6a0;">
+      <div class="formula-label" style="color:#06d6a0;">Fuerza sobre conductor recto</div>
+      $$\vec{F} = I\,\vec{L} \times \vec{B} \qquad |\vec{F}| = I\,L\,B\,\text{sen}\,\theta$$
+      <div class="formula-desc">
+        $I$ = corriente en Amperes, $L$ = longitud del conductor en el campo, $B$ = módulo del campo.
+        La dirección de $\vec{L}$ coincide con el sentido de la corriente.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LEY DE BIOT-SAVART -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Ley de Biot y Savart</h2>
+    <p>Permite calcular el campo magnético generado por un conductor con corriente.</p>
+
+    <div class="formula-box" style="border-color:#06d6a0;">
+      <div class="formula-label" style="color:#06d6a0;">Ley de Biot-Savart</div>
+      $$d\vec{B} = \frac{\mu_0}{4\pi}\,\frac{I\,d\vec{l}\times\hat{r}}{r^2}$$
+      <br/>
+      <strong>Casos particulares:</strong><br/><br/>
+      $$\text{Conductor infinito: } B = \frac{\mu_0 I}{2\pi r}$$
+      <br/>
+      $$\text{Solenoide: } B = \mu_0 n I \quad (n = N/L = \text{vueltas por metro})$$
+      <div class="formula-desc">
+        $\mu_0 = 4\pi\times10^{-7}\,\text{T·m/A}$ es la permeabilidad magnética del vacío.
+        La regla del tornillo (o mano derecha) da la dirección de $\vec{B}$ alrededor del conductor.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Ejemplo</div>
+      <p>Un cable largo y recto conduce $I = 5\,\text{A}$. ¿Cuánto vale $B$ a $r = 10\,\text{cm}$ del cable?</p>
+      <p>$B = \dfrac{\mu_0 I}{2\pi r} = \dfrac{4\pi\times10^{-7}\cdot 5}{2\pi\cdot 0{,}1} = \dfrac{2\times10^{-6}}{0{,}1} = \mathbf{2\times10^{-5}\,\text{T}} = 20\,\mu\text{T}$</p>
+    </div>
+  </section>
+
+  <!-- 6. MAGNETOSFERA -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Magnetosfera Terrestre</h2>
+    <p>La Tierra genera un campo magnético parecido al de un gran imán de barra inclinado ~11° respecto
+    al eje de rotación. El polo magnético Norte está cerca del geográfico Sur y viceversa.</p>
+
+    <div class="svg-figure" style="padding:1.5rem;">
+      <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="earthGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1a7bbf" stop-opacity="0.9"/>
+            <stop offset="60%" stop-color="#0a3554" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#010810" stop-opacity="0.9"/>
+          </radialGradient>
+          <marker id="msArr" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto">
+            <path d="M0,0 L0,5 L7,2.5 z" fill="#06d6a0"/>
+          </marker>
+        </defs>
+
+        <!-- Magnetosphere region -->
+        <ellipse cx="250" cy="120" rx="200" ry="100" fill="none" stroke="rgba(6,214,160,0.15)" stroke-width="1" stroke-dasharray="6,4"/>
+        <ellipse cx="250" cy="120" rx="150" ry="75"  fill="none" stroke="rgba(6,214,160,0.2)"  stroke-width="1" stroke-dasharray="6,4"/>
+
+        <!-- Field lines -->
+        <g fill="none" stroke="#06d6a0" stroke-width="1.3" opacity="0.6">
+          <path d="M 250,72 Q 250,20 250,20 Q 250,20 250,168" marker-end="url(#msArr)"/>
+          <path d="M 210,80 Q 100,50 80,120 Q 100,190 210,160" marker-end="url(#msArr)"/>
+          <path d="M 290,80 Q 400,50 420,120 Q 400,190 290,160" marker-end="url(#msArr)"/>
+          <path d="M 215,82 Q 130,25 60,120 Q 130,215 215,158" marker-end="url(#msArr)"/>
+          <path d="M 285,82 Q 370,25 440,120 Q 370,215 285,158"/>
+        </g>
+
+        <!-- Earth -->
+        <circle cx="250" cy="120" r="52" fill="url(#earthGrad)" stroke="rgba(77,217,255,0.4)" stroke-width="1.5"/>
+        <!-- Continents hint -->
+        <ellipse cx="240" cy="105" rx="18" ry="12" fill="rgba(6,214,160,0.3)" transform="rotate(-20,240,105)"/>
+        <ellipse cx="265" cy="125" rx="12" ry="18" fill="rgba(6,214,160,0.25)" transform="rotate(10,265,125)"/>
+
+        <!-- Axis -->
+        <line x1="250" y1="65" x2="250" y2="175" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Magnetic axis tilted -->
+        <line x1="235" y1="70" x2="265" y2="170" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.6"/>
+
+        <!-- Labels -->
+        <text x="250" y="52" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11" font-family="Rajdhani">Polo N geográfico</text>
+        <text x="250" y="196" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11" font-family="Rajdhani">Polo S geográfico</text>
+
+        <!-- Aurora zones -->
+        <text x="80" y="30" fill="rgba(6,214,160,0.7)" font-size="10" font-family="Rajdhani">Aurora boreal</text>
+        <text x="60" y="220" fill="rgba(6,214,160,0.7)" font-size="10" font-family="Rajdhani">Aurora austral</text>
+
+        <!-- Solar wind — animated dashes moving right -->
+        <g stroke="#ffd166" stroke-width="1.5" fill="none"
+           stroke-dasharray="12,10"
+           style="animation: svg-dash-flow 1.5s linear infinite">
+          <line x1="10" y1="80"  x2="60" y2="80"  marker-end="url(#msArr)" opacity="0.7"/>
+          <line x1="10" y1="110" x2="60" y2="110" marker-end="url(#msArr)" opacity="0.7"/>
+          <line x1="10" y1="140" x2="60" y2="140" marker-end="url(#msArr)" opacity="0.7"/>
+        </g>
+        <!-- Magnetosphere field lines pulsing -->
+        <ellipse cx="250" cy="120" rx="200" ry="100" fill="none" stroke="rgba(6,214,160,0.2)" stroke-width="1" stroke-dasharray="6,4"
+                 style="animation: svg-scale-pulse 4s ease-in-out infinite; transform-origin:250px 120px"/>
+        <text x="5" y="60" fill="#ffd166" font-size="10" font-family="Rajdhani" opacity="0.7">Viento solar</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 6 — Magnetosfera terrestre y campo magnético</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">☀️</div>
+        <h4>Protección solar</h4>
+        <p>El campo magnético terrestre desvía las partículas cargadas del viento solar,
+        protegiendo la atmósfera de la erosión y la vida de la radiación.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🌌</div>
+        <h4>Auroras polares</h4>
+        <p>Cuando partículas cargadas del viento solar penetran por los polos,
+        colisionan con la atmósfera produciendo las espectaculares auroras boreales y australes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PROPIEDADES MAGNÉTICAS -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Propiedades Magnéticas de la Materia</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Tipo</th><th>Comportamiento</th><th>Permeabilidad $\mu_r$</th><th>Ejemplos</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:#4dd9ff;"><strong>Diamagnético</strong></td>
+          <td>Se opone débilmente al campo externo; es repelido</td>
+          <td>$\mu_r < 1$ (ligeramente)</td>
+          <td>Bismuto, cobre, agua, grafito</td>
+        </tr>
+        <tr>
+          <td style="color:#06d6a0;"><strong>Paramagnético</strong></td>
+          <td>Se alinea débilmente con el campo externo; es atraído</td>
+          <td>$\mu_r > 1$ (ligeramente)</td>
+          <td>Aluminio, platino, oxígeno</td>
+        </tr>
+        <tr>
+          <td style="color:#ffd166;"><strong>Ferromagnético</strong></td>
+          <td>Se alinea fuertemente; retiene magnetización (histéresis)</td>
+          <td>$\mu_r \gg 1$ (miles)</td>
+          <td>Hierro, níquel, cobalto</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box" style="border-color:#06d6a0;">
+      <strong>Dominios de Weiss:</strong> En materiales ferromagnéticos, los átomos forman
+      regiones microscópicas llamadas dominios donde todos los momentos magnéticos están alineados.
+      Cuando se aplica un campo externo, los dominios se alinean dando lugar a la magnetización macroscópica.
+    </div>
+  </section>
+
+  <!-- ACTIVIDADES -->
+  <section class="section-block fade-in">
+    <h2 style="color:#06d6a0;border-color:rgba(6,214,160,0.2);">Actividades</h2>
+    <div class="activity-box" style="border-color:rgba(6,214,160,0.3);">
+      <div class="act-label">Práctica y Desafíos</div>
+      <ol>
+        <li>Un electrón se mueve a $v = 3\times10^6\,\text{m/s}$ perpendicularmente a un campo
+        $B = 0{,}5\,\text{T}$. Calcular: a) la fuerza magnética, b) el radio de su trayectoria circular.</li>
+        <li>Un conductor de $L=20\,\text{cm}$ conduce $I=3\,\text{A}$ y está en un campo $B=0{,}4\,\text{T}$,
+        perpendicular al conductor. Calcular la fuerza magnética sobre él.</li>
+        <li>¿Por qué la fuerza magnética no realiza trabajo sobre una carga en movimiento?
+        Justificá conceptualmente y con la ecuación $W=\vec{F}\cdot\vec{d}$.</li>
+        <li>Un protón y un electrón entran con la misma velocidad en un campo magnético uniforme.
+        ¿Cuál tiene mayor radio de curvatura? ¿En qué dirección se curvan?</li>
+        <li><strong>Desafío:</strong> Si la Tierra pierde su campo magnético, ¿qué consecuencias
+        habría para la atmósfera y la vida? Investigá la inversión de los polos magnéticos terrestres.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>Física 5° Año — <strong>Prof. Javier Pereyra</strong> — Eje 2: Magnetismo</p>
+</footer>
+
+<script src="shared.js" defer></script>
+</body>
+</html>
+

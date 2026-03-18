@@ -1,0 +1,680 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Óptica | Física 5° Año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="page.css"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    :root {
+      --page-accent: #f72585;
+      --hero-bg-dark:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(247,37,133,.32) 0%, transparent 68%),
+        linear-gradient(180deg, #010810 0%, #180210 55%, #010810 100%);
+      --hero-bg-light:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(247,37,133,.22) 0%, transparent 68%),
+        linear-gradient(180deg, #fff0f6 0%, #ffd1e8 55%, #fff0f6 100%);
+    }
+    #lens-canvas { display:block; border-radius:var(--radius); border:1px solid var(--border); width:100%; }
+    .opt-controls { display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1rem; align-items:center; }
+    .opt-controls label { font-family:var(--font-ui); font-size:0.82rem; color:var(--dim); display:flex; align-items:center; gap:0.5rem; }
+    .opt-controls input { accent-color:#f72585; width:90px; }
+    .opt-controls select { background:rgba(0,0,0,0.4); border:1px solid var(--border); color:var(--white); padding:0.3rem 0.6rem; border-radius:6px; font-family:var(--font-ui); }
+    .opt-info { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.7rem 1rem; font-family:var(--font-ui); font-size:0.88rem; color:#f72585; display:flex; flex-wrap:wrap; gap:1.25rem; margin-top:0.5rem; }
+    .opt-info span { color:var(--dim); }
+    /* Refraction ray travel animation */
+    @keyframes ray-travel {
+      0%   { stroke-dashoffset: 300; opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { stroke-dashoffset: 0;   opacity: 0; }
+    }
+    /* Fiber light pulse */
+    @keyframes fiber-pulse {
+      0%,100% { opacity: 0.4; stroke-width: 2.5; }
+      50%      { opacity: 1;   stroke-width: 3.5; }
+    }
+  </style>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span id="themeLabel">Claro</span>
+</button>
+
+<nav class="topnav">
+  <a class="nav-home" href="index.html">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    Inicio
+  </a>
+  <div class="nav-links">
+    <a href="vectores.html">Vectores</a>
+    <a href="electricidad.html">Electricidad</a>
+    <a href="magnetismo.html">Magnetismo</a>
+    <a href="circuitos.html">Circuitos</a>
+    <a href="electromagnetismo.html">Electromag.</a>
+    <a href="optica.html" class="active">Óptica</a>
+  </div>
+  <button class="nav-hamburger">&#9776;</button>
+</nav>
+<div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span> Eje 5 — Óptica</div>
+
+<header class="page-hero" style="--page-accent:#f72585;">
+  <div class="page-eje" style="color:#f72585;border-color:#f72585;">Eje 5 — Óptica y Guías de Onda</div>
+  <h1 class="page-title" style="filter:drop-shadow(0 0 20px rgba(247,37,133,0.4));">Óptica Geométrica</h1>
+  <p class="page-intro">
+    La luz viaja a $3\times10^8\,\text{m/s}$ en el vacío. Comprender cómo se comporta al
+    encontrar superficies y materiales nos permite diseñar lentes, telescopios, microscopios
+    y la fibra óptica que conecta el mundo.
+  </p>
+</header>
+
+<main class="content">
+
+  <!-- 1. NATURALEZA DE LA LUZ -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Naturaleza de la Luz</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon" style="background:rgba(247,37,133,0.1);">🌊</div>
+        <h4>Modelo ondulatorio</h4>
+        <p>La luz es una onda electromagnética transversal. Explica la interferencia, difracción y polarización.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon" style="background:rgba(247,37,133,0.1);">⚛️</div>
+        <h4>Modelo corpuscular</h4>
+        <p>La luz se comporta como partículas (fotones) con energía $E=hf$. Explica el efecto fotoeléctrico.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon" style="background:rgba(247,37,133,0.1);">📐</div>
+        <h4>Óptica geométrica</h4>
+        <p>Cuando $\lambda \ll$ dimensiones del obstáculo, la luz se propaga en línea recta (<em>rayos</em>).
+        Simplifica enormemente el análisis de espejos, lentes y prismas.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon" style="background:rgba(247,37,133,0.1);">🌈</div>
+        <h4>Velocidad y color</h4>
+        <p>En el vacío: $c=3\times10^8\,\text{m/s}$ para todo color. En medios materiales, la velocidad
+        varía con la frecuencia (dispersión). Luz visible: $400-700\,\text{nm}$.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. REFLEXIÓN -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Reflexión</h2>
+    <p>Cuando un rayo de luz incide sobre una superficie, parte de la luz se refleja.
+    La <strong>Ley de Reflexión</strong> establece que el rayo incidente, el reflejado y la normal
+    a la superficie en el punto de incidencia están en el mismo plano, y:</p>
+
+    <div class="formula-box" style="border-color:#f72585;">
+      <div class="formula-label" style="color:#f72585;">Ley de Reflexión</div>
+      $$\theta_i = \theta_r$$
+      <div class="formula-desc">
+        El ángulo de incidencia $\theta_i$ es igual al ángulo de reflexión $\theta_r$, ambos medidos
+        respecto a la <strong>normal</strong> a la superficie en el punto de incidencia.
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🔦</div>
+        <h4>Reflexión especular</h4>
+        <p>Superficie pulida (espejo): todos los rayos paralelos reflejan en la misma dirección.
+        Imagen nítida.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📄</div>
+        <h4>Reflexión difusa</h4>
+        <p>Superficie rugosa: los rayos reflejan en múltiples direcciones. Permite ver los objetos
+        desde cualquier ángulo. Ejemplo: papel, paredes.</p>
+      </div>
+    </div>
+
+    <h3>Espejos esféricos</h3>
+    <div class="formula-box" style="border-color:#f72585;">
+      <div class="formula-label" style="color:#f72585;">Ecuación del espejo</div>
+      $$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i} \qquad f = \frac{R}{2}$$
+      <br/>
+      $$\text{Aumento lateral: } m = -\frac{d_i}{d_o} = \frac{h_i}{h_o}$$
+      <div class="formula-desc">
+        $f$ = distancia focal, $R$ = radio de curvatura, $d_o$ = distancia objeto, $d_i$ = distancia imagen.
+        Convenio de signos: $d_i > 0$ → imagen real; $d_i < 0$ → imagen virtual.
+        $m > 0$ → imagen derecha; $m < 0$ → imagen invertida.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. REFRACCIÓN -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Refracción — Ley de Snell</h2>
+    <p>Cuando la luz pasa de un medio a otro, cambia su velocidad y su dirección. Este fenómeno se
+    llama <strong>refracción</strong>. El índice de refracción $n$ de un medio mide cuánto se reduce la velocidad:</p>
+
+    <div class="formula-box" style="border-color:#f72585;">
+      <div class="formula-label" style="color:#f72585;">Ley de Snell-Descartes</div>
+      $$n_1 \,\text{sen}\,\theta_1 = n_2 \,\text{sen}\,\theta_2$$
+      <br/>
+      $$n = \frac{c}{v} \quad \Rightarrow \quad v = \frac{c}{n}$$
+      <div class="formula-desc">
+        Si $n_2 > n_1$ (pasa a medio más denso): $\theta_2 < \theta_1$ (el rayo se acerca a la normal).
+        Si $n_2 < n_1$: $\theta_2 > \theta_1$ (se aleja de la normal).
+        Algunos índices: vacío $n=1$, agua $n=1{,}33$, vidrio $n\approx1{,}5$, diamante $n=2{,}42$.
+      </div>
+    </div>
+
+    <div class="svg-figure" style="padding:1.5rem;">
+      <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="rArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="white"/>
+          </marker>
+          <marker id="rArrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#f72585"/>
+          </marker>
+        </defs>
+
+        <!-- Media divider -->
+        <rect x="0" y="120" width="500" height="120" fill="rgba(26,123,191,0.15)" rx="0"/>
+        <line x1="0" y1="120" x2="500" y2="120" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+        <!-- Labels -->
+        <text x="400" y="50" fill="rgba(255,255,255,0.5)" font-size="13" font-family="Rajdhani">Aire (n₁=1)</text>
+        <text x="400" y="180" fill="rgba(77,217,255,0.6)" font-size="13" font-family="Rajdhani">Vidrio (n₂=1.5)</text>
+
+        <!-- Normal line -->
+        <line x1="250" y1="10" x2="250" y2="230" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+        <!-- Incident ray -->
+        <line x1="100" y1="20" x2="250" y2="120" stroke="white" stroke-width="2.5" marker-end="url(#rArr)"/>
+        <!-- Incident ray traveling pulse -->
+        <line x1="100" y1="20" x2="250" y2="120" stroke="rgba(255,255,255,0.8)" stroke-width="3.5"
+              stroke-dasharray="180" stroke-dashoffset="180"
+              style="animation: ray-travel 2.5s ease-in-out infinite"/>
+        <!-- Reflected ray -->
+        <line x1="250" y1="120" x2="400" y2="20" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#rArr)"/>
+        <!-- Refracted ray -->
+        <line x1="250" y1="120" x2="340" y2="230" stroke="#f72585" stroke-width="2.5" marker-end="url(#rArrR)"/>
+        <!-- Refracted ray traveling pulse -->
+        <line x1="250" y1="120" x2="340" y2="230" stroke="#ff7eb3" stroke-width="3.5"
+              stroke-dasharray="150" stroke-dashoffset="150"
+              style="animation: ray-travel 2.5s ease-in-out 1.2s infinite"/>
+
+        <!-- Angle arcs -->
+        <path d="M 250,60 A 60,60 0 0,0 210,95" stroke="white" stroke-width="1.2" fill="none"/>
+        <text x="205" y="78" fill="white" font-size="13" font-family="Rajdhani">θ₁</text>
+
+        <path d="M 250,60 A 60,60 0 0,1 290,95" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+        <text x="292" y="78" fill="rgba(255,255,255,0.5)" font-size="12" font-family="Rajdhani">θ₁</text>
+
+        <path d="M 250,175 A 55,55 0 0,1 296,152" stroke="#f72585" stroke-width="1.2" fill="none"/>
+        <text x="295" y="162" fill="#f72585" font-size="13" font-family="Rajdhani">θ₂</text>
+
+        <!-- Snell label -->
+        <text x="250" y="215" text-anchor="middle" fill="rgba(247,37,133,0.6)" font-size="11" font-family="Rajdhani">n₁ sen θ₁ = n₂ sen θ₂</text>
+
+        <!-- c changes -->
+        <text x="80" y="105" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Rajdhani">v₁ = c/n₁</text>
+        <text x="285" y="200" fill="rgba(247,37,133,0.6)" font-size="10" font-family="Rajdhani">v₂ = c/n₂ &lt; v₁</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 11 — Refracción en la interfaz aire-vidrio</p>
+
+    <h3>Reflexión Total Interna</h3>
+    <p>Si $n_1 > n_2$ (de un medio más denso a uno menos denso) y el ángulo de incidencia supera
+    el <strong>ángulo crítico</strong>, toda la luz se refleja hacia adentro del medio.</p>
+
+    <div class="formula-box" style="border-color:#f72585;">
+      <div class="formula-label" style="color:#f72585;">Ángulo crítico</div>
+      $$\text{sen}\,\theta_c = \frac{n_2}{n_1} \qquad (\text{cuando } n_1 > n_2)$$
+      <div class="formula-desc">
+        Para vidrio-aire: $\theta_c = \text{sen}^{-1}(1/1{,}5) \approx 41{,}8°$.
+        Este fenómeno es la base de la <strong>fibra óptica</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LENTES -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Lentes y Trazado de Rayos</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon">🔍</div>
+        <h4>Lente convergente (convexa)</h4>
+        <p>Más gruesa en el centro. Converge rayos paralelos en el foco. $f > 0$.
+        Puede dar imágenes reales e invertidas (cámara, ojo) o virtuales y ampliadas (lupa).</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon">👁️</div>
+        <h4>Lente divergente (cóncava)</h4>
+        <p>Más delgada en el centro. Diverge rayos paralelos. $f < 0$.
+        Siempre da imágenes virtuales, derechas y reducidas. Se usa para corregir miopía.</p>
+      </div>
+    </div>
+
+    <div class="formula-box" style="border-color:#f72585;">
+      <div class="formula-label" style="color:#f72585;">Ecuación del lente delgado (Gauss)</div>
+      $$\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}$$
+      <br/>
+      $$m = -\frac{d_i}{d_o} \qquad \text{Potencia: } P = \frac{1}{f}\;\text{(Dioptrías)}$$
+      <div class="formula-desc">
+        La potencia de un lente se mide en <strong>dioptrías (D)</strong>: $1\,\text{D} = 1\,\text{m}^{-1}$.
+        Un lente de $+2\,\text{D}$ tiene $f=+0{,}5\,\text{m}$ (convergente).
+        Los anteojos y lentes de contacto se prescriben en dioptrías.
+      </div>
+    </div>
+
+    <!-- Rayos principales -->
+    <h3>Tres rayos principales para lente convergente</h3>
+    <ul>
+      <li><strong>Rayo 1:</strong> Paralelo al eje óptico → sale pasando por el foco imagen $F'$.</li>
+      <li><strong>Rayo 2:</strong> Pasa por el foco objeto $F$ → sale paralelo al eje óptico.</li>
+      <li><strong>Rayo 3:</strong> Pasa por el centro óptico → continúa recto sin desviarse.</li>
+    </ul>
+
+    <!-- Simulador de lente -->
+    <h3>Simulador interactivo de lente</h3>
+    <div class="opt-controls">
+      <label>Distancia focal f (cm): <input type="range" id="lens-f" min="20" max="120" value="60"/>
+      <strong id="fval">60</strong></label>
+      <label>Distancia objeto do (cm): <input type="range" id="lens-do" min="30" max="300" value="120"/>
+      <strong id="doval">120</strong></label>
+      <label>Tipo:
+        <select id="lens-type">
+          <option value="conv">Convergente</option>
+          <option value="div">Divergente</option>
+        </select>
+      </label>
+    </div>
+    <canvas id="lens-canvas" height="260" style="background:#010d1a;"></canvas>
+    <div class="opt-info" id="lens-info">
+      <span>dᵢ = <strong id="di-val">-</strong> cm</span>
+      <span>m = <strong id="m-val">-</strong></span>
+      <span>Imagen: <strong id="img-type">-</strong></span>
+    </div>
+  </section>
+
+  <!-- 5. OJO HUMANO -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 El Ojo Humano y Defectos Visuales</h2>
+
+    <div class="svg-figure" style="padding:1.5rem;">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="eyArr" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto">
+            <path d="M0,0 L0,5 L7,2.5 z" fill="#f72585"/>
+          </marker>
+          <radialGradient id="eyeGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(26,123,191,0.3)"/>
+            <stop offset="80%" stop-color="rgba(10,53,84,0.5)"/>
+            <stop offset="100%" stop-color="rgba(1,8,16,0.8)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Eyeball -->
+        <circle cx="280" cy="100" r="80" fill="url(#eyeGrad)" stroke="rgba(247,37,133,0.5)" stroke-width="1.5"/>
+
+        <!-- Cornea -->
+        <path d="M 205,100 Q 200,60 225,50 Q 200,80 200,100 Q 200,120 225,150 Q 200,140 205,100" fill="rgba(77,217,255,0.2)" stroke="#4dd9ff" stroke-width="1.5"/>
+        <text x="165" y="100" fill="#4dd9ff" font-size="10" font-family="Rajdhani" text-anchor="middle">Córnea</text>
+
+        <!-- Pupil / Iris -->
+        <circle cx="225" cy="100" r="22" fill="rgba(0,0,0,0.8)" stroke="#4dd9ff" stroke-width="1"/>
+        <circle cx="225" cy="100" r="10" fill="black"/>
+        <text x="225" y="135" fill="rgba(77,217,255,0.7)" font-size="9" font-family="Rajdhani" text-anchor="middle">Iris/Pupila</text>
+
+        <!-- Lens -->
+        <ellipse cx="248" cy="100" rx="12" ry="20" fill="rgba(247,37,133,0.2)" stroke="#f72585" stroke-width="1.2"/>
+        <text x="248" y="128" fill="#f72585" font-size="9" font-family="Rajdhani" text-anchor="middle">Cristalino</text>
+
+        <!-- Retina label -->
+        <text x="345" y="55" fill="rgba(240,192,64,0.8)" font-size="10" font-family="Rajdhani">Retina</text>
+        <line x1="348" y1="58" x2="350" y2="80" stroke="rgba(240,192,64,0.5)" stroke-width="1"/>
+
+        <!-- Fovea -->
+        <circle cx="358" cy="100" r="5" fill="#ffd166" opacity="0.7"/>
+        <text x="368" y="103" fill="#ffd166" font-size="9" font-family="Rajdhani">Fóvea</text>
+
+        <!-- Optic nerve -->
+        <text x="345" y="160" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Rajdhani">Nervio óptico</text>
+        <circle cx="320" cy="100" r="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+
+        <!-- Ray paths -->
+        <line x1="80" y1="60" x2="248" y2="85" stroke="rgba(247,37,133,0.6)" stroke-width="1.5" marker-end="url(#eyArr)"/>
+        <line x1="80" y1="140" x2="248" y2="115" stroke="rgba(247,37,133,0.6)" stroke-width="1.5" marker-end="url(#eyArr)"/>
+        <line x1="248" y1="85" x2="355" y2="100" stroke="rgba(247,37,133,0.4)" stroke-width="1"/>
+        <line x1="248" y1="115" x2="355" y2="100" stroke="rgba(247,37,133,0.4)" stroke-width="1"/>
+
+        <!-- Object -->
+        <line x1="70" y1="60" x2="70" y2="140" stroke="white" stroke-width="2.5"/>
+        <text x="62" y="55" fill="white" font-size="14">▲</text>
+        <text x="57" y="155" fill="rgba(255,255,255,0.6)" font-size="10" font-family="Rajdhani">Objeto</text>
+
+        <!-- F label -->
+        <text x="35" y="100" fill="#f72585" font-size="11" font-family="Rajdhani">Punto</text>
+        <text x="35" y="112" fill="#f72585" font-size="11" font-family="Rajdhani">lejano</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 12 — Anatomía del ojo y formación de imagen en la retina</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Defecto</th><th>Causa</th><th>Imagen sin corrección</th><th>Corrección</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Miopía</strong></td>
+          <td>Globo ocular muy largo o córnea muy curvada</td>
+          <td>Se forma frente a la retina (objetos lejanos borrosos)</td>
+          <td>Lente divergente ($-$ dioptrías)</td>
+        </tr>
+        <tr>
+          <td><strong>Hipermetropía</strong></td>
+          <td>Globo ocular muy corto</td>
+          <td>Se formaría detrás de la retina (objetos cercanos borrosos)</td>
+          <td>Lente convergente ($+$ dioptrías)</td>
+        </tr>
+        <tr>
+          <td><strong>Astigmatismo</strong></td>
+          <td>Córnea no es perfectamente esférica</td>
+          <td>Imagen distorsionada en alguna dirección</td>
+          <td>Lentes cilíndricas</td>
+        </tr>
+        <tr>
+          <td><strong>Presbicia</strong></td>
+          <td>Pérdida de elasticidad del cristalino (edad)</td>
+          <td>Dificultad para ver de cerca</td>
+          <td>Lentes bifocales o progresivos</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. INSTRUMENTOS ÓPTICOS -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Instrumentos Ópticos</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon">🔎</div>
+        <h4>Lupa</h4>
+        <p>Una sola lente convergente. El objeto se coloca entre $F$ y el lente.
+        Da imagen virtual, derecha y ampliada. Aumento: $M = 25\,\text{cm}/f$.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon">🔬</div>
+        <h4>Microscopio compuesto</h4>
+        <p>Dos lentes convergentes: objetivo (corta distancia focal) + ocular (actúa como lupa).
+        El objetivo forma una imagen real ampliada, el ocular la amplía aún más.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon">🔭</div>
+        <h4>Telescopio refractante</h4>
+        <p>Objetivo de gran distancia focal + ocular. Amplía objetos distantes.
+        Aumento: $M = f_{obj}/f_{oc}$.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(247,37,133,0.3);">
+        <div class="concept-icon">📷</div>
+        <h4>Cámara fotográfica</h4>
+        <p>Sistema de lentes convergentes forma imagen real e invertida sobre el sensor.
+        La apertura (diafragma) controla la cantidad de luz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FIBRA ÓPTICA -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Fibra Óptica</h2>
+    <p>La fibra óptica aprovecha la <strong>reflexión total interna</strong> para guiar la luz a lo
+    largo de kilometros con mínimas pérdidas, siendo el soporte de las telecomunicaciones modernas.</p>
+
+    <div class="svg-figure" style="padding:1.5rem;">
+      <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fiberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(77,217,255,0.3)"/>
+            <stop offset="40%" stop-color="rgba(77,217,255,0.08)"/>
+            <stop offset="60%" stop-color="rgba(77,217,255,0.08)"/>
+            <stop offset="100%" stop-color="rgba(77,217,255,0.3)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Fiber cladding -->
+        <rect x="30" y="40" width="540" height="70" rx="35" fill="rgba(77,217,255,0.05)" stroke="rgba(77,217,255,0.4)" stroke-width="2"/>
+        <!-- Core -->
+        <rect x="30" y="60" width="540" height="30" rx="15" fill="url(#fiberGrad)" stroke="rgba(77,217,255,0.2)" stroke-width="1"/>
+
+        <!-- Light ray bouncing inside — static base -->
+        <polyline points="30,75 90,62 150,88 210,62 270,88 330,62 390,88 450,62 510,88 570,75"
+          fill="none" stroke="#f72585" stroke-width="2" opacity="0.5"/>
+        <!-- Traveling pulse -->
+        <polyline points="30,75 90,62 150,88 210,62 270,88 330,62 390,88 450,62 510,88 570,75"
+          fill="none" stroke="#ff7eb3" stroke-width="3.5"
+          stroke-dasharray="30,520"
+          style="animation: svg-dash-flow 2.2s linear infinite; opacity:0.9"/>
+
+        <!-- Reflection points -->
+        <g fill="#ffd166" opacity="0.8">
+          <circle cx="90"  cy="62" r="3"/>
+          <circle cx="150" cy="88" r="3"/>
+          <circle cx="210" cy="62" r="3"/>
+          <circle cx="270" cy="88" r="3"/>
+          <circle cx="330" cy="62" r="3"/>
+          <circle cx="390" cy="88" r="3"/>
+          <circle cx="450" cy="62" r="3"/>
+          <circle cx="510" cy="88" r="3"/>
+        </g>
+
+        <!-- Labels -->
+        <text x="300" y="30" text-anchor="middle" fill="rgba(77,217,255,0.7)" font-size="12" font-family="Rajdhani">Revestimiento (n₂ &lt; n₁)</text>
+        <text x="300" y="118" text-anchor="middle" fill="rgba(77,217,255,0.7)" font-size="12" font-family="Rajdhani">Revestimiento (n₂ &lt; n₁)</text>
+        <text x="300" y="78" text-anchor="middle" fill="#4dd9ff" font-size="11" font-family="Rajdhani">Núcleo (n₁)</text>
+
+        <!-- LED source -->
+        <circle cx="18" cy="75" r="12" fill="#f72585" opacity="0.7"/>
+        <text x="5" y="100" fill="#f72585" font-size="9" font-family="Rajdhani">Fuente</text>
+
+        <!-- Receiver -->
+        <circle cx="582" cy="75" r="12" fill="#ffd166" opacity="0.7"/>
+        <text x="570" y="100" fill="#ffd166" font-size="9" font-family="Rajdhani">Receptor</text>
+
+        <text x="300" y="140" text-anchor="middle" fill="rgba(247,37,133,0.5)" font-size="11" font-family="Rajdhani">Reflexión total interna: θ &gt; θc en cada rebote</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 13 — Guía de luz por reflexión total interna en fibra óptica</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🌐</div>
+        <h4>Telecomunicaciones</h4>
+        <p>Una sola fibra puede transmitir terabits de datos por segundo. Los cables submarinos
+        de fibra óptica conectan continentes.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🏥</div>
+        <h4>Medicina (endoscopía)</h4>
+        <p>El endoscopio usa fibras ópticas para iluminar e imagen órganos internos sin cirugía.
+        Las fibras se usan también en cirugías láser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDADES -->
+  <section class="section-block fade-in">
+    <h2 style="color:#f72585;border-color:rgba(247,37,133,0.2);">💡 Actividades</h2>
+    <div class="activity-box" style="border-color:rgba(247,37,133,0.3);">
+      <div class="act-label">▶ Práctica y Desafíos</div>
+      <ol>
+        <li>Un rayo de luz pasa del agua ($n=1{,}33$) al vidrio ($n=1{,}5$) con ángulo de incidencia $30°$.
+        Calcular el ángulo de refracción. ¿Se acerca o se aleja de la normal?</li>
+        <li>Calcular el ángulo crítico para la interfaz vidrio-aire con $n_{vidrio}=1{,}5$.
+        ¿Qué ocurre si el ángulo de incidencia es $50°$?</li>
+        <li>Una lente convergente de $f=20\,\text{cm}$ tiene un objeto a $d_o=60\,\text{cm}$.
+        Calcular: a) posición de la imagen, b) aumento lateral, c) tipo de imagen (real/virtual, derecha/invertida).</li>
+        <li>Una persona miope tiene un punto remoto de $40\,\text{cm}$. ¿Qué lente necesita para ver
+        objetos en el infinito? Expresar en dioptrías.</li>
+        <li><strong>Desafío:</strong> Con dos lentes convergentes de $f_1=10\,\text{cm}$ y $f_2=5\,\text{cm}$
+        diseñá un microscopio. Si el objeto está a $d_o=12\,\text{cm}$ del objetivo, calculá el aumento total
+        cuando el ocular actúa como lupa con distancia de visión clara de $25\,\text{cm}$.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>Física 5° Año — <strong>Prof. Javier Pereyra</strong> — Eje 5: Óptica</p>
+</footer>
+
+<script>
+// Lens simulator
+const lensCanvas = document.getElementById('lens-canvas');
+const lensCtx = lensCanvas.getContext('2d');
+
+function resizeLens() {
+  lensCanvas.width = lensCanvas.parentElement.offsetWidth || 700;
+}
+resizeLens();
+window.addEventListener('resize', resizeLens);
+
+const fSlider  = document.getElementById('lens-f');
+const doSlider = document.getElementById('lens-do');
+const typeEl   = document.getElementById('lens-type');
+
+fSlider.addEventListener('input',  updateLens);
+doSlider.addEventListener('input', updateLens);
+typeEl.addEventListener('change',  updateLens);
+
+function updateLens() {
+  const fSign = typeEl.value === 'conv' ? 1 : -1;
+  const f  = fSign * parseFloat(fSlider.value);
+  const do_ = parseFloat(doSlider.value);
+
+  document.getElementById('fval').textContent = fSlider.value;
+  document.getElementById('doval').textContent = do_;
+
+  // Lens equation: 1/di = 1/f - 1/do
+  const di = 1 / (1/f - 1/do_);
+  const m  = -(di/do_);
+
+  document.getElementById('di-val').textContent = di.toFixed(1);
+  document.getElementById('m-val').textContent  = m.toFixed(2);
+
+  let imgType = '';
+  if (isFinite(di)) {
+    imgType = (di > 0 ? 'Real' : 'Virtual') + ', ' + (m < 0 ? 'invertida' : 'derecha') + ', ' + (Math.abs(m)>1?'ampliada':'reducida');
+  } else {
+    imgType = 'Al infinito';
+  }
+  document.getElementById('img-type').textContent = imgType;
+
+  drawLens(f, do_, di, m);
+}
+
+function drawLens(f, do_, di, m) {
+  const W = lensCanvas.width;
+  const H = lensCanvas.height;
+  lensCtx.clearRect(0,0,W,H);
+
+  const scale = W / 400;
+  const cy = H / 2;
+  const lensX = W / 2;
+  const pxPerCm = (W * 0.35) / Math.max(do_, Math.abs(isFinite(di)?di:do_), 10);
+  const objX = lensX - do_ * pxPerCm;
+  const imgX = isFinite(di) ? lensX + di * pxPerCm : null;
+  const fX1 = lensX - Math.abs(f) * pxPerCm;
+  const fX2 = lensX + Math.abs(f) * pxPerCm;
+
+  // Optical axis
+  lensCtx.strokeStyle = 'rgba(255,255,255,0.2)';
+  lensCtx.setLineDash([6,4]);
+  lensCtx.lineWidth = 1;
+  lensCtx.beginPath(); lensCtx.moveTo(0,cy); lensCtx.lineTo(W,cy); lensCtx.stroke();
+  lensCtx.setLineDash([]);
+
+  // Lens
+  lensCtx.strokeStyle = '#f72585';
+  lensCtx.lineWidth = 3;
+  lensCtx.beginPath(); lensCtx.moveTo(lensX, cy-80*scale); lensCtx.lineTo(lensX, cy+80*scale); lensCtx.stroke();
+
+  // Lens symbol (arrow tips)
+  if (typeEl.value === 'conv') {
+    lensCtx.fillStyle = '#f72585';
+    // Top arrow
+    lensCtx.beginPath(); lensCtx.moveTo(lensX-10*scale, cy-65*scale); lensCtx.lineTo(lensX, cy-80*scale); lensCtx.lineTo(lensX+10*scale, cy-65*scale); lensCtx.fill();
+    lensCtx.beginPath(); lensCtx.moveTo(lensX-10*scale, cy+65*scale); lensCtx.lineTo(lensX, cy+80*scale); lensCtx.lineTo(lensX+10*scale, cy+65*scale); lensCtx.fill();
+  } else {
+    lensCtx.fillStyle = '#f72585';
+    lensCtx.beginPath(); lensCtx.moveTo(lensX-10*scale, cy-80*scale); lensCtx.lineTo(lensX, cy-65*scale); lensCtx.lineTo(lensX+10*scale, cy-80*scale); lensCtx.fill();
+    lensCtx.beginPath(); lensCtx.moveTo(lensX-10*scale, cy+80*scale); lensCtx.lineTo(lensX, cy+65*scale); lensCtx.lineTo(lensX+10*scale, cy+80*scale); lensCtx.fill();
+  }
+
+  // Focal points
+  lensCtx.fillStyle = '#ffd166';
+  lensCtx.beginPath(); lensCtx.arc(fX1, cy, 5, 0, Math.PI*2); lensCtx.fill();
+  lensCtx.beginPath(); lensCtx.arc(fX2, cy, 5, 0, Math.PI*2); lensCtx.fill();
+  lensCtx.font = `${12*scale}px Rajdhani,sans-serif`;
+  lensCtx.fillStyle = '#ffd166';
+  lensCtx.fillText('F', fX1-15, cy-10);
+  lensCtx.fillText("F'", fX2+5, cy-10);
+
+  // Object
+  const oh = 50 * scale;
+  lensCtx.strokeStyle = 'white';
+  lensCtx.lineWidth = 2.5;
+  lensCtx.beginPath(); lensCtx.moveTo(objX, cy); lensCtx.lineTo(objX, cy-oh); lensCtx.stroke();
+  lensCtx.fillStyle = 'white';
+  lensCtx.beginPath(); lensCtx.moveTo(objX-8, cy-oh+8); lensCtx.lineTo(objX, cy-oh); lensCtx.lineTo(objX+8, cy-oh+8); lensCtx.fill();
+
+  // Three principal rays
+  const ih = oh * m;
+  if (isFinite(di) && imgX !== null) {
+    // Ray 1: parallel to axis → through F'
+    drawRay(lensCtx, objX, cy-oh, lensX, cy-oh, imgX, cy-ih, 'rgba(247,37,133,0.7)');
+    // Ray 2: through F → parallel after lens
+    if (Math.abs(fX1-objX) > 2) {
+      drawRay(lensCtx, objX, cy-oh, lensX, cy+( (cy-oh - cy)*(lensX-fX1)/(objX-fX1) ), imgX, cy-ih, 'rgba(77,217,255,0.7)');
+    }
+    // Ray 3: through center
+    drawRay(lensCtx, objX, cy-oh, lensX, cy, imgX, cy-ih, 'rgba(6,214,160,0.7)');
+
+    // Image
+    lensCtx.strokeStyle = di > 0 ? '#ffd166' : 'rgba(255,209,102,0.4)';
+    lensCtx.setLineDash(di > 0 ? [] : [6,4]);
+    lensCtx.lineWidth = 2;
+    lensCtx.beginPath(); lensCtx.moveTo(imgX, cy); lensCtx.lineTo(imgX, cy-ih); lensCtx.stroke();
+    lensCtx.setLineDash([]);
+    lensCtx.fillStyle = di > 0 ? '#ffd166' : 'rgba(255,209,102,0.5)';
+    lensCtx.beginPath(); lensCtx.moveTo(imgX-8, cy-ih+8*Math.sign(ih)); lensCtx.lineTo(imgX, cy-ih); lensCtx.lineTo(imgX+8, cy-ih+8*Math.sign(ih)); lensCtx.fill();
+  }
+}
+
+function drawRay(ctx, x1, y1, xL, yL, xi, yi, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.8;
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(xL, yL);
+  ctx.lineTo(xi, yi);
+  ctx.stroke();
+}
+
+updateLens();
+
+/* Theme toggle */
+</script>
+
+<script src="shared.js" defer></script>
+</body>
+</html>

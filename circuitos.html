@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Circuitos | Física 5° Año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="page.css"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    :root {
+      --page-accent: #ff9f1c;
+      --hero-bg-dark:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(255,159,28,.32) 0%, transparent 68%),
+        linear-gradient(180deg, #010810 0%, #1a0d00 55%, #010810 100%);
+      --hero-bg-light:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(255,159,28,.22) 0%, transparent 68%),
+        linear-gradient(180deg, #fff8ec 0%, #ffeac4 55%, #fff8ec 100%);
+    }
+    /* Ohm calculator */
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; margin:1rem 0; }
+    .calc-field { display:flex; flex-direction:column; gap:0.4rem; }
+    .calc-field label { font-family:var(--font-ui); font-size:0.8rem; color:var(--dim); font-weight:600; letter-spacing:1px; }
+    .calc-field input { background:rgba(0,0,0,0.4); border:1px solid var(--border); border-radius:6px; color:var(--white); padding:0.5rem 0.75rem; font-size:1rem; font-family:var(--font-ui); transition:border-color 0.2s; }
+    .calc-field input:focus { outline:none; border-color:#ff9f1c; }
+    .calc-field input[readonly] { color:#ff9f1c; font-weight:700; }
+    .calc-btn { background:rgba(255,159,28,0.15); border:1px solid #ff9f1c; color:#ff9f1c; padding:0.5rem 1.25rem; border-radius:6px; font-family:var(--font-ui); font-size:0.88rem; font-weight:700; cursor:pointer; letter-spacing:1px; transition:background 0.2s; }
+    .calc-btn:hover { background:rgba(255,159,28,0.3); }
+  </style>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span id="themeLabel">Claro</span>
+</button>
+
+<nav class="topnav">
+  <a class="nav-home" href="index.html">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    Inicio
+  </a>
+  <div class="nav-links">
+    <a href="vectores.html">Vectores</a>
+    <a href="electricidad.html">Electricidad</a>
+    <a href="magnetismo.html">Magnetismo</a>
+    <a href="circuitos.html" class="active">Circuitos</a>
+    <a href="electromagnetismo.html">Electromag.</a>
+    <a href="optica.html">Óptica</a>
+  </div>
+  <button class="nav-hamburger">&#9776;</button>
+</nav>
+<div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span> Eje 3 — Circuitos Eléctricos</div>
+
+<header class="page-hero" style="--page-accent:#ff9f1c;">
+  <div class="page-eje" style="color:#ff9f1c;border-color:#ff9f1c;">Eje 3 — Conducción y Circuitos Eléctricos</div>
+  <h1 class="page-title" style="filter:drop-shadow(0 0 20px rgba(255,159,28,0.4));">Circuitos Eléctricos</h1>
+  <p class="page-intro">
+    Los circuitos eléctricos son el corazón de toda la tecnología moderna. Desde el teléfono celular
+    hasta la red eléctrica nacional, las mismas leyes fundamentales gobiernan el flujo de energía eléctrica.
+  </p>
+</header>
+
+<main class="content">
+
+  <!-- 1. CONDUCCIÓN -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Naturaleza de la Conducción</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(255,159,28,0.3);">
+        <div class="concept-icon" style="background:rgba(255,159,28,0.1);">🔩</div>
+        <h4>Conducción Electrónica</h4>
+        <p>En los metales (conductores), los electrones libres del retículo cristalino se mueven
+        bajo la influencia de un campo eléctrico. Responsable de la corriente en cables y circuitos.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(255,159,28,0.3);">
+        <div class="concept-icon" style="background:rgba(255,159,28,0.1);">💧</div>
+        <h4>Conducción Iónica</h4>
+        <p>En electrolitos (soluciones salinas, ácidos), son los <strong>iones</strong> (positivos y negativos)
+        quienes transportan la carga. Base del funcionamiento de las baterías y la electrólisis.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(255,159,28,0.3);">
+        <div class="concept-icon" style="background:rgba(255,159,28,0.1);">🚫</div>
+        <h4>Aislantes</h4>
+        <p>En materiales como el plástico, la goma o la madera seca, los electrones están fuertemente
+        ligados y no pueden moverse libremente. Resistividad muy alta.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(255,159,28,0.3);">
+        <div class="concept-icon" style="background:rgba(255,159,28,0.1);">💡</div>
+        <h4>Semiconductores</h4>
+        <p>Materiales como el silicio tienen conductividad intermedia, controlable con impurezas
+        (dopado). Base de los transistores y la electrónica moderna.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CORRIENTE ELÉCTRICA -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Corriente Eléctrica e Intensidad</h2>
+
+    <div class="formula-box" style="border-color:#ff9f1c;">
+      <div class="formula-label" style="color:#ff9f1c;">Corriente Eléctrica</div>
+      $$I = \frac{Q}{t} = \frac{\Delta Q}{\Delta t}$$
+      <div class="formula-desc">
+        La corriente es el flujo de carga por unidad de tiempo. La unidad es el <strong>Ampere (A)</strong>:
+        $1\,\text{A} = 1\,\text{C/s}$.
+        <br/>Por convención, el sentido de la corriente es el de movimiento de cargas <em>positivas</em>
+        (opuesto al de los electrones).
+      </div>
+    </div>
+
+    <div class="note-box" style="border-color:#ff9f1c;">
+      <strong>Corriente alterna vs continua:</strong> La corriente <strong>continua (CC/DC)</strong>
+      fluye siempre en la misma dirección (baterías). La corriente <strong>alterna (CA/AC)</strong>
+      invierte su sentido periódicamente (red eléctrica domiciliaria, 50 Hz en Argentina).
+    </div>
+  </section>
+
+  <!-- 3. LEY DE OHM -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Ley de Ohm</h2>
+    <p>Georg Simon Ohm (1827) estableció que la corriente que circula por un conductor es proporcional
+    a la diferencia de potencial aplicada, siempre que la temperatura se mantenga constante.</p>
+
+    <div class="formula-box" style="border-color:#ff9f1c;">
+      <div class="formula-label" style="color:#ff9f1c;">Ley de Ohm</div>
+      $$V = I \cdot R \qquad \Leftrightarrow \qquad I = \frac{V}{R} \qquad \Leftrightarrow \qquad R = \frac{V}{I}$$
+      <br/>
+      $$\text{Resistencia de un conductor: } R = \rho\,\frac{L}{A}$$
+      <div class="formula-desc">
+        $V$ = tensión (Volts), $I$ = corriente (Amperes), $R$ = resistencia (Ohms, $\Omega$).
+        <br/>$\rho$ = resistividad del material, $L$ = longitud, $A$ = sección transversal.
+      </div>
+    </div>
+
+    <!-- CALCULADORA OHM -->
+    <h3>Calculadora interactiva — Ley de Ohm</h3>
+    <p>Completá dos valores y calculá el tercero:</p>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label>Tensión V (Volts)</label>
+        <input type="number" id="ohm-v" placeholder="ej. 12" step="any"/>
+      </div>
+      <div class="calc-field">
+        <label>Corriente I (Amperes)</label>
+        <input type="number" id="ohm-i" placeholder="ej. 2" step="any"/>
+      </div>
+      <div class="calc-field">
+        <label>Resistencia R (Ohms)</label>
+        <input type="number" id="ohm-r" placeholder="ej. 6" step="any"/>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+      <button class="calc-btn" onclick="calcOhm('r')">Calcular R</button>
+      <button class="calc-btn" onclick="calcOhm('v')">Calcular V</button>
+      <button class="calc-btn" onclick="calcOhm('i')">Calcular I</button>
+      <button class="calc-btn" onclick="clearOhm()" style="border-color:rgba(255,159,28,0.4);color:var(--dim);">Limpiar</button>
+    </div>
+    <div id="ohm-result" style="font-family:var(--font-ui);color:#ff9f1c;font-size:1rem;min-height:1.5rem;"></div>
+
+    <div class="svg-figure" style="padding:1rem;margin-top:1.5rem;">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="iArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#ffd166"/>
+          </marker>
+        </defs>
+        <!-- Circuit rectangle -->
+        <rect x="80" y="50" width="340" height="100" rx="10" fill="none" stroke="#ff9f1c" stroke-width="2.5"/>
+        <!-- Animated current flow overlay -->
+        <rect x="80" y="50" width="340" height="100" rx="10" fill="none"
+              stroke="rgba(255,209,102,0.5)" stroke-width="4"
+              stroke-dasharray="18,14"
+              style="animation:svg-dash-flow-slow 2s linear infinite"/>
+
+        <!-- Battery (left side) -->
+        <line x1="80" y1="70" x2="80" y2="130" stroke="#ff9f1c" stroke-width="3"/>
+        <line x1="65" y1="78" x2="95" y2="78" stroke="#ff9f1c" stroke-width="3"/>
+        <line x1="72" y1="90" x2="88" y2="90" stroke="#ff9f1c" stroke-width="1.5"/>
+        <line x1="65" y1="110" x2="95" y2="110" stroke="#ff9f1c" stroke-width="3"/>
+        <line x1="72" y1="122" x2="88" y2="122" stroke="#ff9f1c" stroke-width="1.5"/>
+        <text x="48" y="85" fill="#ff9f1c" font-size="13" font-family="Rajdhani">+ ε</text>
+        <text x="53" y="128" fill="#ff9f1c" font-size="13" font-family="Rajdhani">−</text>
+
+        <!-- Resistor top -->
+        <g transform="translate(175,50)" fill="none" stroke="#ff9f1c" stroke-width="2.2">
+          <path d="M0,0 L12,0 L16,-14 L24,14 L32,-14 L40,14 L48,-14 L56,14 L60,0 L72,0" stroke-linejoin="round"/>
+        </g>
+        <text x="202" y="38" fill="#ff9f1c" font-size="12" font-family="Rajdhani">R₁ = 4Ω</text>
+
+        <!-- Resistor bottom -->
+        <g transform="translate(175,150)" fill="none" stroke="#ff9f1c" stroke-width="2.2">
+          <path d="M0,0 L12,0 L16,-14 L24,14 L32,-14 L40,14 L48,-14 L56,14 L60,0 L72,0" stroke-linejoin="round"/>
+        </g>
+        <text x="202" y="178" fill="#ff9f1c" font-size="12" font-family="Rajdhani">R₂ = 8Ω</text>
+
+        <!-- Current arrows -->
+        <g stroke="#ffd166" stroke-width="1.5" fill="#ffd166">
+          <line x1="140" y1="58" x2="170" y2="58" marker-end="url(#iArr)"/>
+          <line x1="255" y1="58" x2="280" y2="58" marker-end="url(#iArr)"/>
+          <line x1="140" y1="150" x2="115" y2="150" marker-end="url(#iArr)"/>
+          <line x1="380" y1="90" x2="380" y2="120" marker-end="url(#iArr)"/>
+          <text x="382" y="110" fill="#ffd166" font-size="11" font-family="Rajdhani">I</text>
+        </g>
+
+        <!-- V labels -->
+        <text x="350" y="62" fill="#ff9f1c" font-size="11" font-family="Rajdhani">V=12V</text>
+        <text x="300" y="110" fill="rgba(255,209,102,0.6)" font-size="11" font-family="Rajdhani" text-anchor="middle">I = V/R_T = 12/12 = 1A</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 7 — Circuito con batería y resistores en serie</p>
+  </section>
+
+  <!-- 4. LEYES DE KIRCHHOFF -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Leyes de Kirchhoff</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(255,159,28,0.4);">
+        <div class="concept-icon" style="background:rgba(255,159,28,0.1);">🔀</div>
+        <h4>1ª Ley — Nodos (LCK)</h4>
+        <p>La suma de corrientes que entran a un nodo es igual a la suma de las que salen.
+        <strong>Conservación de la carga.</strong></p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(255,159,28,0.4);">
+        <div class="concept-icon" style="background:rgba(255,159,28,0.1);">🔄</div>
+        <h4>2ª Ley — Mallas (LVK)</h4>
+        <p>La suma algebraica de las diferencias de potencial en cualquier malla cerrada es cero.
+        <strong>Conservación de la energía.</strong></p>
+      </div>
+    </div>
+
+    <div class="formula-box" style="border-color:#ff9f1c;">
+      <div class="formula-label" style="color:#ff9f1c;">Leyes de Kirchhoff</div>
+      $$\text{Ley de Nodos: } \sum I_{entrada} = \sum I_{salida}$$
+      <br/>
+      $$\text{Ley de Mallas: } \sum_{malla} \Delta V = 0$$
+      <br/>
+      $$\text{es decir: } \sum \varepsilon_i - \sum I_j R_j = 0$$
+      <div class="formula-desc">
+        Con estas dos leyes se puede resolver cualquier circuito, sin importar su complejidad.
+        Para $n$ nodos y $m$ mallas se obtiene un sistema de ecuaciones lineales.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">▶ Ejemplo — Ley de Nodos</div>
+      <p>En un nodo, entran $I_1 = 3\,\text{A}$ e $I_2 = 2\,\text{A}$. ¿Cuánto vale la corriente que sale $I_3$?</p>
+      <p>$I_3 = I_1 + I_2 = 3 + 2 = \mathbf{5\,\text{A}}$</p>
+    </div>
+  </section>
+
+  <!-- 5. SERIE Y PARALELO -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Circuitos Serie, Paralelo y Mixtos</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Propiedad</th><th>Conexión en Serie</th><th>Conexión en Paralelo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Corriente $I$</td>
+          <td>Igual en todos: $I_1=I_2=I$</td>
+          <td>Se divide: $I=I_1+I_2$</td>
+        </tr>
+        <tr>
+          <td>Tensión $V$</td>
+          <td>Se divide: $V=V_1+V_2$</td>
+          <td>Igual en todos: $V_1=V_2=V$</td>
+        </tr>
+        <tr>
+          <td>Resistencia $R_{eq}$</td>
+          <td>$R_{eq}=R_1+R_2+\cdots$</td>
+          <td>$\frac{1}{R_{eq}}=\frac{1}{R_1}+\frac{1}{R_2}+\cdots$</td>
+        </tr>
+        <tr>
+          <td>Si falla uno</td>
+          <td>Se interrumpe todo el circuito</td>
+          <td>Los demás siguen funcionando</td>
+        </tr>
+        <tr>
+          <td>Ejemplo</td>
+          <td>Adornos navideños (antiguos)</td>
+          <td>Instalación domiciliaria</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="svg-figure" style="padding:1.5rem;">
+      <svg viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Serie -->
+        <text x="140" y="20" text-anchor="middle" fill="#ff9f1c" font-size="14" font-family="Rajdhani" font-weight="bold">SERIE</text>
+        <rect x="20" y="40" width="240" height="120" rx="8" fill="none" stroke="#ff9f1c" stroke-width="2" opacity="0.7"/>
+        <!-- Animated current flow — serie -->
+        <rect x="20" y="40" width="240" height="120" rx="8" fill="none"
+              stroke="rgba(255,209,102,0.45)" stroke-width="3.5"
+              stroke-dasharray="14,12"
+              style="animation:svg-dash-flow-slow 2.2s linear infinite"/>
+        <!-- Battery -->
+        <line x1="20" y1="65" x2="20" y2="135" stroke="#ff9f1c" stroke-width="2.5"/>
+        <line x1="10" y1="72" x2="30" y2="72" stroke="#ff9f1c" stroke-width="2.5"/>
+        <line x1="15" y1="85" x2="25" y2="85" stroke="#ff9f1c" stroke-width="1.5"/>
+        <line x1="10" y1="115" x2="30" y2="115" stroke="#ff9f1c" stroke-width="2.5"/>
+        <line x1="15" y1="128" x2="25" y2="128" stroke="#ff9f1c" stroke-width="1.5"/>
+        <!-- R1 -->
+        <g transform="translate(55,40)" fill="none" stroke="#ff9f1c" stroke-width="2">
+          <path d="M0,0 L8,0 L11,-10 L16,10 L21,-10 L26,10 L29,0 L37,0"/>
+        </g>
+        <text x="71" y="32" text-anchor="middle" fill="#ff9f1c" font-size="11" font-family="Rajdhani">R₁</text>
+        <!-- R2 -->
+        <g transform="translate(130,40)" fill="none" stroke="#ff9f1c" stroke-width="2">
+          <path d="M0,0 L8,0 L11,-10 L16,10 L21,-10 L26,10 L29,0 L37,0"/>
+        </g>
+        <text x="148" y="32" text-anchor="middle" fill="#ff9f1c" font-size="11" font-family="Rajdhani">R₂</text>
+        <!-- I arrow -->
+        <text x="213" y="85" fill="#ffd166" font-size="20">⟶</text>
+        <text x="197" y="100" fill="#ffd166" font-size="11" font-family="Rajdhani">I →</text>
+        <text x="140" y="178" text-anchor="middle" fill="rgba(255,159,28,0.6)" font-size="11" font-family="Rajdhani">Req = R₁+R₂</text>
+
+        <!-- Paralelo -->
+        <text x="440" y="20" text-anchor="middle" fill="#ff9f1c" font-size="14" font-family="Rajdhani" font-weight="bold">PARALELO</text>
+        <!-- Animated current flow — parallel top/bottom wires -->
+        <line x1="320" y1="40" x2="560" y2="40" stroke="rgba(255,209,102,0.45)" stroke-width="3.5"
+              stroke-dasharray="14,12" style="animation:svg-dash-flow-slow 2.2s linear infinite"/>
+        <line x1="320" y1="160" x2="560" y2="160" stroke="rgba(255,209,102,0.45)" stroke-width="3.5"
+              stroke-dasharray="14,12" style="animation:svg-dash-flow-slow 2.2s linear .5s infinite"/>
+        <!-- Battery -->
+        <line x1="320" y1="65" x2="320" y2="135" stroke="#ff9f1c" stroke-width="2.5"/>
+        <line x1="310" y1="72" x2="330" y2="72" stroke="#ff9f1c" stroke-width="2.5"/>
+        <line x1="315" y1="85" x2="325" y2="85" stroke="#ff9f1c" stroke-width="1.5"/>
+        <line x1="310" y1="115" x2="330" y2="115" stroke="#ff9f1c" stroke-width="2.5"/>
+        <line x1="315" y1="128" x2="325" y2="128" stroke="#ff9f1c" stroke-width="1.5"/>
+
+        <!-- Top wire -->
+        <line x1="320" y1="40" x2="560" y2="40" stroke="#ff9f1c" stroke-width="2"/>
+        <!-- Bottom wire -->
+        <line x1="320" y1="160" x2="560" y2="160" stroke="#ff9f1c" stroke-width="2"/>
+        <!-- Left vertical -->
+        <line x1="320" y1="40" x2="320" y2="65" stroke="#ff9f1c" stroke-width="2"/>
+        <line x1="320" y1="135" x2="320" y2="160" stroke="#ff9f1c" stroke-width="2"/>
+
+        <!-- R1 branch -->
+        <line x1="400" y1="40" x2="400" y2="70" stroke="#ff9f1c" stroke-width="2"/>
+        <g transform="translate(388,70)" fill="none" stroke="#ff9f1c" stroke-width="2">
+          <path d="M0,0 L0,8 L-10,11 L10,16 L-10,21 L10,26 L0,29 L0,37"/>
+        </g>
+        <line x1="400" y1="107" x2="400" y2="160" stroke="#ff9f1c" stroke-width="2"/>
+        <text x="415" y="100" fill="#ff9f1c" font-size="11" font-family="Rajdhani">R₁</text>
+
+        <!-- R2 branch -->
+        <line x1="480" y1="40" x2="480" y2="70" stroke="#ff9f1c" stroke-width="2"/>
+        <g transform="translate(468,70)" fill="none" stroke="#ff9f1c" stroke-width="2">
+          <path d="M0,0 L0,8 L-10,11 L10,16 L-10,21 L10,26 L0,29 L0,37"/>
+        </g>
+        <line x1="480" y1="107" x2="480" y2="160" stroke="#ff9f1c" stroke-width="2"/>
+        <text x="495" y="100" fill="#ff9f1c" font-size="11" font-family="Rajdhani">R₂</text>
+
+        <text x="440" y="178" text-anchor="middle" fill="rgba(255,159,28,0.6)" font-size="11" font-family="Rajdhani">1/Req = 1/R₁+1/R₂</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 8 — Circuitos serie y paralelo</p>
+
+    <h3>Potencia eléctrica</h3>
+    <div class="formula-box" style="border-color:#ff9f1c;">
+      <div class="formula-label" style="color:#ff9f1c;">Potencia disipada</div>
+      $$P = V \cdot I = I^2 R = \frac{V^2}{R} \qquad \text{(Watts, W)}$$
+      <div class="formula-desc">
+        La energía consumida en un tiempo $t$ es: $E = P\cdot t$. En la factura eléctrica,
+        la energía se mide en kWh: $1\,\text{kWh} = 3{,}6\times10^6\,\text{J}$.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SEGURIDAD -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Seguridad Eléctrica</h2>
+    <p>La electricidad es peligrosa. La corriente que atraviesa el cuerpo humano puede causar
+    desde un leve hormigueo hasta la muerte, dependiendo de su intensidad, duración y trayecto.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Corriente (mA)</th><th>Efecto en el cuerpo humano</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 — 5 mA</td><td>Sensación de cosquilleo, sin daño</td></tr>
+        <tr><td>10 — 20 mA</td><td>Contracción muscular, dificultad para soltar</td></tr>
+        <tr><td>50 — 100 mA</td><td>Fibrilación ventricular (riesgo de muerte)</td></tr>
+        <tr><td>100 — 300 mA</td><td>Quemaduras graves, muerte probable</td></tr>
+        <tr><td>>300 mA</td><td>Quemaduras severas, paro cardíaco</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Dispositivos de protección</h3>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🔌</div>
+        <h4>Fusibles</h4>
+        <p>Alambre de bajo punto de fusión que se "quema" cuando la corriente supera un valor,
+        interrumpiendo el circuito. Son de uso único.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔘</div>
+        <h4>Llaves térmicas</h4>
+        <p>Interruptores automáticos que detectan sobrecalentamiento por exceso de corriente
+        y abren el circuito. Son rearme manual.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">⚡</div>
+        <h4>Disyuntores diferencial</h4>
+        <p>Detecta diferencias entre la corriente de ida y vuelta (fuga a tierra) y corta el circuito
+        en milisegundos. Protegen contra electrocución.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🌍</div>
+        <h4>Puesta a tierra</h4>
+        <p>Conecta las carcasas metálicas de los aparatos al suelo. Si hay una falla, la corriente
+        va a tierra en lugar de pasar por el cuerpo de alguien que toque el aparato.</p>
+      </div>
+    </div>
+
+    <div class="note-box" style="border-color:#ff9f1c;">
+      <strong>Instalación domiciliaria argentina:</strong> Tensión de 220 V (fase-neutro), frecuencia 50 Hz.
+      La toma de 3 patas incluye: <em>fase</em> (línea activa), <em>neutro</em> (retorno) y <em>tierra</em> (protección).
+    </div>
+  </section>
+
+  <!-- ACTIVIDADES -->
+  <section class="section-block fade-in">
+    <h2 style="color:#ff9f1c;border-color:rgba(255,159,28,0.2);">⚡ Actividades</h2>
+    <div class="activity-box" style="border-color:rgba(255,159,28,0.3);">
+      <div class="act-label">▶ Práctica y Desafíos</div>
+      <ol>
+        <li>Tres resistores $R_1=10\,\Omega$, $R_2=20\,\Omega$ y $R_3=30\,\Omega$ se conectan en paralelo
+        a una batería de $12\,\text{V}$. Calcular: a) $R_{eq}$, b) corriente total, c) corriente en cada rama.</li>
+        <li>Un circuito mixto tiene $R_1=5\,\Omega$ en serie con la combinación paralela de $R_2=10\,\Omega$
+        y $R_3=10\,\Omega$, conectado a $15\,\text{V}$. Calcular la corriente total y la tensión en cada resistor.</li>
+        <li>Aplicar la ley de Kirchhoff de mallas al circuito: una batería $\varepsilon_1=9\,\text{V}$ en serie
+        con $R_1=3\,\Omega$ y $R_2=6\,\Omega$. Verificar que la suma de caídas de tensión iguala la FEM.</li>
+        <li>Una plancha eléctrica de $P=2000\,\text{W}$ se usa $1{,}5\,\text{h}$ por día. Calcular:
+        a) energía consumida en kWh, b) corriente que consume, c) resistencia de la resistencia interna.</li>
+        <li><strong>Desafío:</strong> Diseñá un circuito de 4 resistores que tenga una resistencia equivalente
+        de exactamente $12\,\Omega$ usando solo resistores de $8\,\Omega$ y $24\,\Omega$.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>Física 5° Año — <strong>Prof. Javier Pereyra</strong> — Eje 3: Circuitos</p>
+</footer>
+
+<script>
+function calcOhm(find) {
+  const v = parseFloat(document.getElementById('ohm-v').value);
+  const i = parseFloat(document.getElementById('ohm-i').value);
+  const r = parseFloat(document.getElementById('ohm-r').value);
+  const res = document.getElementById('ohm-result');
+
+  if (find === 'r') {
+    if (isNaN(v)||isNaN(i)||i===0) { res.textContent = 'Ingresá V e I para calcular R.'; return; }
+    const val = (v/i).toFixed(4);
+    document.getElementById('ohm-r').value = val;
+    res.textContent = `R = V / I = ${v} / ${i} = ${val} Ω`;
+  } else if (find === 'v') {
+    if (isNaN(i)||isNaN(r)) { res.textContent = 'Ingresá I y R para calcular V.'; return; }
+    const val = (i*r).toFixed(4);
+    document.getElementById('ohm-v').value = val;
+    res.textContent = `V = I · R = ${i} × ${r} = ${val} V`;
+  } else {
+    if (isNaN(v)||isNaN(r)||r===0) { res.textContent = 'Ingresá V y R para calcular I.'; return; }
+    const val = (v/r).toFixed(4);
+    document.getElementById('ohm-i').value = val;
+    res.textContent = `I = V / R = ${v} / ${r} = ${val} A`;
+  }
+}
+function clearOhm() {
+  ['ohm-v','ohm-i','ohm-r'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('ohm-result').textContent = '';
+}
+
+/* Theme toggle */
+</script>
+
+<script src="shared.js" defer></script>
+</body>
+</html>

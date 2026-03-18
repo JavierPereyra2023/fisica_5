@@ -1,0 +1,1243 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Electricidad | Física 5° Año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+/* ══════════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════════ */
+:root{
+  --bg0:#010810;--bg1:#020f1f;--surface:rgba(4,26,48,.75);
+  --border:rgba(255,209,102,.18);--border-h:rgba(255,209,102,.5);
+  --accent:#ffd166;--accent2:#ffe599;
+  --white:#eef6ff;--dim:#8fb8d4;--card-bg:rgba(4,26,48,.7);
+  --radius:14px;--radius-sm:8px;
+  --font-head:'Orbitron',sans-serif;
+  --font-ui:'Rajdhani',sans-serif;
+  --font-body:'Inter',sans-serif;
+
+  /* Section colors */
+  --s1:#ff6b6b; --s2:#ffd166; --s3:#4dd9ff;
+  --s4:#06d6a0; --s5:#c77dff; --s6:#ff9f1c;
+}
+[data-theme="light"]{
+  --bg0:#fdf6e3;--bg1:#faecc8;--surface:rgba(255,255,255,.85);
+  --border:rgba(180,130,0,.22);--border-h:rgba(180,130,0,.5);
+  --white:#1a1200;--dim:#5a4500;--card-bg:rgba(255,255,255,.88);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg0);color:var(--white);transition:background .4s,color .4s}
+
+.theme-toggle{
+  position:fixed;top:1.1rem;right:1.4rem;z-index:200;
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:40px;padding:.35rem .85rem;cursor:pointer;
+  font-family:var(--font-ui);font-size:.82rem;font-weight:700;
+  letter-spacing:1px;color:var(--accent);backdrop-filter:blur(10px);
+  transition:background .3s,border-color .3s,transform .2s;user-select:none;
+}
+.theme-toggle:hover{border-color:var(--border-h);transform:scale(1.06)}
+.theme-toggle svg{width:16px;height:16px;fill:currentColor;stroke:none}
+
+/* ── NAV ── */
+.topnav{
+  position:sticky;top:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;
+  padding:.7rem 1.5rem;
+  background:rgba(1,8,16,.9);border-bottom:1px solid rgba(255,209,102,.15);
+  backdrop-filter:blur(14px);transition:background .4s;
+}
+[data-theme="light"] .topnav{background:rgba(253,246,227,.94)}
+.nav-brand{font-family:var(--font-head);font-size:.75rem;font-weight:700;
+  letter-spacing:3px;color:var(--accent);margin-bottom:.45rem;text-decoration:none;}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;}
+.nav-links a{
+  font-family:var(--font-ui);font-size:.86rem;font-weight:600;
+  letter-spacing:.5px;color:var(--dim);text-decoration:none;
+  padding:.3rem .85rem;border-radius:8px;position:relative;
+  transition:color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+.nav-links a::after{content:'';position:absolute;bottom:2px;left:50%;right:50%;
+  height:2px;background:var(--accent);border-radius:2px;transition:left .25s,right .25s;}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--accent);background:rgba(255,209,102,.08);
+  transform:scale(1.1);box-shadow:0 2px 12px rgba(255,209,102,.12);}
+.nav-links a:hover::after,.nav-links a.active::after{left:10%;right:10%}
+.nav-hamburger{display:none;background:none;border:none;color:var(--accent);font-size:1.4rem;cursor:pointer;}
+@media(max-width:640px){
+  .topnav{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+  .nav-brand{margin:0;flex:1}.nav-links{display:none;width:100%;padding-top:.5rem}
+  .nav-links.open{display:flex}.nav-hamburger{display:block}}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{font-family:var(--font-ui);font-size:.8rem;color:var(--dim);
+  padding:.7rem 2rem;background:rgba(1,13,26,.5);border-bottom:1px solid rgba(255,209,102,.12);}
+[data-theme="light"] .breadcrumb{background:rgba(250,236,200,.6);}
+.breadcrumb a{color:var(--accent);text-decoration:none;}
+.breadcrumb span{margin:0 .4rem;opacity:.5}
+
+/* ── HERO ── */
+.page-hero{padding:3.5rem 2rem 2.5rem;text-align:center;
+  background:linear-gradient(180deg,#010810 0%,#1a0e00 60%,var(--bg0) 100%);
+  border-bottom:1px solid rgba(255,209,102,.15);}
+[data-theme="light"] .page-hero{background:linear-gradient(180deg,#faecc8 0%,#fdf6e3 100%);}
+.page-eje{font-family:var(--font-ui);font-size:.76rem;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;color:var(--accent);
+  border:1px solid var(--accent);border-radius:20px;padding:.22rem 1rem;
+  display:inline-block;margin-bottom:1.1rem;background:rgba(0,0,0,.25);}
+.page-title{font-family:var(--font-head);font-size:clamp(1.8rem,5vw,3rem);
+  font-weight:900;color:var(--white);margin-bottom:.7rem;
+  filter:drop-shadow(0 0 22px rgba(255,209,102,.4));}
+.page-intro{max-width:680px;margin:0 auto;color:var(--dim);font-size:1rem;line-height:1.75;}
+
+/* ── STEP PROGRESS ── */
+.step-progress{
+  display:flex;justify-content:center;align-items:center;gap:.4rem;
+  padding:1.2rem 1.5rem;flex-wrap:wrap;
+  background:rgba(1,13,26,.5);border-bottom:1px solid rgba(255,209,102,.12);
+}
+[data-theme="light"] .step-progress{background:rgba(250,236,200,.5);}
+.step-dot{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:.62rem;font-weight:700;
+  border:2px solid;cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s;
+}
+.step-dot:hover{transform:scale(1.18);}
+.step-dot-line{width:28px;height:2px;background:rgba(255,209,102,.2);border-radius:2px;flex-shrink:0;}
+@media(max-width:500px){.step-dot-line{width:12px}.step-dot{width:26px;height:26px;font-size:.5rem}}
+
+/* ── CONTENT ── */
+.content{max-width:1050px;margin:0 auto;padding:0 1.5rem 5rem;}
+
+/* ── STEP BANNER ── */
+.step-banner{
+  display:flex;align-items:center;gap:1.2rem;
+  margin:3.5rem -1.5rem 0;
+  padding:1.5rem 2rem;
+  border-top:1px solid rgba(255,209,102,.12);
+  border-bottom:3px solid currentColor;
+  position:relative;overflow:hidden;
+}
+.step-banner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,currentColor 0%,transparent 75%);
+  opacity:.07;pointer-events:none;
+}
+.step-number{
+  flex-shrink:0;width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:1.1rem;font-weight:900;
+  border:2px solid currentColor;
+  background:rgba(0,0,0,.35);
+  box-shadow:0 0 22px currentColor;
+}
+.step-label{font-family:var(--font-ui);font-size:.65rem;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;opacity:.7;margin-bottom:.2rem;}
+.step-title{font-family:var(--font-head);font-size:1.05rem;font-weight:700;line-height:1.3;}
+.step-tag{
+  margin-left:auto;flex-shrink:0;font-family:var(--font-ui);font-size:.7rem;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid currentColor;border-radius:20px;
+  padding:.18rem .8rem;background:rgba(0,0,0,.3);opacity:.75;display:none;
+}
+@media(min-width:600px){.step-tag{display:block}}
+
+/* ── STEP BODY ── */
+.step-body{padding:2rem 0 .5rem;}
+.step-body p{color:var(--dim);margin-bottom:.9rem;line-height:1.72;}
+.step-body ul,.step-body ol{padding-left:1.4rem;color:var(--dim);margin-bottom:.9rem;}
+.step-body li{margin-bottom:.4rem;line-height:1.65;}
+.step-body h3{font-family:var(--font-ui);font-size:1.05rem;font-weight:700;
+  color:var(--white);margin:1.5rem 0 .55rem;}
+
+/* ── SECTION SEP ── */
+.section-sep{
+  height:1px;margin:2rem -1.5rem 0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,209,102,.2) 20%,rgba(255,209,102,.2) 80%,transparent 100%);
+}
+
+/* ── FORMULA BOX ── */
+.formula-box{
+  background:var(--card-bg);border:1px solid var(--accent);
+  border-radius:var(--radius);padding:1.4rem 1.65rem;margin:1.4rem 0;
+  position:relative;overflow:hidden;}
+.formula-box::before{content:'';position:absolute;top:0;left:0;
+  width:4px;height:100%;background:var(--accent);border-radius:4px 0 0 4px;}
+.formula-label{font-family:var(--font-ui);font-size:.7rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;}
+.formula-desc{font-size:.85rem;color:var(--dim);margin-top:.75rem;line-height:1.65;}
+
+/* ── NOTE BOX ── */
+.note-box{background:rgba(255,209,102,.05);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;
+  margin:1.2rem 0;font-size:.87rem;color:var(--dim);}
+.note-box strong{color:var(--accent);}
+
+/* ── EXAMPLE BOX ── */
+.example-box{
+  background:linear-gradient(135deg,rgba(255,209,102,.07) 0%,rgba(7,37,64,.5) 100%);
+  border:1px solid rgba(255,209,102,.28);border-radius:var(--radius);
+  padding:1.4rem 1.65rem;margin:1.4rem 0;}
+[data-theme="light"] .example-box{background:linear-gradient(135deg,rgba(255,209,102,.12) 0%,rgba(250,236,200,.8) 100%);}
+.ex-label{font-family:var(--font-ui);font-size:.7rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.example-box p{color:var(--dim);font-size:.9rem;margin-bottom:.5rem;}
+
+/* ── CONCEPT GRID ── */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;margin:1.4rem 0;}
+.concept-card{
+  background:var(--card-bg);border:1px solid rgba(255,209,102,.2);
+  border-radius:var(--radius);padding:1.3rem;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.concept-card:hover{border-color:rgba(255,209,102,.5);transform:translateY(-5px);
+  box-shadow:0 8px 28px rgba(255,209,102,.1);}
+.concept-icon{width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:.8rem;}
+.concept-card h4{font-family:var(--font-ui);font-size:.98rem;font-weight:700;color:var(--white);margin-bottom:.35rem;}
+.concept-card p{font-size:.84rem;color:var(--dim);line-height:1.6;margin:0;}
+
+/* ── SVG CARD GRID (animated cards) ── */
+.svg-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin:1.6rem 0;}
+.svg-card{
+  background:var(--card-bg);border:1px solid rgba(255,209,102,.18);
+  border-radius:var(--radius);padding:1.4rem;
+  display:flex;flex-direction:column;gap:.9rem;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+  overflow:hidden;position:relative;
+}
+.svg-card:hover{border-color:rgba(255,209,102,.45);transform:translateY(-6px);
+  box-shadow:0 12px 36px rgba(255,209,102,.1);}
+.svg-card-visual{width:100%;height:130px;display:flex;align-items:center;justify-content:center;}
+.svg-card-visual svg{width:100%;height:100%;}
+.svg-card h4{font-family:var(--font-ui);font-size:1rem;font-weight:700;color:var(--white);}
+.svg-card p{font-size:.84rem;color:var(--dim);line-height:1.6;margin:0;}
+
+/* ── DATA TABLE ── */
+.data-table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:.88rem;}
+.data-table th{background:rgba(255,209,102,.12);color:var(--accent);
+  font-family:var(--font-ui);font-weight:700;letter-spacing:1px;
+  padding:.75rem 1rem;text-align:left;border-bottom:2px solid rgba(255,209,102,.25);}
+.data-table td{padding:.65rem 1rem;color:var(--dim);border-bottom:1px solid rgba(255,209,102,.08);}
+.data-table tr:hover td{background:rgba(255,209,102,.04);}
+
+/* ── SVG FIGURE ── */
+.svg-figure{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(255,209,102,.15);
+  border-radius:var(--radius);overflow:hidden;margin:1.4rem 0;
+  display:flex;align-items:center;justify-content:center;padding:1.2rem;}
+[data-theme="light"] .svg-figure{background:rgba(255,245,220,.6);}
+.svg-figure svg{width:100%;max-width:680px;height:auto;}
+.svg-caption{text-align:center;font-size:.78rem;font-family:var(--font-ui);
+  color:var(--dim);letter-spacing:1px;margin-top:-.4rem;margin-bottom:1.4rem;}
+
+/* ── FOOTER ── */
+.page-footer{text-align:center;padding:2rem 1.5rem;background:#010810;
+  border-top:1px solid rgba(255,209,102,.12);font-family:var(--font-ui);color:var(--dim);font-size:.88rem;}
+.page-footer strong{color:var(--accent);}
+
+/* ══════════════════════════════════════════════
+   SVG ANIMATIONS
+══════════════════════════════════════════════ */
+
+/* Coulomb charges orbit */
+@keyframes orbitPlus{
+  0%{transform:rotate(0deg) translateX(52px) rotate(0deg)}
+  100%{transform:rotate(360deg) translateX(52px) rotate(-360deg)}
+}
+@keyframes orbitMinus{
+  0%{transform:rotate(180deg) translateX(52px) rotate(-180deg)}
+  100%{transform:rotate(540deg) translateX(52px) rotate(-540deg)}
+}
+@keyframes fieldPulse{0%,100%{opacity:.35;r:18}50%{opacity:.7;r:24}}
+@keyframes sparkle{
+  0%,100%{opacity:0;transform:scale(0)}
+  50%{opacity:1;transform:scale(1)}
+}
+
+/* Field lines flow */
+@keyframes flowDash{0%{stroke-dashoffset:120}100%{stroke-dashoffset:0}}
+@keyframes glowE{0%,100%{filter:drop-shadow(0 0 3px #ffd166)}50%{filter:drop-shadow(0 0 9px #ffd166)}}
+
+/* Potential concentric rings */
+@keyframes expandRing{
+  0%{r:8;opacity:.8}
+  100%{r:55;opacity:0}
+}
+
+/* Charging methods */
+@keyframes slideFriction{
+  0%,100%{transform:translateX(0)}
+  40%{transform:translateX(16px)}
+  80%{transform:translateX(-16px)}
+}
+@keyframes sparkJump{
+  0%,100%{opacity:0;transform:translateY(0) scale(0)}
+  50%{opacity:1;transform:translateY(-8px) scale(1)}
+}
+@keyframes inductionShift{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(12px)}
+}
+
+/* Insulator/conductor electrons */
+@keyframes driftElectron{
+  0%{transform:translateX(-40px);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateX(40px);opacity:0}
+}
+@keyframes trappedElectron{
+  0%,100%{transform:translateX(0) translateY(0)}
+  25%{transform:translateX(4px) translateY(-3px)}
+  75%{transform:translateX(-4px) translateY(3px)}
+}
+
+/* Capacitor charge anim */
+@keyframes chargeUp{
+  0%,100%{height:0;opacity:.2}
+  50%{height:38px;opacity:.9}
+}
+@keyframes fieldArrow{
+  0%,100%{opacity:.3;transform:translateX(0)}
+  50%{opacity:1;transform:translateX(4px)}
+}
+
+/* Fade in sections */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp .55s ease both;}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.slide-in{animation:slideInLeft .45s ease both;}
+  </style>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span id="themeLabel">Claro</span>
+</button>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="nav-brand" href="index.html">FÍSICA 5° AÑO — Prof. Javier Pereyra</a>
+  <div class="nav-links" id="navLinks">
+    <a href="vectores.html">Vectores</a>
+    <a href="electricidad.html" class="active">Electricidad</a>
+    <a href="magnetismo.html">Magnetismo</a>
+    <a href="circuitos.html">Circuitos</a>
+    <a href="electromagnetismo.html">Electromag.</a>
+    <a href="optica.html">Óptica</a>
+  </div>
+  <button class="nav-hamburger">&#9776;</button>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Inicio</a><span>/</span> Eje 1 — Fuerza Eléctrica, Energía y Potencial
+</div>
+
+<!-- HERO -->
+<header class="page-hero">
+  <div class="page-eje">Eje 1 — Fuerza Eléctrica, Energía y Potencial</div>
+  <h1 class="page-title">Electricidad</h1>
+  <p class="page-intro">
+    Todo en el universo está constituido por cargas eléctricas. Explorá la fuerza de Coulomb,
+    el campo y potencial eléctrico, los materiales y los capacitores paso a paso.
+  </p>
+</header>
+
+<!-- STEP PROGRESS -->
+<nav class="step-progress" aria-label="Secciones">
+  <a class="step-dot" href="#s1" style="color:var(--s1);border-color:var(--s1);background:rgba(255,107,107,.1);" title="Ley de Coulomb">1</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#s2" style="color:var(--s2);border-color:var(--s2);background:rgba(255,209,102,.1);" title="Formas de cargar">2</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#s3" style="color:var(--s3);border-color:var(--s3);background:rgba(77,217,255,.1);" title="Campo eléctrico">3</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#s4" style="color:var(--s4);border-color:var(--s4);background:rgba(6,214,160,.1);" title="Potencial eléctrico">4</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#s5" style="color:var(--s5);border-color:var(--s5);background:rgba(199,125,255,.1);" title="Materiales">5</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#s6" style="color:var(--s6);border-color:var(--s6);background:rgba(255,159,28,.1);" title="Capacitor">6</a>
+</nav>
+
+<main class="content">
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  SECCIÓN 1 — LEY DE COULOMB                        ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="s1" class="step-banner slide-in" style="color:var(--s1);">
+  <div class="step-number">1</div>
+  <div class="step-info">
+    <div class="step-label">Sección 1 de 6</div>
+    <div class="step-title">Ley de Coulomb — Fuerza entre Cargas Eléctricas</div>
+  </div>
+  <div class="step-tag">Coulomb 1785</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Charles-Augustin de Coulomb estableció que la fuerza entre dos cargas puntuales es
+  <strong>proporcional al producto de sus cargas</strong> e <strong>inversamente proporcional al cuadrado
+  de la distancia</strong>. Es una fuerza de largo alcance, al igual que la gravitatoria.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Ley de Coulomb — Forma vectorial</div>
+    $$\vec{F}_{12} = k \frac{q_1 \, q_2}{r^2}\,\hat{r}_{12}
+    \qquad k = 9\times10^9\;\frac{\text{N·m}^2}{\text{C}^2} = \frac{1}{4\pi\varepsilon_0}$$
+    <div class="formula-desc">
+      $q_1, q_2$ = cargas en Coulombs · $r$ = distancia en metros ·
+      $\hat{r}_{12}$ = versor que apunta de $q_1$ a $q_2$.<br/>
+      $\varepsilon_0 = 8{,}85\times10^{-12}\;\text{C}^2/\text{N·m}^2$ (permitividad del vacío).
+      Si el medio no es vacío, se reemplaza $\varepsilon_0$ por $\varepsilon_0\varepsilon_r$.
+    </div>
+  </div>
+
+  <!-- SVG CARDS animadas -->
+  <div class="svg-card-grid">
+
+    <!-- Card: Repulsión -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ra" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L7,3.5 z" fill="#ff6b6b"/>
+            </marker>
+          </defs>
+          <!-- Electric field aura -->
+          <circle cx="75" cy="65" r="40" fill="rgba(255,107,107,.06)" stroke="rgba(255,107,107,.2)" stroke-width="1" stroke-dasharray="4,3">
+            <animate attributeName="r" values="38;44;38" dur="2.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".4;.8;.4" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="145" cy="65" r="40" fill="rgba(255,107,107,.06)" stroke="rgba(255,107,107,.2)" stroke-width="1" stroke-dasharray="4,3">
+            <animate attributeName="r" values="44;38;44" dur="2.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".8;.4;.8" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Charges -->
+          <circle cx="75" cy="65" r="22" fill="rgba(255,107,107,.25)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="75" y="72" text-anchor="middle" fill="#ff6b6b" font-size="22" font-weight="bold" font-family="sans-serif">+</text>
+          <circle cx="145" cy="65" r="22" fill="rgba(255,107,107,.25)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="145" y="72" text-anchor="middle" fill="#ff6b6b" font-size="22" font-weight="bold" font-family="sans-serif">+</text>
+          <!-- Force arrows (repulsion - outward) -->
+          <line x1="50" y1="65" x2="18" y2="65" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#ra)">
+            <animate attributeName="x2" values="18;8;18" dur="1.8s" repeatCount="indefinite"/>
+          </line>
+          <line x1="170" y1="65" x2="202" y2="65" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#ra)">
+            <animate attributeName="x2" values="202;212;202" dur="1.8s" repeatCount="indefinite"/>
+          </line>
+          <!-- r label -->
+          <line x1="97" y1="55" x2="123" y2="55" stroke="#ffd166" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="110" y="50" text-anchor="middle" fill="#ffd166" font-size="11" font-family="Rajdhani">r</text>
+          <text x="110" y="118" text-anchor="middle" fill="#ff6b6b" font-size="11" font-family="Rajdhani" font-weight="bold">REPULSIÓN</text>
+        </svg>
+      </div>
+      <h4>Cargas del mismo signo → Repulsión</h4>
+      <p>Si $q_1 \cdot q_2 > 0$, la fuerza aleja a las cargas entre sí. Las flechas apuntan hacia afuera del par.</p>
+    </div>
+
+    <!-- Card: Atracción -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="aa" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L7,3.5 z" fill="#4dd9ff"/>
+            </marker>
+          </defs>
+          <!-- Auras -->
+          <circle cx="75" cy="65" r="40" fill="rgba(255,107,107,.06)" stroke="rgba(255,107,107,.2)" stroke-width="1" stroke-dasharray="4,3">
+            <animate attributeName="r" values="38;44;38" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="145" cy="65" r="40" fill="rgba(77,217,255,.06)" stroke="rgba(77,217,255,.2)" stroke-width="1" stroke-dasharray="4,3">
+            <animate attributeName="r" values="44;38;44" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Charges -->
+          <circle cx="75" cy="65" r="22" fill="rgba(255,107,107,.25)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="75" y="72" text-anchor="middle" fill="#ff6b6b" font-size="22" font-weight="bold" font-family="sans-serif">+</text>
+          <circle cx="145" cy="65" r="22" fill="rgba(77,217,255,.25)" stroke="#4dd9ff" stroke-width="2"/>
+          <text x="145" y="74" text-anchor="middle" fill="#4dd9ff" font-size="30" font-weight="bold" font-family="sans-serif">−</text>
+          <!-- Force arrows (attraction - inward) -->
+          <line x1="53" y1="65" x2="95" y2="65" stroke="#4dd9ff" stroke-width="2.5" marker-end="url(#aa)">
+            <animate attributeName="x2" values="95;105;95" dur="1.8s" repeatCount="indefinite"/>
+          </line>
+          <line x1="167" y1="65" x2="125" y2="65" stroke="#4dd9ff" stroke-width="2.5" marker-end="url(#aa)">
+            <animate attributeName="x2" values="125;115;125" dur="1.8s" repeatCount="indefinite"/>
+          </line>
+          <line x1="97" y1="55" x2="123" y2="55" stroke="#ffd166" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="110" y="50" text-anchor="middle" fill="#ffd166" font-size="11" font-family="Rajdhani">r</text>
+          <text x="110" y="118" text-anchor="middle" fill="#4dd9ff" font-size="11" font-family="Rajdhani" font-weight="bold">ATRACCIÓN</text>
+        </svg>
+      </div>
+      <h4>Cargas de signo opuesto → Atracción</h4>
+      <p>Si $q_1 \cdot q_2 < 0$, la fuerza acerca a las cargas. Las flechas apuntan hacia el interior del par.</p>
+    </div>
+
+    <!-- Card: Ley inversa del cuadrado -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Graph F vs r -->
+          <line x1="20" y1="110" x2="200" y2="110" stroke="rgba(255,209,102,.4)" stroke-width="1"/>
+          <line x1="20" y1="110" x2="20" y2="10" stroke="rgba(255,209,102,.4)" stroke-width="1"/>
+          <text x="205" y="114" fill="#ffd166" font-size="10" font-family="Rajdhani">r</text>
+          <text x="14" y="8" fill="#ffd166" font-size="10" font-family="Rajdhani">F</text>
+          <!-- Curve 1/r² -->
+          <path d="M22 15 Q 40 18 60 35 Q 90 60 130 82 Q 160 94 200 100"
+            fill="none" stroke="#ff6b6b" stroke-width="2.5">
+            <animate attributeName="stroke-dasharray" values="0,300;300,0" dur="2s" fill="freeze" begin="0.2s"/>
+          </path>
+          <!-- Tick labels -->
+          <text x="60" y="122" text-anchor="middle" fill="rgba(255,209,102,.6)" font-size="9" font-family="Rajdhani">r</text>
+          <text x="120" y="122" text-anchor="middle" fill="rgba(255,209,102,.6)" font-size="9" font-family="Rajdhani">2r</text>
+          <text x="180" y="122" text-anchor="middle" fill="rgba(255,209,102,.6)" font-size="9" font-family="Rajdhani">3r</text>
+          <line x1="60" y1="108" x2="60" y2="112" stroke="rgba(255,209,102,.4)" stroke-width="1"/>
+          <line x1="120" y1="108" x2="120" y2="112" stroke="rgba(255,209,102,.4)" stroke-width="1"/>
+          <line x1="180" y1="108" x2="180" y2="112" stroke="rgba(255,209,102,.4)" stroke-width="1"/>
+          <!-- Dots showing force reduction -->
+          <circle cx="60" cy="35" r="4" fill="#ff6b6b"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="120" cy="77" r="4" fill="#ffd166"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite" begin="0.7s"/></circle>
+          <circle cx="180" cy="95" r="4" fill="#06d6a0"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite" begin="1.4s"/></circle>
+          <text x="110" y="22" text-anchor="middle" fill="rgba(255,209,102,.8)" font-size="10" font-family="Rajdhani">F ∝ 1/r²</text>
+        </svg>
+      </div>
+      <h4>Ley inversa del cuadrado</h4>
+      <p>Si la distancia se duplica, la fuerza se reduce a <strong>1/4</strong>. Si se triplica, a <strong>1/9</strong>.</p>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Principio de superposición:</strong> Cuando hay múltiples cargas, la fuerza sobre
+    una de ellas es la <strong>suma vectorial</strong> de las fuerzas que ejercen todas las demás:
+    $\vec{F}_{total} = \sum_i \vec{F}_i$.
+  </div>
+
+  <div class="example-box">
+    <div class="ex-label">▶ Ejemplo resuelto</div>
+    <p><strong>Dos cargas</strong> $q_1 = +3\,\mu\text{C}$ y $q_2 = -2\,\mu\text{C}$ separadas $r = 30\,\text{cm}$. Calcular la fuerza.</p>
+    <p>$$F = k\frac{|q_1||q_2|}{r^2} = 9\times10^9 \cdot \frac{3\times10^{-6}\cdot 2\times10^{-6}}{(0{,}3)^2} = \frac{54\times10^{-3}}{0{,}09} = \mathbf{0{,}6\,\text{N}}$$</p>
+    <p>La fuerza es <strong>atractiva</strong> (signos opuestos) con módulo $0{,}6\,\text{N}$.</p>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  SECCIÓN 2 — FORMAS DE CARGAR UN CUERPO           ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="s2" class="step-banner slide-in" style="color:var(--s2);">
+  <div class="step-number">2</div>
+  <div class="step-info">
+    <div class="step-label">Sección 2 de 6</div>
+    <div class="step-title">Formas de Cargar un Cuerpo</div>
+  </div>
+  <div class="step-tag">Electrización</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Un cuerpo neutro tiene igual cantidad de cargas positivas y negativas. Para cargarlo se debe
+  transferir o redistribuir cargas. Existen tres métodos fundamentales de electrización.</p>
+
+  <div class="svg-card-grid">
+
+    <!-- Card: Frotamiento -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Vidrio -->
+          <rect x="20" y="45" width="80" height="40" rx="8" fill="rgba(77,217,255,.12)" stroke="#4dd9ff" stroke-width="1.5">
+            <animateTransform attributeName="transform" type="translate" values="0,0;14,0;0,0;-14,0;0,0" dur="1.8s" repeatCount="indefinite"/>
+          </rect>
+          <text x="60" y="70" text-anchor="middle" fill="#4dd9ff" font-size="11" font-family="Rajdhani" font-weight="bold">VIDRIO</text>
+          <!-- Seda -->
+          <rect x="120" y="45" width="80" height="40" rx="8" fill="rgba(255,107,107,.12)" stroke="#ff6b6b" stroke-width="1.5"/>
+          <text x="160" y="70" text-anchor="middle" fill="#ff6b6b" font-size="11" font-family="Rajdhani" font-weight="bold">SEDA</text>
+          <!-- Sparks between them -->
+          <text x="107" y="62" text-anchor="middle" fill="#ffd166" font-size="14" font-family="sans-serif">⚡</text>
+          <text x="107" y="62" text-anchor="middle" fill="#ffd166" font-size="14">
+            <animate attributeName="opacity" values="0;1;0" dur=".6s" repeatCount="indefinite"/>⚡
+          </text>
+          <!-- e- transfer arrows -->
+          <path d="M 98 78 Q 107 90 118 78" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3,2">
+            <animate attributeName="stroke-dashoffset" values="20;0" dur=".8s" repeatCount="indefinite"/>
+          </path>
+          <text x="107" y="98" text-anchor="middle" fill="rgba(255,209,102,.7)" font-size="9" font-family="Rajdhani">e⁻ →</text>
+          <!-- Result labels -->
+          <text x="60" y="105" text-anchor="middle" fill="#4dd9ff" font-size="10" font-family="Rajdhani">carga +</text>
+          <text x="160" y="105" text-anchor="middle" fill="#ff6b6b" font-size="10" font-family="Rajdhani">carga −</text>
+          <text x="110" y="122" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani" font-weight="bold">FROTAMIENTO</text>
+        </svg>
+      </div>
+      <h4>Por Frotamiento</h4>
+      <p>Al frotar dos materiales (ej. vidrio con seda), los electrones se transfieren de uno al otro. El que los pierde queda con carga <strong>+</strong> y el que los gana con <strong>−</strong>.</p>
+    </div>
+
+    <!-- Card: Contacto -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Charged sphere -->
+          <circle cx="70" cy="65" r="30" fill="rgba(255,209,102,.15)" stroke="#ffd166" stroke-width="2"/>
+          <text x="70" y="72" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold" font-family="sans-serif">+++</text>
+          <text x="70" y="105" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani">esfera cargada</text>
+          <!-- Neutral sphere -->
+          <circle cx="150" cy="65" r="30" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+          <text x="150" y="68" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="10" font-family="Rajdhani">neutra</text>
+          <text x="150" y="105" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="10" font-family="Rajdhani">esfera neutra</text>
+          <!-- Animated contact spark -->
+          <circle r="4" fill="#ffd166" opacity="0">
+            <animateMotion path="M70,65 Q110,40 150,65" dur="1.5s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+            <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Plus signs appearing on right -->
+          <g>
+            <text x="165" y="58" fill="#ffd166" font-size="12" font-weight="bold">+</text>
+            <animate attributeName="opacity" values="0;0;1" dur="1.5s" repeatCount="indefinite"/>
+          </g>
+          <text x="110" y="122" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani" font-weight="bold">CONTACTO</text>
+        </svg>
+      </div>
+      <h4>Por Contacto</h4>
+      <p>Al tocar un cuerpo cargado con uno neutro, parte de la carga se transfiere. Ambos quedan con el <strong>mismo signo</strong> de carga (la que tenía el original).</p>
+    </div>
+
+    <!-- Card: Inducción -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Charge source -->
+          <circle cx="35" cy="65" r="22" fill="rgba(255,107,107,.2)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="35" y="72" text-anchor="middle" fill="#ff6b6b" font-size="18" font-weight="bold" font-family="sans-serif">+</text>
+          <!-- Conductor bar -->
+          <rect x="75" y="40" width="120" height="50" rx="8" fill="rgba(77,217,255,.1)" stroke="#4dd9ff" stroke-width="1.5"/>
+          <!-- Induced - charges (near source) -->
+          <text x="95" y="68" fill="#4dd9ff" font-size="13" font-weight="bold" font-family="sans-serif">− −</text>
+          <!-- Induced + charges (far from source) -->
+          <text x="155" y="68" fill="#ff6b6b" font-size="13" font-weight="bold" font-family="sans-serif">+ +</text>
+          <!-- Electron shift animation -->
+          <circle r="3" fill="#4dd9ff">
+            <animateMotion path="M185,65 Q140,65 95,65" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3" fill="#4dd9ff">
+            <animateMotion path="M185,65 Q140,65 95,65" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+          </circle>
+          <text x="110" y="105" text-anchor="middle" fill="#4dd9ff" font-size="10" font-family="Rajdhani">sin contacto</text>
+          <text x="110" y="122" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani" font-weight="bold">INDUCCIÓN</text>
+        </svg>
+      </div>
+      <h4>Por Inducción</h4>
+      <p>Acercando una carga a un conductor (sin tocarlo), las cargas internas se redistribuyen. No hay transferencia de carga; el cuerpo permanece neutro globalmente.</p>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Conservación de la carga:</strong> En cualquier proceso de electrización, la carga total del sistema se conserva. La carga no se crea ni destruye, solo se transfiere o redistribuye.
+    La carga está cuantizada: $q = n \cdot e$, con $e = 1{,}6\times10^{-19}\,\text{C}$.
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  SECCIÓN 3 — CAMPO ELÉCTRICO                       ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="s3" class="step-banner slide-in" style="color:var(--s3);">
+  <div class="step-number">3</div>
+  <div class="step-info">
+    <div class="step-label">Sección 3 de 6</div>
+    <div class="step-title">Campo Eléctrico $\vec{E}$</div>
+  </div>
+  <div class="step-tag">Líneas de campo</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>En lugar de describir la fuerza entre dos cargas, el <strong>campo eléctrico</strong> describe
+  la perturbación del espacio creada por una carga. Cualquier carga colocada en ese campo
+  experimentará una fuerza.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Definición y campo de una carga puntual</div>
+    $$\vec{E} = \frac{\vec{F}}{q_0} \qquad \Rightarrow \qquad \vec{F} = q_0\,\vec{E}$$
+    $$\text{Carga puntual:}\quad \vec{E} = k\frac{q}{r^2}\,\hat{r}$$
+    <div class="formula-desc">
+      $q_0$ = carga de prueba (positiva, infinitesimal). La dirección de $\vec{E}$ es la que tomaría una carga positiva.
+      Unidades: $[\vec{E}] = \text{N/C} = \text{V/m}$.
+    </div>
+  </div>
+
+  <!-- Animated SVG cards for field lines -->
+  <div class="svg-card-grid">
+
+    <!-- Card: Carga positiva -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="eA" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#ff6b6b"/>
+            </marker>
+          </defs>
+          <!-- Radial field lines outward -->
+          <g stroke="#ff6b6b" stroke-width="1.4" fill="none" marker-end="url(#eA)">
+            <line x1="110" y1="65" x2="155" y2="65"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.5s" repeatCount="indefinite"/></line>
+            <line x1="110" y1="65" x2="65" y2="65"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.5s" repeatCount="indefinite" begin="0.2s"/></line>
+            <line x1="110" y1="65" x2="110" y2="20"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.5s" repeatCount="indefinite" begin="0.4s"/></line>
+            <line x1="110" y1="65" x2="110" y2="110"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.5s" repeatCount="indefinite" begin="0.6s"/></line>
+            <line x1="110" y1="65" x2="142" y2="33"><animate attributeName="stroke-dasharray" values="0,50;50,0" dur="1.5s" repeatCount="indefinite" begin="0.1s"/></line>
+            <line x1="110" y1="65" x2="142" y2="97"><animate attributeName="stroke-dasharray" values="0,50;50,0" dur="1.5s" repeatCount="indefinite" begin="0.3s"/></line>
+            <line x1="110" y1="65" x2="78" y2="33"><animate attributeName="stroke-dasharray" values="0,50;50,0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/></line>
+            <line x1="110" y1="65" x2="78" y2="97"><animate attributeName="stroke-dasharray" values="0,50;50,0" dur="1.5s" repeatCount="indefinite" begin="0.7s"/></line>
+          </g>
+          <circle cx="110" cy="65" r="16" fill="rgba(255,107,107,.25)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="110" y="72" text-anchor="middle" fill="#ff6b6b" font-size="18" font-weight="bold" font-family="sans-serif">+</text>
+          <text x="110" y="124" text-anchor="middle" fill="#ff6b6b" font-size="10" font-family="Rajdhani" font-weight="bold">CARGA POSITIVA</text>
+        </svg>
+      </div>
+      <h4>Campo de carga positiva</h4>
+      <p>Las líneas de campo <strong>salen</strong> de la carga positiva en todas las direcciones. El campo apunta hacia afuera.</p>
+    </div>
+
+    <!-- Card: Carga negativa -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="eB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#4dd9ff"/>
+            </marker>
+          </defs>
+          <g stroke="#4dd9ff" stroke-width="1.4" fill="none" marker-end="url(#eB)">
+            <line x1="155" y1="65" x2="126" y2="65"><animate attributeName="stroke-dasharray" values="0,40;40,0" dur="1.5s" repeatCount="indefinite"/></line>
+            <line x1="65" y1="65" x2="94" y2="65"><animate attributeName="stroke-dasharray" values="0,40;40,0" dur="1.5s" repeatCount="indefinite" begin="0.2s"/></line>
+            <line x1="110" y1="20" x2="110" y2="49"><animate attributeName="stroke-dasharray" values="0,40;40,0" dur="1.5s" repeatCount="indefinite" begin="0.4s"/></line>
+            <line x1="110" y1="110" x2="110" y2="81"><animate attributeName="stroke-dasharray" values="0,40;40,0" dur="1.5s" repeatCount="indefinite" begin="0.6s"/></line>
+            <line x1="142" y1="33" x2="122" y2="53"><animate attributeName="stroke-dasharray" values="0,35;35,0" dur="1.5s" repeatCount="indefinite" begin="0.1s"/></line>
+            <line x1="142" y1="97" x2="122" y2="77"><animate attributeName="stroke-dasharray" values="0,35;35,0" dur="1.5s" repeatCount="indefinite" begin="0.3s"/></line>
+            <line x1="78" y1="33" x2="98" y2="53"><animate attributeName="stroke-dasharray" values="0,35;35,0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/></line>
+            <line x1="78" y1="97" x2="98" y2="77"><animate attributeName="stroke-dasharray" values="0,35;35,0" dur="1.5s" repeatCount="indefinite" begin="0.7s"/></line>
+          </g>
+          <circle cx="110" cy="65" r="16" fill="rgba(77,217,255,.25)" stroke="#4dd9ff" stroke-width="2"/>
+          <text x="110" y="74" text-anchor="middle" fill="#4dd9ff" font-size="28" font-weight="bold" font-family="sans-serif">−</text>
+          <text x="110" y="124" text-anchor="middle" fill="#4dd9ff" font-size="10" font-family="Rajdhani" font-weight="bold">CARGA NEGATIVA</text>
+        </svg>
+      </div>
+      <h4>Campo de carga negativa</h4>
+      <p>Las líneas de campo <strong>convergen</strong> hacia la carga negativa. El campo apunta hacia adentro (hacia la carga).</p>
+    </div>
+
+    <!-- Card: Dipolo -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="eC" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#ffd166"/>
+            </marker>
+          </defs>
+          <!-- Dipole field lines -->
+          <g stroke="#ffd166" stroke-width="1.3" fill="none" opacity=".8" marker-end="url(#eC)">
+            <path d="M 68,65 Q 110,30 152,65">
+              <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+            </path>
+            <path d="M 68,65 Q 110,100 152,65">
+              <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+            </path>
+            <path d="M 68,65 Q 55,10 110,10 Q 165,10 152,65">
+              <animate attributeName="stroke-dasharray" values="0,160;160,0" dur="2.5s" repeatCount="indefinite" begin="0.2s"/>
+            </path>
+            <path d="M 68,65 Q 55,120 110,120 Q 165,120 152,65">
+              <animate attributeName="stroke-dasharray" values="0,160;160,0" dur="2.5s" repeatCount="indefinite" begin="0.7s"/>
+            </path>
+            <line x1="68" y1="65" x2="152" y2="65">
+              <animate attributeName="stroke-dasharray" values="0,84;84,0" dur="1.8s" repeatCount="indefinite"/>
+            </line>
+          </g>
+          <circle cx="68" cy="65" r="14" fill="rgba(255,107,107,.25)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="68" y="72" text-anchor="middle" fill="#ff6b6b" font-size="16" font-weight="bold" font-family="sans-serif">+</text>
+          <circle cx="152" cy="65" r="14" fill="rgba(77,217,255,.25)" stroke="#4dd9ff" stroke-width="2"/>
+          <text x="152" y="73" text-anchor="middle" fill="#4dd9ff" font-size="22" font-weight="bold" font-family="sans-serif">−</text>
+          <text x="110" y="122" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani" font-weight="bold">DIPOLO ELÉCTRICO</text>
+        </svg>
+      </div>
+      <h4>Dipolo eléctrico</h4>
+      <p>Las líneas van desde la carga <span style="color:#ff6b6b">positiva</span> hacia la <span style="color:#4dd9ff">negativa</span>. El campo es más intenso entre las cargas (líneas más densas).</p>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Propiedades de las líneas de campo:</strong> Nunca se cruzan · Son más densas donde el campo es más intenso · Son perpendiculares a superficies conductoras · Salen de cargas + y entran en cargas −.
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  SECCIÓN 4 — POTENCIAL ELÉCTRICO                   ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="s4" class="step-banner slide-in" style="color:var(--s4);">
+  <div class="step-number">4</div>
+  <div class="step-info">
+    <div class="step-label">Sección 4 de 6</div>
+    <div class="step-title">Potencial Eléctrico $V$ y Energía Potencial</div>
+  </div>
+  <div class="step-tag">Volt · Energía</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>El <strong>potencial eléctrico</strong> es una magnitud <em>escalar</em> que describe cuánta energía
+  por unidad de carga tiene una región del espacio. Permite calcular el trabajo del campo sin necesidad
+  de vectores, lo que simplifica enormemente los problemas.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Potencial y energía potencial eléctrica</div>
+    $$V = k\frac{q}{r} \qquad [\text{Volt} = \text{J/C}]$$
+    $$U = k\frac{q_1 q_2}{r} \qquad W_{A\to B} = q\,(V_A - V_B) = -\Delta U$$
+    $$\Delta V = V_B - V_A = -\int_A^B \vec{E}\cdot d\vec{l}$$
+    <div class="formula-desc">
+      El campo conservativo implica que el trabajo es independiente del camino.
+      Analogía: el potencial eléctrico es como la "altura" para la gravedad.
+      Una carga positiva "cae" desde mayor potencial hacia menor.
+    </div>
+  </div>
+
+  <div class="svg-card-grid">
+
+    <!-- Card: Superficies equipotenciales -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Equipotential rings animadas -->
+          <circle cx="110" cy="65" r="12" fill="none" stroke="rgba(6,214,160,.9)" stroke-width="2" stroke-dasharray="none"/>
+          <circle cx="110" cy="65" r="28" fill="none" stroke="rgba(6,214,160,.65)" stroke-width="1.5" stroke-dasharray="6,3"/>
+          <circle cx="110" cy="65" r="44" fill="none" stroke="rgba(6,214,160,.4)" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <circle cx="110" cy="65" r="58" fill="none" stroke="rgba(6,214,160,.2)" stroke-width="1" stroke-dasharray="4,5"/>
+          <!-- Expanding pulse ring -->
+          <circle cx="110" cy="65" r="12" fill="none" stroke="#06d6a0" stroke-width="1">
+            <animate attributeName="r" values="12;62;12" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".9;0;.9" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Central charge -->
+          <circle cx="110" cy="65" r="12" fill="rgba(255,107,107,.3)" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="110" y="72" text-anchor="middle" fill="#ff6b6b" font-size="14" font-weight="bold" font-family="sans-serif">+</text>
+          <!-- V labels -->
+          <text x="148" y="30" fill="rgba(6,214,160,.7)" font-size="9" font-family="Rajdhani">V₁</text>
+          <text x="157" y="40" fill="rgba(6,214,160,.55)" font-size="9" font-family="Rajdhani">V₂</text>
+          <text x="166" y="52" fill="rgba(6,214,160,.38)" font-size="9" font-family="Rajdhani">V₃</text>
+          <text x="110" y="122" text-anchor="middle" fill="#06d6a0" font-size="10" font-family="Rajdhani" font-weight="bold">EQUIPOTENCIALES</text>
+        </svg>
+      </div>
+      <h4>Superficies Equipotenciales</h4>
+      <p>Son superficies donde $V = \text{cte}$. Siempre son <strong>perpendiculares</strong> a las líneas de campo. Moverse sobre ellas no requiere trabajo.</p>
+    </div>
+
+    <!-- Card: Analogía altura-potencial -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- "Colina" de potencial -->
+          <path d="M10,110 Q55,110 80,40 Q110,10 140,40 Q165,110 210,110" fill="rgba(6,214,160,.08)" stroke="rgba(6,214,160,.4)" stroke-width="1.5"/>
+          <!-- Charge rolling down -->
+          <circle r="8" fill="rgba(255,107,107,.8)" stroke="#ff6b6b" stroke-width="1.5">
+            <animateMotion path="M80,37 Q95,55 110,70 Q125,85 140,37" dur="2.5s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1"/>
+          </circle>
+          <text x="110" y="72" text-anchor="middle" fill="#ff6b6b" font-size="11" font-family="Rajdhani" font-weight="bold">+q</text>
+          <!-- Labels -->
+          <text x="40" y="85" fill="rgba(6,214,160,.8)" font-size="10" font-family="Rajdhani">V alto</text>
+          <text x="160" y="85" fill="rgba(6,214,160,.5)" font-size="10" font-family="Rajdhani">V bajo</text>
+          <line x1="10" y1="112" x2="210" y2="112" stroke="rgba(255,209,102,.3)" stroke-width="1"/>
+          <text x="110" y="125" text-anchor="middle" fill="#06d6a0" font-size="9" font-family="Rajdhani">+q se mueve de V alto → V bajo</text>
+        </svg>
+      </div>
+      <h4>Analogía Gravitatoria</h4>
+      <p>Como una pelota rueda cuesta abajo, una carga <strong>+</strong> se mueve de mayor a menor potencial. El campo realiza trabajo positivo en este proceso.</p>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon" style="background:rgba(6,214,160,.12);font-size:1.4rem;">🔋</div>
+      <h4>Voltaje (ΔV)</h4>
+      <p>Lo que mide un voltímetro. Es la diferencia de potencial entre dos puntos. $\Delta V = 1\,\text{V} \Rightarrow$ el campo hace $1\,\text{J}$ de trabajo por cada Coulomb.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon" style="background:rgba(6,214,160,.12);font-size:1.4rem;">⚡</div>
+      <h4>Electronvolt (eV)</h4>
+      <p>Unidad práctica de energía: $1\,\text{eV} = 1{,}6\times10^{-19}\,\text{J}$. Es la energía que gana un electrón al atravesar $\Delta V = 1\,\text{V}$.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon" style="background:rgba(6,214,160,.12);font-size:1.4rem;">🎯</div>
+      <h4>Campo y potencial</h4>
+      <p>El campo eléctrico apunta en la dirección de mayor descenso del potencial: $\vec{E} = -\nabla V$ (apunta de mayor $V$ a menor $V$).</p>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="ex-label">▶ Ejemplo resuelto</div>
+    <p>Un electrón ($q = -1{,}6\times10^{-19}\,\text{C}$, $m = 9{,}1\times10^{-31}\,\text{kg}$) parte del reposo y es acelerado por $\Delta V = 1000\,\text{V}$. ¿Cuál es su velocidad final?</p>
+    <p>$$|q|\Delta V = \tfrac{1}{2}mv^2 \quad\Rightarrow\quad v = \sqrt{\frac{2|q|\Delta V}{m}} = \sqrt{\frac{2\cdot1{,}6\times10^{-19}\cdot1000}{9{,}1\times10^{-31}}} \approx \mathbf{1{,}88\times10^7\,\text{m/s}}$$</p>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  SECCIÓN 5 — MATERIALES AISLANTES Y CONDUCTORES   ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="s5" class="step-banner slide-in" style="color:var(--s5);">
+  <div class="step-number">5</div>
+  <div class="step-info">
+    <div class="step-label">Sección 5 de 6</div>
+    <div class="step-title">Materiales Aislantes y Conductores</div>
+  </div>
+  <div class="step-tag">Propiedades eléctricas</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>La diferencia entre conductores y aislantes está en la <strong>libertad de movimiento de los electrones</strong>.
+  Esta propiedad determina cómo responde cada material ante un campo eléctrico externo y es la base
+  de toda la tecnología eléctrica.</p>
+
+  <div class="svg-card-grid">
+
+    <!-- Card: Conductor -->
+    <div class="svg-card" style="border-color:rgba(255,209,102,.3);">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Conductor body -->
+          <rect x="20" y="35" width="180" height="60" rx="10" fill="rgba(255,209,102,.1)" stroke="#ffd166" stroke-width="1.5"/>
+          <!-- Fixed positive ions (lattice) -->
+          <g fill="#ffd166" opacity=".4">
+            <circle cx="50" cy="65" r="5"/><circle cx="80" cy="65" r="5"/><circle cx="110" cy="65" r="5"/>
+            <circle cx="140" cy="65" r="5"/><circle cx="170" cy="65" r="5"/>
+            <circle cx="65" cy="50" r="5"/><circle cx="95" cy="50" r="5"/><circle cx="125" cy="50" r="5"/><circle cx="155" cy="50" r="5"/>
+            <circle cx="65" cy="80" r="5"/><circle cx="95" cy="80" r="5"/><circle cx="125" cy="80" r="5"/><circle cx="155" cy="80" r="5"/>
+          </g>
+          <!-- Free electrons drifting -->
+          <circle r="4" fill="#4dd9ff" opacity=".9">
+            <animateMotion path="M 180,55 L 20,55 L 20,75 L 180,75 L 180,55" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4" fill="#4dd9ff" opacity=".9">
+            <animateMotion path="M 180,55 L 20,55 L 20,75 L 180,75 L 180,55" dur="3s" begin="1s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="4" fill="#4dd9ff" opacity=".9">
+            <animateMotion path="M 180,55 L 20,55 L 20,75 L 180,75 L 180,55" dur="3s" begin="2s" repeatCount="indefinite"/>
+          </circle>
+          <text x="110" y="118" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani" font-weight="bold">CONDUCTOR (ej: cobre)</text>
+        </svg>
+      </div>
+      <h4>Conductores Eléctricos</h4>
+      <p>Los electrones de valencia se mueven libremente por la red cristalina (electrones libres). Bajo un campo externo, se redistribuyen en la superficie. El campo interno es <strong>nulo</strong> en equilibrio.</p>
+    </div>
+
+    <!-- Card: Aislante -->
+    <div class="svg-card" style="border-color:rgba(199,125,255,.3);">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Insulator body -->
+          <rect x="20" y="35" width="180" height="60" rx="10" fill="rgba(199,125,255,.08)" stroke="#c77dff" stroke-width="1.5"/>
+          <!-- Atoms with bound electrons -->
+          <g>
+            <!-- Row 1 -->
+            <circle cx="55" cy="52" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <circle cx="95" cy="52" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <circle cx="135" cy="52" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <circle cx="175" cy="52" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <!-- Row 2 -->
+            <circle cx="55" cy="78" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <circle cx="95" cy="78" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <circle cx="135" cy="78" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <circle cx="175" cy="78" r="7" fill="rgba(199,125,255,.2)" stroke="#c77dff" stroke-width="1"/>
+            <!-- Bound electrons oscillating slightly -->
+            <circle cx="55" cy="52" r="3" fill="#4dd9ff">
+              <animate attributeName="cx" values="52;58;52" dur="1.2s" repeatCount="indefinite"/>
+              <animate attributeName="cy" values="52;49;52" dur="1.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="95" cy="52" r="3" fill="#4dd9ff">
+              <animate attributeName="cx" values="92;98;92" dur="1.4s" repeatCount="indefinite"/>
+              <animate attributeName="cy" values="55;49;55" dur="1.4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="135" cy="78" r="3" fill="#4dd9ff">
+              <animate attributeName="cx" values="132;138;132" dur="1.1s" repeatCount="indefinite"/>
+              <animate attributeName="cy" values="75;81;75" dur="1.1s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="175" cy="78" r="3" fill="#4dd9ff">
+              <animate attributeName="cx" values="172;178;172" dur="1.3s" repeatCount="indefinite"/>
+              <animate attributeName="cy" values="78;72;78" dur="1.3s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+          <text x="110" y="118" text-anchor="middle" fill="#c77dff" font-size="10" font-family="Rajdhani" font-weight="bold">AISLANTE (ej: plástico)</text>
+        </svg>
+      </div>
+      <h4>Aislantes (Dieléctricos)</h4>
+      <p>Los electrones están fuertemente ligados a sus átomos. No hay corriente eléctrica. Bajo un campo externo, los átomos se polarizan levemente (dipolo inducido), pero los e⁻ no se desplazan libremente.</p>
+    </div>
+
+    <!-- Card: Semiconductor -->
+    <div class="svg-card" style="border-color:rgba(6,214,160,.3);">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Si lattice -->
+          <rect x="20" y="35" width="180" height="60" rx="10" fill="rgba(6,214,160,.08)" stroke="#06d6a0" stroke-width="1.5"/>
+          <!-- Some atoms -->
+          <g fill="rgba(6,214,160,.25)" stroke="#06d6a0" stroke-width="1">
+            <circle cx="55" cy="65" r="8"/>
+            <circle cx="90" cy="52" r="8"/>
+            <circle cx="90" cy="78" r="8"/>
+            <circle cx="125" cy="65" r="8"/>
+            <circle cx="160" cy="52" r="8"/>
+            <circle cx="160" cy="78" r="8"/>
+            <circle cx="195" cy="65" r="8"/>
+          </g>
+          <!-- Bonds -->
+          <g stroke="rgba(6,214,160,.35)" stroke-width="1.2">
+            <line x1="63" y1="65" x2="82" y2="56"/>
+            <line x1="63" y1="65" x2="82" y2="74"/>
+            <line x1="98" y1="52" x2="117" y2="60"/>
+            <line x1="98" y1="78" x2="117" y2="70"/>
+            <line x1="133" y1="65" x2="152" y2="56"/>
+            <line x1="133" y1="65" x2="152" y2="74"/>
+            <line x1="168" y1="52" x2="187" y2="60"/>
+            <line x1="168" y1="78" x2="187" y2="70"/>
+          </g>
+          <!-- Occasional free electron -->
+          <circle r="3.5" fill="#ffd166" opacity=".9">
+            <animateMotion path="M55,65 Q90,52 125,65 Q160,78 195,65" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <text x="110" y="118" text-anchor="middle" fill="#06d6a0" font-size="10" font-family="Rajdhani" font-weight="bold">SEMICONDUCTOR (ej: silicio)</text>
+        </svg>
+      </div>
+      <h4>Semiconductores</h4>
+      <p>Conductividad intermedia, controlable por temperatura o dopaje. Son la base de transistores, diodos y circuitos integrados. Ej: Silicio (Si), Germanio (Ge).</p>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon" style="background:rgba(199,125,255,.1);font-size:1.4rem;">🏠</div>
+      <h4>Jaula de Faraday</h4>
+      <p>El campo eléctrico dentro de un conductor hueco en equilibrio es exactamente <strong>cero</strong>. Las cargas se redistribuyen en la superficie exterior, apantallando el interior.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon" style="background:rgba(199,125,255,.1);font-size:1.4rem;">⚡</div>
+      <h4>Campo en la superficie</h4>
+      <p>En la superficie de un conductor cargado, el campo es perpendicular a ella y vale $E = \sigma/\varepsilon_0$, donde $\sigma$ es la densidad superficial de carga.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon" style="background:rgba(199,125,255,.1);font-size:1.4rem;">📐</div>
+      <h4>Polarización dieléctrica</h4>
+      <p>En aislantes bajo un campo externo, los dipolos atómicos se alinean, generando un campo interno opuesto que reduce el campo total. Factor: $\varepsilon_r > 1$.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  SECCIÓN 6 — CAPACITOR                             ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="s6" class="step-banner slide-in" style="color:var(--s6);">
+  <div class="step-number">6</div>
+  <div class="step-info">
+    <div class="step-label">Sección 6 de 6</div>
+    <div class="step-title">Capacitor — Almacenamiento de Energía Eléctrica</div>
+  </div>
+  <div class="step-tag">Capacitancia</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Un <strong>capacitor</strong> (o condensador) almacena energía en forma de campo eléctrico entre
+  dos placas conductoras separadas por un dieléctrico. Es uno de los componentes fundamentales
+  de todos los circuitos electrónicos.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Capacitancia y energía almacenada</div>
+    $$C = \frac{Q}{V} \quad [\text{Farad, F}]
+    \qquad C_{plano} = \varepsilon_0\,\varepsilon_r\,\frac{A}{d}$$
+    $$U = \frac{1}{2}CV^2 = \frac{Q^2}{2C} = \frac{QV}{2}
+    \qquad E_{campo} = \frac{\sigma}{\varepsilon_0} = \frac{V}{d}$$
+    <div class="formula-desc">
+      $A$ = área de las placas · $d$ = separación · $\varepsilon_r$ = permitividad relativa del dieléctrico.
+      Un dieléctrico <strong>aumenta</strong> la capacitancia al reducir el campo interno (polarización).
+    </div>
+  </div>
+
+  <div class="svg-card-grid">
+
+    <!-- Card: Capacitor cargándose -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plates -->
+          <rect x="70" y="25" width="14" height="80" rx="3" fill="rgba(255,107,107,.25)" stroke="#ff6b6b" stroke-width="2"/>
+          <rect x="136" y="25" width="14" height="80" rx="3" fill="rgba(77,217,255,.25)" stroke="#4dd9ff" stroke-width="2"/>
+          <!-- Dielectric between plates -->
+          <rect x="84" y="25" width="52" height="80" fill="rgba(255,209,102,.06)" stroke="rgba(255,209,102,.2)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="110" y="100" text-anchor="middle" fill="rgba(255,209,102,.5)" font-size="9" font-family="Rajdhani">dieléctrico</text>
+          <!-- + charges on left plate (animated fill) -->
+          <g fill="#ff6b6b" font-size="11" font-family="sans-serif" font-weight="bold">
+            <text x="77" y="45" text-anchor="middle">+</text>
+            <text x="77" y="62" text-anchor="middle">+</text>
+            <text x="77" y="79" text-anchor="middle">+</text>
+            <text x="77" y="96" text-anchor="middle">+</text>
+          </g>
+          <!-- - charges on right plate -->
+          <g fill="#4dd9ff" font-size="13" font-family="sans-serif" font-weight="bold">
+            <text x="143" y="47" text-anchor="middle">−</text>
+            <text x="143" y="64" text-anchor="middle">−</text>
+            <text x="143" y="81" text-anchor="middle">−</text>
+            <text x="143" y="98" text-anchor="middle">−</text>
+          </g>
+          <!-- E field arrows -->
+          <g stroke="#ffd166" stroke-width="1.2" opacity=".7">
+            <line x1="92" y1="42" x2="128" y2="42" marker-end="url(#fArrC)">
+              <animate attributeName="opacity" values=".3;.9;.3" dur="1.8s" repeatCount="indefinite"/>
+            </line>
+            <line x1="92" y1="65" x2="128" y2="65" marker-end="url(#fArrC)">
+              <animate attributeName="opacity" values=".3;.9;.3" dur="1.8s" repeatCount="indefinite" begin="0.6s"/>
+            </line>
+            <line x1="92" y1="88" x2="128" y2="88" marker-end="url(#fArrC)">
+              <animate attributeName="opacity" values=".3;.9;.3" dur="1.8s" repeatCount="indefinite" begin="1.2s"/>
+            </line>
+          </g>
+          <defs>
+            <marker id="fArrC" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#ffd166"/>
+            </marker>
+          </defs>
+          <text x="110" y="118" text-anchor="middle" fill="#ff9f1c" font-size="10" font-family="Rajdhani" font-weight="bold">CAMPO ENTRE PLACAS</text>
+        </svg>
+      </div>
+      <h4>Capacitor de Placas Paralelas</h4>
+      <p>Placa <span style="color:#ff6b6b">+</span> y placa <span style="color:#4dd9ff">−</span> crean un campo eléctrico uniforme entre ellas. El dieléctrico aumenta la capacitancia.</p>
+    </div>
+
+    <!-- Card: Serie y paralelo -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Series label -->
+          <text x="55" y="18" text-anchor="middle" fill="#ff9f1c" font-size="10" font-family="Rajdhani" font-weight="bold">SERIE</text>
+          <!-- Series circuit -->
+          <line x1="10" y1="40" x2="30" y2="40" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="30" y="30" width="8" height="20" rx="1" fill="rgba(255,209,102,.2)" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="42" y="30" width="8" height="20" rx="1" fill="rgba(255,209,102,.2)" stroke="#ffd166" stroke-width="1.5"/>
+          <line x1="50" y1="40" x2="68" y2="40" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="68" y="30" width="8" height="20" rx="1" fill="rgba(255,209,102,.2)" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="80" y="30" width="8" height="20" rx="1" fill="rgba(255,209,102,.2)" stroke="#ffd166" stroke-width="1.5"/>
+          <line x1="88" y1="40" x2="108" y2="40" stroke="#ffd166" stroke-width="1.5"/>
+          <text x="35" y="22" text-anchor="middle" fill="rgba(255,209,102,.6)" font-size="9" font-family="Rajdhani">C₁</text>
+          <text x="73" y="22" text-anchor="middle" fill="rgba(255,209,102,.6)" font-size="9" font-family="Rajdhani">C₂</text>
+          <text x="55" y="62" text-anchor="middle" fill="rgba(255,209,102,.7)" font-size="9" font-family="Rajdhani">1/Ceq = 1/C₁+1/C₂</text>
+
+          <!-- Parallel label -->
+          <text x="165" y="18" text-anchor="middle" fill="#06d6a0" font-size="10" font-family="Rajdhani" font-weight="bold">PARALELO</text>
+          <!-- Parallel circuit -->
+          <line x1="130" y1="40" x2="145" y2="40" stroke="#06d6a0" stroke-width="1.5"/>
+          <line x1="145" y1="25" x2="145" y2="55" stroke="#06d6a0" stroke-width="1.5"/>
+          <!-- Cap1 parallel -->
+          <line x1="145" y1="25" x2="158" y2="25" stroke="#06d6a0" stroke-width="1.5"/>
+          <rect x="158" y="18" width="7" height="14" rx="1" fill="rgba(6,214,160,.2)" stroke="#06d6a0" stroke-width="1.5"/>
+          <rect x="169" y="18" width="7" height="14" rx="1" fill="rgba(6,214,160,.2)" stroke="#06d6a0" stroke-width="1.5"/>
+          <line x1="176" y1="25" x2="189" y2="25" stroke="#06d6a0" stroke-width="1.5"/>
+          <!-- Cap2 parallel -->
+          <line x1="145" y1="55" x2="158" y2="55" stroke="#06d6a0" stroke-width="1.5"/>
+          <rect x="158" y="48" width="7" height="14" rx="1" fill="rgba(6,214,160,.2)" stroke="#06d6a0" stroke-width="1.5"/>
+          <rect x="169" y="48" width="7" height="14" rx="1" fill="rgba(6,214,160,.2)" stroke="#06d6a0" stroke-width="1.5"/>
+          <line x1="176" y1="55" x2="189" y2="55" stroke="#06d6a0" stroke-width="1.5"/>
+          <line x1="189" y1="25" x2="189" y2="55" stroke="#06d6a0" stroke-width="1.5"/>
+          <line x1="189" y1="40" x2="205" y2="40" stroke="#06d6a0" stroke-width="1.5"/>
+          <text x="165" y="75" text-anchor="middle" fill="rgba(6,214,160,.7)" font-size="9" font-family="Rajdhani">Ceq = C₁ + C₂</text>
+
+          <!-- Separator -->
+          <line x1="110" y1="10" x2="110" y2="95" stroke="rgba(255,209,102,.15)" stroke-width="1"/>
+
+          <!-- Key differences -->
+          <text x="55" y="90" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="8.5" font-family="Rajdhani">V se divide · Q igual</text>
+          <text x="165" y="90" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="8.5" font-family="Rajdhani">V igual · Q se divide</text>
+          <text x="110" y="118" text-anchor="middle" fill="#ff9f1c" font-size="10" font-family="Rajdhani" font-weight="bold">CONEXIONES</text>
+        </svg>
+      </div>
+      <h4>Serie y Paralelo</h4>
+      <p>En <strong>serie</strong>: $1/C_{eq} = \sum 1/C_i$ (Ceq menor). En <strong>paralelo</strong>: $C_{eq} = \sum C_i$ (Ceq mayor, más almacenamiento).</p>
+    </div>
+
+    <!-- Card: Energía almacenada -->
+    <div class="svg-card">
+      <div class="svg-card-visual">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Energy stored visualization -->
+          <!-- Capacitor symbol -->
+          <line x1="30" y1="65" x2="88" y2="65" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="88" y="45" width="8" height="40" rx="2" fill="rgba(255,107,107,.3)" stroke="#ff6b6b" stroke-width="2"/>
+          <rect x="100" y="45" width="8" height="40" rx="2" fill="rgba(77,217,255,.3)" stroke="#4dd9ff" stroke-width="2"/>
+          <line x1="108" y1="65" x2="166" y2="65" stroke="#ffd166" stroke-width="1.5"/>
+          <!-- Battery symbol -->
+          <line x1="166" y1="65" x2="166" y2="35" stroke="#ffd166" stroke-width="1.5"/>
+          <line x1="30" y1="65" x2="30" y2="35" stroke="#ffd166" stroke-width="1.5"/>
+          <line x1="152" y1="35" x2="180" y2="35" stroke="#ffd166" stroke-width="2"/>
+          <line x1="158" y1="28" x2="174" y2="28" stroke="#ffd166" stroke-width="1"/>
+          <line x1="30" y1="35" x2="152" y2="35" stroke="#ffd166" stroke-width="1.5"/>
+          <!-- Energy glow in field -->
+          <ellipse cx="98" cy="65" rx="12" ry="22" fill="rgba(255,209,102,.15)">
+            <animate attributeName="rx" values="12;16;12" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".15;.4;.15" dur="2s" repeatCount="indefinite"/>
+          </ellipse>
+          <!-- U = ½CV² label -->
+          <text x="98" y="108" text-anchor="middle" fill="#ffd166" font-size="12" font-family="Rajdhani" font-weight="bold">U = ½CV²</text>
+          <text x="98" y="122" text-anchor="middle" fill="rgba(255,209,102,.6)" font-size="9" font-family="Rajdhani">energía en el campo</text>
+        </svg>
+      </div>
+      <h4>Energía Almacenada</h4>
+      <p>La energía se almacena en el campo eléctrico entre las placas: $U = \frac{1}{2}CV^2$. Un capacitor de $10\,\mu\text{F}$ a $12\,\text{V}$ almacena $0{,}72\,\text{mJ}$.</p>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Conexión</th><th>Capacitancia equivalente</th><th>Tensión</th><th>Carga</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color:#ff9f1c">Serie</strong></td>
+        <td>$\dfrac{1}{C_{eq}} = \dfrac{1}{C_1}+\dfrac{1}{C_2}+\cdots$</td>
+        <td>Se divide: $V = V_1+V_2$</td>
+        <td>Igual: $Q_1 = Q_2$</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#06d6a0">Paralelo</strong></td>
+        <td>$C_{eq} = C_1+C_2+\cdots$</td>
+        <td>Igual: $V_1 = V_2$</td>
+        <td>Se divide: $Q = Q_1+Q_2$</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="example-box">
+    <div class="ex-label">▶ Ejemplo resuelto</div>
+    <p>Un capacitor de $C = 10\,\mu\text{F}$ se carga a $V = 12\,\text{V}$. Calcular: (a) carga almacenada, (b) energía.</p>
+    <p>(a) $Q = CV = 10\times10^{-6}\times12 = \mathbf{1{,}2\times10^{-4}\,\text{C}} = 120\,\mu\text{C}$</p>
+    <p>(b) $U = \frac{1}{2}CV^2 = \frac{1}{2}\times10\times10^{-6}\times144 = \mathbf{7{,}2\times10^{-4}\,\text{J}} = 0{,}72\,\text{mJ}$</p>
+  </div>
+
+  <div class="note-box">
+    <strong>Aplicaciones del capacitor:</strong> Fuentes de alimentación (filtrado) · Flashes fotográficos · Desfibriladores cardíacos · Memoria DRAM · Sintonización de radio · Compensación de potencia reactiva en redes eléctricas.
+  </div>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  <p>Física 5° Año — <strong>Prof. Javier Pereyra</strong> — Eje 1: Electricidad</p>
+</footer>
+
+<script src="shared.js" defer></script>
+</body>
+</html>

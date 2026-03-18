@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Electromagnetismo | Física 5° Año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="page.css"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    :root {
+      --page-accent: #c77dff;
+      --hero-bg-dark:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(199,125,255,.32) 0%, transparent 68%),
+        linear-gradient(180deg, #010810 0%, #100620 55%, #010810 100%);
+      --hero-bg-light:
+        radial-gradient(ellipse 110% 65% at 50% 0%, rgba(199,125,255,.22) 0%, transparent 68%),
+        linear-gradient(180deg, #f8f0ff 0%, #ead5ff 55%, #f8f0ff 100%);
+    }
+    /* EM Wave canvas */
+    #em-canvas { display:block; border-radius:var(--radius); border:1px solid var(--border); width:100%; }
+    /* Magnet oscillation */
+    @keyframes magnet-slide {
+      0%,100% { transform: translateX(0); }
+      50%      { transform: translateX(20px); }
+    }
+    /* Coil current glow */
+    @keyframes coil-glow {
+      0%,100% { opacity:0.85; filter:drop-shadow(0 0 2px #c77dff); }
+      50%      { opacity:1;    filter:drop-shadow(0 0 8px #c77dff); }
+    }
+  </style>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span id="themeLabel">Claro</span>
+</button>
+
+<nav class="topnav">
+  <a class="nav-home" href="index.html">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    Inicio
+  </a>
+  <div class="nav-links">
+    <a href="vectores.html">Vectores</a>
+    <a href="electricidad.html">Electricidad</a>
+    <a href="magnetismo.html">Magnetismo</a>
+    <a href="circuitos.html">Circuitos</a>
+    <a href="electromagnetismo.html" class="active">Electromag.</a>
+    <a href="optica.html">Óptica</a>
+  </div>
+  <button class="nav-hamburger">&#9776;</button>
+</nav>
+<div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span> Eje 4 — Electromagnetismo</div>
+
+<header class="page-hero" style="--page-accent:#c77dff;">
+  <div class="page-eje" style="color:#c77dff;border-color:#c77dff;">Eje 4 — Interacciones Electromagnéticas</div>
+  <h1 class="page-title" style="filter:drop-shadow(0 0 20px rgba(199,125,255,0.4));">Electromagnetismo</h1>
+  <p class="page-intro">
+    Maxwell unificó la electricidad y el magnetismo en 1865 demostrando que son dos aspectos de la misma fuerza.
+    Las ondas de radio, la luz, los rayos X: todo es electromagnético.
+  </p>
+</header>
+
+<main class="content">
+
+  <!-- 1. INDUCCIÓN -->
+  <section class="section-block fade-in">
+    <h2 style="color:#c77dff;border-color:rgba(199,125,255,0.2);">⚡ Inducción Electromagnética</h2>
+    <p>En 1831, Michael Faraday descubrió que un campo magnético <em>variable</em> genera una corriente
+    eléctrica en un conductor. Este fenómeno se llama <strong>inducción electromagnética</strong>.</p>
+
+    <div class="note-box" style="border-color:#c77dff;">
+      <strong>Experimento de Faraday:</strong> Al acercar o alejar un imán a una bobina conectada a un galvanómetro,
+      se registra corriente. La corriente solo existe mientras el flujo magnético <em>cambia</em>.
+      Cuando el imán está quieto, la corriente es cero.
+    </div>
+
+    <h3>Flujo Magnético</h3>
+    <div class="formula-box" style="border-color:#c77dff;">
+      <div class="formula-label" style="color:#c77dff;">Flujo magnético</div>
+      $$\Phi_B = \vec{B}\cdot\vec{A} = B\,A\,\cos\theta$$
+      <div class="formula-desc">
+        $\Phi_B$ se mide en <strong>Weber (Wb)</strong>. $1\,\text{Wb} = 1\,\text{T·m}^2$.
+        $\theta$ es el ángulo entre $\vec{B}$ y el vector área $\vec{A}$ (normal a la superficie).
+        Si $\vec{B}\parallel\vec{A}$ ($\theta=0°$): flujo máximo. Si $\vec{B}\perp\vec{A}$: flujo nulo.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LEY DE FARADAY -->
+  <section class="section-block fade-in">
+    <h2 style="color:#c77dff;border-color:rgba(199,125,255,0.2);">⚡ Ley de Faraday-Lenz</h2>
+
+    <div class="formula-box" style="border-color:#c77dff;">
+      <div class="formula-label" style="color:#c77dff;">Ley de Faraday</div>
+      $$\varepsilon = -\frac{d\Phi_B}{dt} = -N\frac{d\Phi_B}{dt}$$
+      <div class="formula-desc">
+        $\varepsilon$ es la fuerza electromotriz (FEM) inducida en Volts.
+        $N$ es el número de vueltas de la bobina.
+        El signo negativo corresponde a la <strong>Ley de Lenz</strong>.
+      </div>
+    </div>
+
+    <div class="note-box" style="border-color:#c77dff;">
+      <strong>Ley de Lenz:</strong> La corriente inducida tiene siempre el sentido tal que su campo magnético
+      se <em>opone</em> al cambio de flujo que la origina. Es una manifestación de la conservación de la energía:
+      se necesita trabajo externo para mover el imán.
+    </div>
+
+    <div class="svg-figure" style="padding:1rem;">
+      <svg viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="indArr" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto">
+            <path d="M0,0 L0,5 L7,2.5 z" fill="#c77dff"/>
+          </marker>
+        </defs>
+
+        <!-- Coil (simplified) — glows in sync with magnet approach -->
+        <g fill="none" stroke="#c77dff" stroke-width="2.2"
+           style="animation:coil-glow 3s ease-in-out infinite">
+          <path d="M 210,100 Q 225,75 240,100 Q 255,125 270,100 Q 285,75 300,100 Q 315,125 330,100 Q 345,75 360,100"/>
+        </g>
+        <!-- Coil wire extensions -->
+        <line x1="185" y1="100" x2="210" y2="100" stroke="#c77dff" stroke-width="2.5"/>
+        <line x1="360" y1="100" x2="390" y2="100" stroke="#c77dff" stroke-width="2.5"/>
+        <!-- External circuit -->
+        <rect x="390" y="75" width="60" height="50" rx="5" fill="none" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="420" y="105" text-anchor="middle" fill="#c77dff" font-size="12" font-family="Rajdhani">G</text>
+        <line x1="450" y1="100" x2="520" y2="100" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="520" y1="100" x2="520" y2="180" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="520" y1="180" x2="185" y2="180" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="185" y1="180" x2="185" y2="100" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+        <!-- Magnet moving — oscillates left-right -->
+        <g style="animation: magnet-slide 3s ease-in-out infinite">
+          <rect x="50" y="80" width="110" height="40" rx="5" fill="rgba(199,125,255,0.15)" stroke="#c77dff" stroke-width="2"/>
+          <rect x="50" y="80" width="55" height="40" rx="3" fill="rgba(192,57,43,0.4)"/>
+          <text x="77" y="105" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Rajdhani">N</text>
+          <text x="133" y="105" text-anchor="middle" fill="white" font-size="15" font-weight="bold" font-family="Rajdhani">S</text>
+        </g>
+
+        <!-- Motion arrow -->
+        <line x1="165" y1="100" x2="200" y2="100" stroke="#ffd166" stroke-width="2.5" marker-end="url(#indArr)"
+              style="animation:svg-pulse 3s ease-in-out infinite"/>
+        <text x="182" y="90" fill="#ffd166" font-size="11" font-family="Rajdhani">v⃗</text>
+
+        <!-- Flux arrows through coil — pulsing -->
+        <g stroke="#ffd166" stroke-width="1.5"
+           style="animation:svg-pulse 3s ease-in-out infinite">
+          <line x1="230" y1="65" x2="230" y2="50" marker-end="url(#indArr)"/>
+          <line x1="270" y1="65" x2="270" y2="50" marker-end="url(#indArr)"/>
+          <line x1="310" y1="65" x2="310" y2="50" marker-end="url(#indArr)"/>
+          <line x1="350" y1="65" x2="350" y2="50" marker-end="url(#indArr)"/>
+        </g>
+        <text x="290" y="40" text-anchor="middle" fill="#ffd166" font-size="11" font-family="Rajdhani">Flujo Φ aumenta →</text>
+
+        <!-- Induced current direction -->
+        <text x="290" y="155" text-anchor="middle" fill="#c77dff" font-size="11" font-family="Rajdhani">Corriente inducida (Lenz: se opone)</text>
+        <text x="420" y="145" text-anchor="middle" fill="rgba(199,125,255,0.7)" font-size="11" font-family="Rajdhani">ε = −dΦ/dt</text>
+      </svg>
+    </div>
+    <p class="svg-caption">Figura 9 — Inducción electromagnética: Faraday-Lenz</p>
+  </section>
+
+  <!-- 3. MOTORES Y GENERADORES -->
+  <section class="section-block fade-in">
+    <h2 style="color:#c77dff;border-color:rgba(199,125,255,0.2);">⚡ Motores y Generadores Eléctricos</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-color:rgba(199,125,255,0.3);">
+        <div class="concept-icon" style="background:rgba(199,125,255,0.1);">⚙️</div>
+        <h4>Motor eléctrico</h4>
+        <p><strong>Convierte energía eléctrica → mecánica.</strong>
+        Una bobina con corriente en un campo magnético experimenta un torque que la hace girar
+        (principio: $\vec{F} = I\vec{L}\times\vec{B}$).</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(199,125,255,0.3);">
+        <div class="concept-icon" style="background:rgba(199,125,255,0.1);">🔋</div>
+        <h4>Generador eléctrico</h4>
+        <p><strong>Convierte energía mecánica → eléctrica.</strong>
+        Una bobina gira en un campo magnético, variando el flujo y generando una FEM inducida
+        (principio: $\varepsilon = -d\Phi/dt$).</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(199,125,255,0.3);">
+        <div class="concept-icon" style="background:rgba(199,125,255,0.1);">🔁</div>
+        <h4>Transformador</h4>
+        <p>Eleva o reduce tensiones de CA mediante inducción mutua entre dos bobinas.
+        $\frac{V_2}{V_1} = \frac{N_2}{N_1}$ — Conserva la potencia: $V_1 I_1 = V_2 I_2$.</p>
+      </div>
+      <div class="concept-card" style="border-color:rgba(199,125,255,0.3);">
+        <div class="concept-icon" style="background:rgba(199,125,255,0.1);">🏭</div>
+        <h4>Alternador</h4>
+        <p>Generador de corriente alterna. En las centrales eléctricas (hidráulica, nuclear, térmica)
+        el alternador convierte energía mecánica en la CA de la red.</p>
+      </div>
+    </div>
+
+    <div class="formula-box" style="border-color:#c77dff;">
+      <div class="formula-label" style="color:#c77dff;">FEM del generador</div>
+      $$\varepsilon(t) = N\,B\,A\,\omega\,\text{sen}(\omega t) = \varepsilon_{max}\,\text{sen}(\omega t)$$
+      <div class="formula-desc">
+        $N$ = número de vueltas, $A$ = área de la bobina, $\omega$ = velocidad angular de giro.
+        La FEM generada es <strong>sinusoidal</strong> (corriente alterna).
+        Valor eficaz: $V_{ef} = \dfrac{V_{max}}{\sqrt{2}} \approx 0{,}707\,V_{max}$.
+        En Argentina: $V_{ef} = 220\,\text{V}$, por lo que $V_{max} = 311\,\text{V}$.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAXWELL Y ONDAS EM -->
+  <section class="section-block fade-in">
+    <h2 style="color:#c77dff;border-color:rgba(199,125,255,0.2);">⚡ Ecuaciones de Maxwell y Ondas EM</h2>
+    <p>James Clerk Maxwell (1865) unificó el electromagnetismo con cuatro ecuaciones que predicen
+    la existencia de las <strong>ondas electromagnéticas</strong>.</p>
+
+    <div class="formula-box" style="border-color:#c77dff;">
+      <div class="formula-label" style="color:#c77dff;">Ecuaciones de Maxwell (forma integral)</div>
+      $$\oint \vec{E}\cdot d\vec{A} = \frac{Q_{enc}}{\varepsilon_0} \qquad \text{(Gauss — Electricidad)}$$
+      <br/>
+      $$\oint \vec{B}\cdot d\vec{A} = 0 \qquad \text{(Gauss — Magnetismo: no hay monopolos)}$$
+      <br/>
+      $$\oint \vec{E}\cdot d\vec{l} = -\frac{d\Phi_B}{dt} \qquad \text{(Faraday)}$$
+      <br/>
+      $$\oint \vec{B}\cdot d\vec{l} = \mu_0\!\left(I + \varepsilon_0\frac{d\Phi_E}{dt}\right) \quad \text{(Ampère-Maxwell)}$$
+      <div class="formula-desc">
+        Las ecuaciones predicen que los campos $\vec{E}$ y $\vec{B}$ se regeneran mutuamente
+        y se propagan en el vacío a velocidad: $c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8\,\text{m/s}$.
+      </div>
+    </div>
+
+    <h3>Propiedades de las Ondas Electromagnéticas</h3>
+    <ul>
+      <li>Son <strong>ondas transversales</strong>: $\vec{E}$, $\vec{B}$ y la dirección de propagación son mutuamente perpendiculares.</li>
+      <li>Se propagan en el vacío a $c = 3\times10^8\,\text{m/s}$.</li>
+      <li>No necesitan medio material para propagarse.</li>
+      <li>Transportan energía e información.</li>
+      <li>$|\vec{E}| = c|\vec{B}|$</li>
+    </ul>
+
+    <!-- EM Wave canvas -->
+    <canvas id="em-canvas" height="200" style="background:#010d1a;margin-top:1rem;"></canvas>
+    <p class="svg-caption" style="margin-top:0.5rem;">Figura 10 — Onda electromagnética: E⃗ (azul) y B⃗ (rosa) son perpendiculares</p>
+  </section>
+
+  <!-- 5. ESPECTRO EM -->
+  <section class="section-block fade-in">
+    <h2 style="color:#c77dff;border-color:rgba(199,125,255,0.2);">⚡ Espectro Electromagnético</h2>
+    <p>Todas las ondas electromagnéticas tienen la misma naturaleza, se diferencian solo en su
+    <strong>frecuencia</strong> (o equivalentemente, su longitud de onda): $c = \lambda\,f$.</p>
+
+    <div class="svg-figure" style="padding:1.5rem;">
+      <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Spectrum bar -->
+        <defs>
+          <linearGradient id="specGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#ff3366"/>
+            <stop offset="14%"  stop-color="#ff7700"/>
+            <stop offset="28%"  stop-color="#ffd166"/>
+            <stop offset="42%"  stop-color="#06d6a0"/>
+            <stop offset="57%"  stop-color="#4dd9ff"/>
+            <stop offset="71%"  stop-color="#7b2fff"/>
+            <stop offset="85%"  stop-color="#c77dff"/>
+            <stop offset="100%" stop-color="#ff7eb3"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Main spectrum bar -->
+        <rect x="20" y="60" width="640" height="50" rx="6" fill="url(#specGrad)" opacity="0.85"/>
+
+        <!-- Section labels -->
+        <text x="55"  y="52" text-anchor="middle" fill="#ff3366" font-size="10" font-family="Rajdhani" font-weight="bold">RADIO</text>
+        <text x="140" y="52" text-anchor="middle" fill="#ff7700" font-size="10" font-family="Rajdhani" font-weight="bold">MICROON.</text>
+        <text x="225" y="52" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Rajdhani" font-weight="bold">INFRARROJO</text>
+        <text x="330" y="52" text-anchor="middle" fill="white"    font-size="10" font-family="Rajdhani" font-weight="bold">LUZ VISIBLE</text>
+        <text x="435" y="52" text-anchor="middle" fill="#4dd9ff"  font-size="10" font-family="Rajdhani" font-weight="bold">ULTRAVIOLETA</text>
+        <text x="540" y="52" text-anchor="middle" fill="#c77dff"  font-size="10" font-family="Rajdhani" font-weight="bold">RAYOS X</text>
+        <text x="630" y="52" text-anchor="middle" fill="#ff7eb3"  font-size="10" font-family="Rajdhani" font-weight="bold">GAMMA</text>
+
+        <!-- Divider lines -->
+        <g stroke="rgba(255,255,255,0.3)" stroke-width="1">
+          <line x1="100" y1="55" x2="100" y2="115"/>
+          <line x1="185" y1="55" x2="185" y2="115"/>
+          <line x1="275" y1="55" x2="275" y2="115"/>
+          <line x1="385" y1="55" x2="385" y2="115"/>
+          <line x1="490" y1="55" x2="490" y2="115"/>
+          <line x1="585" y1="55" x2="585" y2="115"/>
+        </g>
+
+        <!-- Wavelength axis -->
+        <line x1="20" y1="125" x2="660" y2="125" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+        <text x="20"  y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">10³ m</text>
+        <text x="100" y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">1 m</text>
+        <text x="185" y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">10⁻³ m</text>
+        <text x="275" y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">10⁻⁶ m</text>
+        <text x="385" y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">400-700 nm</text>
+        <text x="490" y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">10⁻⁸ m</text>
+        <text x="585" y="140" fill="rgba(255,255,255,0.6)" font-size="9"  font-family="Rajdhani">10⁻¹² m</text>
+
+        <!-- Arrow: λ decreasing -->
+        <line x1="20" y1="155" x2="660" y2="155" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <text x="20"  y="170" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Rajdhani">λ mayor →</text>
+        <text x="580" y="170" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Rajdhani">← f mayor</text>
+      </svg>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Tipo</th><th>Longitud de onda</th><th>Aplicaciones</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="color:#ff3366;">Ondas de radio</td><td>$10^3 - 10^{-1}$ m</td><td>Radiodifusión AM/FM, comunicaciones</td></tr>
+        <tr><td style="color:#ff7700;">Microondas</td><td>$10^{-1} - 10^{-3}$ m</td><td>Horno microondas, WiFi, radar, 5G</td></tr>
+        <tr><td style="color:#ffd166;">Infrarrojo</td><td>$10^{-3} - 7\times10^{-7}$ m</td><td>Control remoto, termografía, visión nocturna</td></tr>
+        <tr><td style="color:white;">Luz visible</td><td>$400 - 700$ nm</td><td>Visión humana, fotografía, fibra óptica</td></tr>
+        <tr><td style="color:#4dd9ff;">Ultravioleta</td><td>$400 - 10$ nm</td><td>Esterilización, bronceado, fluorescencia</td></tr>
+        <tr><td style="color:#c77dff;">Rayos X</td><td>$10 - 0{,}01$ nm</td><td>Medicina (radiografías), cristalografía</td></tr>
+        <tr><td style="color:#ff7eb3;">Rayos Gamma</td><td>$< 0{,}01$ nm</td><td>Medicina nuclear, astronomía gamma</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ACTIVIDADES -->
+  <section class="section-block fade-in">
+    <h2 style="color:#c77dff;border-color:rgba(199,125,255,0.2);">⚡ Actividades</h2>
+    <div class="activity-box" style="border-color:rgba(199,125,255,0.3);">
+      <div class="act-label">▶ Práctica y Desafíos</div>
+      <ol>
+        <li>Una bobina circular de $N=200$ vueltas y área $A=50\,\text{cm}^2$ está en un campo magnético
+        uniforme $B=0{,}8\,\text{T}$ perpendicular al plano. Si el campo se reduce a cero en $0{,}5\,\text{s}$,
+        calcular la FEM inducida.</li>
+        <li>Un generador tiene una bobina de $N=500$ vueltas, área $A=0{,}04\,\text{m}^2$ y gira a
+        $n=3000\,\text{rpm}$ en un campo $B=0{,}2\,\text{T}$. Calcular la FEM máxima y la eficaz.</li>
+        <li>Un transformador tiene $N_1=1000$ vueltas en el primario y $N_2=50$ en el secundario.
+        Si la tensión de entrada es $220\,\text{V}$, ¿cuál es la tensión de salida?
+        Si la corriente de salida es $4\,\text{A}$, ¿cuál es la corriente de entrada?</li>
+        <li>Una onda de radio tiene frecuencia $f=100\,\text{MHz}$. Calcular su longitud de onda.
+        ¿A qué parte del espectro corresponde?</li>
+        <li><strong>Desafío:</strong> Un imán se deja caer verticalmente a través de un tubo de cobre
+        (no magnético). ¿Cae más lento o más rápido que en caída libre? Justificá usando la Ley de Lenz.
+        ¿Qué ocurriría si el tubo fuera de plástico?</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>Física 5° Año — <strong>Prof. Javier Pereyra</strong> — Eje 4: Electromagnetismo</p>
+</footer>
+
+<script>
+// EM Wave animation
+const emCanvas = document.getElementById('em-canvas');
+emCanvas.width = emCanvas.parentElement.offsetWidth || 700;
+const emCtx = emCanvas.getContext('2d');
+const EW = emCanvas.width;
+const EH = emCanvas.height;
+let phase = 0;
+
+function drawEMWave() {
+  emCtx.clearRect(0,0,EW,EH);
+
+  const cy = EH / 2;
+  const amp = EH * 0.35;
+  const freq = 2;
+
+  // E-field (blue, vertical)
+  emCtx.beginPath();
+  emCtx.strokeStyle = '#4dd9ff';
+  emCtx.lineWidth = 2.5;
+  for (let x=0; x<=EW; x+=2) {
+    const y = cy - amp * Math.sin(freq * Math.PI * x/EW + phase);
+    x===0 ? emCtx.moveTo(x,y) : emCtx.lineTo(x,y);
+  }
+  emCtx.stroke();
+
+  // B-field (pink, horizontal — represented vertically offset for 2D visualization)
+  emCtx.beginPath();
+  emCtx.strokeStyle = '#ff7eb3';
+  emCtx.lineWidth = 2.5;
+  for (let x=0; x<=EW; x+=2) {
+    const y = cy - amp*0.7 * Math.cos(freq * Math.PI * x/EW + phase);
+    x===0 ? emCtx.moveTo(x,y) : emCtx.lineTo(x,y);
+  }
+  emCtx.stroke();
+
+  // E-field vertical arrows at peaks
+  for (let x=20; x<EW; x+=60) {
+    const ey = cy - amp * Math.sin(freq * Math.PI * x/EW + phase);
+    emCtx.strokeStyle = 'rgba(77,217,255,0.5)';
+    emCtx.lineWidth = 1;
+    emCtx.beginPath(); emCtx.moveTo(x,cy); emCtx.lineTo(x,ey); emCtx.stroke();
+  }
+
+  // Labels
+  emCtx.font = '13px Rajdhani, sans-serif';
+  emCtx.fillStyle = '#4dd9ff';
+  emCtx.fillText('E⃗', 10, 22);
+  emCtx.fillStyle = '#ff7eb3';
+  emCtx.fillText('B⃗', 10, 42);
+
+  // Propagation arrow
+  emCtx.strokeStyle = 'rgba(255,255,255,0.4)';
+  emCtx.lineWidth = 2;
+  emCtx.beginPath();
+  emCtx.moveTo(EW-80, cy);
+  emCtx.lineTo(EW-20, cy);
+  emCtx.stroke();
+  emCtx.fillStyle = 'rgba(255,255,255,0.4)';
+  emCtx.font = '12px Rajdhani';
+  emCtx.fillText('c →', EW-78, cy-8);
+
+  // Axis
+  emCtx.strokeStyle = 'rgba(255,255,255,0.15)';
+  emCtx.lineWidth = 1;
+  emCtx.setLineDash([4,4]);
+  emCtx.beginPath(); emCtx.moveTo(0,cy); emCtx.lineTo(EW,cy); emCtx.stroke();
+  emCtx.setLineDash([]);
+
+  phase += 0.04;
+  requestAnimationFrame(drawEMWave);
+}
+drawEMWave();
+
+window.addEventListener('resize', () => {
+  emCanvas.width = emCanvas.parentElement.offsetWidth || 700;
+});
+
+/* Theme toggle */
+</script>
+
+<script src="shared.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+Contenidos de Física - 5° Año (Actualizado)
+Eje 0: Herramientas Matemáticas para Física
+Vectores: * Definición y representación gráfica.
+
+Operaciones con vectores (suma, resta y descomposición en ejes cartesianos).
+
+Aplicación de vectores en fuerzas y campos.
+
+Eje 1: Fuerza Eléctrica, Energía y Potencial
+Cargas Eléctricas: Interacción entre cargas y Ley de Coulomb (carácter vectorial).
+
+Campo Eléctrico: Definición, líneas de fuerza y vector campo eléctrico.
+
+Trabajo de la Fuerza Eléctrica: Concepto de trabajo en campos conservativos.
+
+Energía Potencial Eléctrica: Definición y cálculo de la energía en sistemas de cargas.
+
+Potencial Eléctrico: Concepto de diferencia de potencial (voltaje) y superficies equipotenciales.
+
+Generador de Van de Graaff: Principios y acumulación de potencial.
+
+Capacitores: Almacenamiento de energía y dieléctricos.
+
+Eje 2: Magnetismo y Campo Magnético
+Fundamentos: El campo magnético (vector B) en imanes y corrientes.
+
+Magnetismo Terrestre: Estudio de la Magnetosfera.
+
+Leyes Magnéticas: Ley de Biot y Savart.
+
+Propiedades de la Materia: Diamagnetismo, Paramagnetismo y Ferromagnetismo.
+
+Eje 3: Conducción y Circuitos Eléctricos
+Naturaleza de la Conducción: Electrónica e iónica.
+
+Leyes de Circuitos:
+
+Ley de Ohm (Relación V, I, R).
+
+Leyes de Kirchhoff (Conservación de carga y energía).
+
+Tipos de Conexión: Serie, paralelo y mixtos.
+
+Seguridad Eléctrica: Instalaciones domiciliarias, disyuntores y llaves térmicas.
+
+Eje 4: Interacciones Electromagnéticas
+Inducción: Experiencias y Ley de Faraday.
+
+Tecnología: Motores y generadores eléctricos (conversión de energía).
+
+Ondas: Introducción al espectro electromagnético.
+
+Eje 5: Óptica y Guías de Onda
+Óptica Geométrica: Reflexión, refracción y trazado de rayos (vectores lumínicos).
+
+Instrumentos y Visión: El ojo humano, lentes de corrección, telescopios y microscopios.
+
+Tecnología Moderna: Fibra óptica en medicina y comunicaciones.
+Actuá como un desarrollador web educativo y especialista en didáctica de Física de nivel secundario (5to año).
+
+Objetivo:
+Crear una página web educativa moderna para estudiantes de 5to año de secundaria sobre los temas:
+1) Electricidad
+2) Magnetismo
+3) Óptica
+
+Requisitos pedagógicos:
+- Los contenidos deben estar SECUENCIADOS de forma didáctica (de lo simple a lo complejo).
+- Cada eje temático debe dividirse en secciones claras:
+  - Introducción conceptual (lenguaje claro, nivel secundario)
+  - Conceptos clave
+  - Ejemplos explicativos (con analogías)
+  - Actividades sugeridas para el aula
+  - Preguntas de repaso o desafíos
+- Priorizar la comprensión conceptual antes del formalismo matemático.
+- Pensado para estudiantes, pero usable por docentes como recurso de clase.
+
+Estructura sugerida del sitio:
+- index.html (presentación general del curso)
+- electricidad.html
+- magnetismo.html
+- optica.html
+
+Requisitos visuales y técnicos:
+- Diseño web moderno, limpio y atractivo.
+- Paleta principal en tonos AZULES.
+- Implementar MODO OSCURO y MODO CLARO con un toggle.
+- Tipografía legible y moderna (Google Fonts).
+- Layout con cards, secciones bien separadas y navegación clara.
+- Responsive (usable en celular, tablet y PC).
+- Usar HTML, CSS y JavaScript vanilla (sin frameworks pesados).
+
+Extras deseables:
+- Íconos simples para cada tema.
+- Animaciones suaves (hover, transiciones).
+- Espacios preparados para futuras simulaciones o gráficos.
+- Código bien comentado para uso educativo.
+
+Entrega:
+- Generar el código completo (HTML, CSS y JS).
+- Explicar brevemente la estructura del proyecto y las decisiones pedagógicas.

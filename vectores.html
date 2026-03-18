@@ -1,0 +1,1066 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vectores | Física 5° Año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <style>
+/* ══════════════════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════════════════ */
+:root{
+  --bg0:#010810;--bg1:#020f1f;--surface:rgba(4,26,48,.75);
+  --border:rgba(77,217,255,.18);--border-h:rgba(77,217,255,.55);
+  --accent:#4dd9ff;--accent2:#7ee8fa;--gold:#f0c040;
+  --white:#eef6ff;--dim:#8fb8d4;--card-bg:rgba(4,26,48,.7);
+  --radius:14px;--radius-sm:8px;
+  --font-head:'Orbitron',sans-serif;
+  --font-ui:'Rajdhani',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --page-accent:#4dd9ff;
+
+  /* Step accent colors */
+  --s1:#4dd9ff; --s2:#ff9f1c; --s3:#f72585;
+  --s4:#06d6a0; --s5:#c77dff; --s6:#ffd166; --s7:#ff6b6b;
+}
+[data-theme="light"]{
+  --bg0:#e8f4fc;--bg1:#d4eaf8;--surface:rgba(255,255,255,.82);
+  --border:rgba(26,123,191,.25);--border-h:rgba(26,123,191,.6);
+  --white:#071828;--dim:#2a5e80;--card-bg:rgba(255,255,255,.85);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg0);color:var(--white);transition:background .4s,color .4s}
+
+.theme-toggle{
+  position:fixed;top:1.1rem;right:1.4rem;z-index:200;
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:40px;padding:.35rem .85rem;cursor:pointer;
+  font-family:var(--font-ui);font-size:.82rem;font-weight:700;
+  letter-spacing:1px;color:var(--accent);backdrop-filter:blur(10px);
+  transition:background .3s,border-color .3s,transform .2s;user-select:none;
+}
+.theme-toggle:hover{border-color:var(--border-h);transform:scale(1.06)}
+.theme-toggle svg{width:16px;height:16px;fill:currentColor;stroke:none}
+
+/* ── NAV ── */
+.topnav{
+  position:sticky;top:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;
+  padding:.7rem 1.5rem;
+  background:rgba(1,8,16,.9);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);transition:background .4s;
+}
+[data-theme="light"] .topnav{background:rgba(210,234,250,.92)}
+.nav-brand{font-family:var(--font-head);font-size:.75rem;font-weight:700;
+  letter-spacing:3px;color:var(--accent);margin-bottom:.45rem;text-decoration:none;}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;}
+.nav-links a{
+  font-family:var(--font-ui);font-size:.86rem;font-weight:600;
+  letter-spacing:.5px;color:var(--dim);text-decoration:none;
+  padding:.3rem .85rem;border-radius:8px;position:relative;
+  transition:color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+.nav-links a::after{content:'';position:absolute;bottom:2px;left:50%;right:50%;
+  height:2px;background:var(--accent);border-radius:2px;transition:left .25s,right .25s;}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--accent);background:rgba(77,217,255,.08);
+  transform:scale(1.1);box-shadow:0 2px 12px rgba(77,217,255,.12);}
+.nav-links a:hover::after,.nav-links a.active::after{left:10%;right:10%}
+.nav-hamburger{display:none;background:none;border:none;color:var(--accent);font-size:1.4rem;cursor:pointer;}
+@media(max-width:640px){
+  .topnav{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+  .nav-brand{margin:0;flex:1}.nav-links{display:none;width:100%;padding-top:.5rem}
+  .nav-links.open{display:flex}.nav-hamburger{display:block}}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{font-family:var(--font-ui);font-size:.8rem;color:var(--dim);
+  padding:.7rem 2rem;background:rgba(1,13,26,.5);border-bottom:1px solid var(--border);}
+.breadcrumb a{color:var(--accent);text-decoration:none;}
+.breadcrumb span{margin:0 .4rem;opacity:.5}
+
+/* ── PAGE HERO ── */
+.page-hero{padding:3.5rem 2rem 2.5rem;text-align:center;
+  background:linear-gradient(180deg,#010810 0%,#031828 60%,var(--bg0) 100%);
+  border-bottom:1px solid var(--border);}
+.page-eje{font-family:var(--font-ui);font-size:.76rem;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;color:var(--page-accent);
+  border:1px solid var(--page-accent);border-radius:20px;padding:.22rem 1rem;
+  display:inline-block;margin-bottom:1.1rem;background:rgba(0,0,0,.25);}
+.page-title{font-family:var(--font-head);font-size:clamp(1.8rem,5vw,3rem);
+  font-weight:900;color:var(--white);margin-bottom:.7rem;
+  filter:drop-shadow(0 0 18px rgba(77,217,255,.35));}
+.page-intro{max-width:680px;margin:0 auto;color:var(--dim);font-size:1rem;line-height:1.75;}
+
+/* ── STEP PROGRESS BAR ── */
+.step-progress{
+  display:flex;justify-content:center;align-items:center;gap:.4rem;
+  padding:1.2rem 1.5rem;flex-wrap:wrap;
+  background:rgba(1,13,26,.5);border-bottom:1px solid var(--border);
+}
+.step-dot{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:.62rem;font-weight:700;
+  border:2px solid;cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.step-dot:hover{transform:scale(1.18);}
+.step-dot-line{width:28px;height:2px;background:var(--border);border-radius:2px;flex-shrink:0;}
+@media(max-width:500px){.step-dot-line{width:12px}.step-dot{width:26px;height:26px;font-size:.5rem}}
+
+/* ── CONTENT ── */
+.content{max-width:1050px;margin:0 auto;padding:0 1.5rem 5rem;}
+
+/* ══════════════════════════════════════════════════════
+   STEP HEADER BANNER — the key visual separator
+══════════════════════════════════════════════════════ */
+.step-banner{
+  display:flex;align-items:center;gap:1.2rem;
+  margin:3.5rem -1.5rem 0;
+  padding:1.5rem 2rem;
+  border-top:1px solid var(--border);
+  border-bottom:3px solid currentColor;
+  position:relative;overflow:hidden;
+}
+.step-banner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,currentColor 0%,transparent 80%);
+  opacity:.07;pointer-events:none;
+}
+.step-number{
+  flex-shrink:0;
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:1.1rem;font-weight:900;
+  border:2px solid currentColor;
+  background:rgba(0,0,0,.35);
+  box-shadow:0 0 20px currentColor;
+}
+.step-info{}
+.step-label{
+  font-family:var(--font-ui);font-size:.65rem;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  opacity:.7;margin-bottom:.2rem;
+}
+.step-title{
+  font-family:var(--font-head);font-size:1.05rem;font-weight:700;
+  line-height:1.3;
+}
+.step-tag{
+  margin-left:auto;flex-shrink:0;
+  font-family:var(--font-ui);font-size:.7rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  border:1px solid currentColor;border-radius:20px;
+  padding:.18rem .8rem;background:rgba(0,0,0,.3);
+  opacity:.75;display:none;
+}
+@media(min-width:600px){.step-tag{display:block}}
+
+/* ── STEP BODY ── */
+.step-body{padding:1.8rem 0 .5rem;}
+.step-body p{color:var(--dim);margin-bottom:.9rem;line-height:1.72;}
+.step-body ul,.step-body ol{padding-left:1.4rem;color:var(--dim);margin-bottom:.9rem;}
+.step-body li{margin-bottom:.35rem;}
+.step-body h3{font-family:var(--font-ui);font-size:1.05rem;font-weight:700;
+  color:var(--white);margin:1.4rem 0 .5rem;}
+
+/* ── SECTION DIVIDER ── */
+.section-sep{
+  height:1px;margin:2.5rem -1.5rem 0;
+  background:linear-gradient(90deg,transparent 0%,var(--border) 20%,var(--border) 80%,transparent 100%);
+}
+
+/* ── FORMULA BOX ── */
+.formula-box{
+  background:var(--card-bg);border:1px solid var(--page-accent);
+  border-radius:var(--radius);padding:1.4rem 1.65rem;margin:1.4rem 0;
+  position:relative;overflow:hidden;}
+.formula-box::before{content:'';position:absolute;top:0;left:0;
+  width:4px;height:100%;background:var(--page-accent);border-radius:4px 0 0 4px;}
+.formula-label{font-family:var(--font-ui);font-size:.7rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--page-accent);margin-bottom:.7rem;}
+.formula-desc{font-size:.85rem;color:var(--dim);margin-top:.7rem;line-height:1.6;}
+
+/* ── NOTE BOX ── */
+.note-box{background:rgba(77,217,255,.05);border-left:3px solid var(--accent);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.2rem;
+  margin:1.2rem 0;font-size:.87rem;color:var(--dim);}
+.note-box strong{color:var(--accent);}
+
+/* ── EXAMPLE BOX ── */
+.example-box{
+  background:linear-gradient(135deg,rgba(240,192,64,.07) 0%,rgba(7,37,64,.5) 100%);
+  border:1px solid rgba(240,192,64,.28);border-radius:var(--radius);
+  padding:1.4rem 1.65rem;margin:1.4rem 0;}
+.example-box .ex-label{font-family:var(--font-ui);font-size:.7rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.example-box p,.example-box li{color:var(--dim);font-size:.9rem;}
+
+/* ── CANVAS DEMO ── */
+.vec-demo{
+  background:#010d1a;border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin:1.2rem 0;position:relative;}
+[data-theme="light"] .vec-demo{background:#d0e9f7;}
+.vec-demo canvas{display:block;width:100%;}
+.vec-demo-label{
+  position:absolute;top:.6rem;left:.8rem;
+  font-family:var(--font-ui);font-size:.72rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--accent);
+  background:rgba(1,13,26,.7);padding:.2rem .65rem;border-radius:20px;}
+[data-theme="light"] .vec-demo-label{background:rgba(200,230,248,.85);color:#1a6fa0;}
+
+/* ── CONTROLS ── */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:.9rem;margin:.85rem 0;align-items:center;}
+.ctrl-row label{font-family:var(--font-ui);font-size:.82rem;color:var(--dim);
+  display:flex;align-items:center;gap:.45rem;}
+.ctrl-row input[type=range]{accent-color:var(--accent);width:100px;}
+.ctrl-row strong{color:var(--white);min-width:42px;font-family:var(--font-ui);}
+.btn-reset{font-family:var(--font-ui);font-size:.8rem;font-weight:700;
+  background:rgba(77,217,255,.1);border:1px solid var(--border);
+  color:var(--accent);padding:.33rem .9rem;border-radius:6px;cursor:pointer;transition:background .2s;}
+.btn-reset:hover{background:rgba(77,217,255,.22);}
+
+/* ── CONCEPT GRID ── */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin:1.2rem 0;}
+.concept-card{background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem;transition:border-color .25s,transform .25s;}
+.concept-card:hover{border-color:var(--border-h);transform:translateY(-4px);}
+.concept-icon{width:42px;height:42px;border-radius:10px;background:rgba(77,217,255,.1);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.8rem;}
+.concept-card h4{font-family:var(--font-ui);font-size:.98rem;font-weight:700;color:var(--white);margin-bottom:.35rem;}
+.concept-card p{font-size:.84rem;color:var(--dim);line-height:1.6;margin:0;}
+
+/* ── INFO DISPLAY ── */
+.info-display{font-family:var(--font-ui);font-size:.88rem;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:8px;
+  padding:.65rem 1rem;margin-top:.5rem;display:flex;flex-wrap:wrap;gap:1.2rem;}
+
+/* ── QUIZ ── */
+.quiz-wrapper{background:var(--card-bg);border:1px solid rgba(77,217,255,.22);
+  border-radius:var(--radius);padding:2rem;margin-top:2rem;}
+.quiz-title{font-family:var(--font-head);font-size:1.1rem;color:var(--accent);margin-bottom:1.5rem;}
+.quiz-q{margin-bottom:1.75rem;}
+.quiz-q p{font-size:.95rem;color:var(--white);font-weight:600;margin-bottom:.75rem;line-height:1.6;}
+.quiz-opts{display:flex;flex-direction:column;gap:.5rem;}
+.quiz-opt{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.65rem 1rem;border-radius:8px;
+  background:rgba(0,0,0,.3);border:1px solid var(--border);
+  cursor:pointer;transition:border-color .2s,background .2s;font-size:.9rem;color:var(--dim);
+}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(77,217,255,.07);color:var(--white);}
+.quiz-opt.selected{border-color:var(--accent);background:rgba(77,217,255,.12);color:var(--white);}
+.quiz-opt.correct{border-color:#06d6a0;background:rgba(6,214,160,.12);color:#06d6a0;}
+.quiz-opt.wrong{border-color:#ff6b6b;background:rgba(255,107,107,.1);color:#ff6b6b;}
+.quiz-feedback{font-size:.85rem;margin-top:.5rem;min-height:1.2rem;font-family:var(--font-ui);}
+.quiz-feedback.ok{color:#06d6a0;}
+.quiz-feedback.err{color:#ff6b6b;}
+.quiz-score-bar{margin:1.5rem 0 .5rem;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.quiz-score-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),#06d6a0);transition:width .6s ease;}
+.quiz-score-text{font-family:var(--font-ui);font-size:.88rem;color:var(--dim);}
+.btn-quiz{
+  font-family:var(--font-ui);font-size:.88rem;font-weight:700;letter-spacing:1px;
+  padding:.65rem 1.6rem;border-radius:8px;border:1px solid var(--accent);
+  background:rgba(77,217,255,.1);color:var(--accent);cursor:pointer;
+  transition:background .2s,transform .15s;margin-top:.5rem;margin-right:.5rem;}
+.btn-quiz:hover{background:rgba(77,217,255,.25);transform:scale(1.03);}
+.btn-quiz.pdf{border-color:#06d6a0;background:rgba(6,214,160,.1);color:#06d6a0;}
+.btn-quiz.pdf:hover{background:rgba(6,214,160,.25);}
+#quiz-confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;}
+
+/* ── FOOTER ── */
+.page-footer{text-align:center;padding:2rem 1.5rem;background:#010810;
+  border-top:1px solid var(--border);font-family:var(--font-ui);color:var(--dim);font-size:.88rem;}
+.page-footer strong{color:var(--accent);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp .55s ease both;}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.slide-in{animation:slideInLeft .45s ease both;}
+  </style>
+  <link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+  <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span id="themeLabel">Claro</span>
+</button>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="nav-brand" href="index.html">FÍSICA 5° AÑO — Prof. Javier Pereyra</a>
+  <div class="nav-links" id="navLinks">
+    <a href="vectores.html" class="active">Vectores</a>
+    <a href="electricidad.html">Electricidad</a>
+    <a href="magnetismo.html">Magnetismo</a>
+    <a href="circuitos.html">Circuitos</a>
+    <a href="electromagnetismo.html">Electromag.</a>
+    <a href="optica.html">Óptica</a>
+  </div>
+  <button class="nav-hamburger">&#9776;</button>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Inicio</a><span>/</span> Eje 0 — Herramientas Matemáticas
+</div>
+
+<!-- HERO -->
+<header class="page-hero">
+  <div class="page-eje">Eje 0 — Herramientas Matemáticas</div>
+  <h1 class="page-title">Vectores</h1>
+  <p class="page-intro">
+    Los vectores son el lenguaje fundamental de la física. Explorá cada caso paso a paso,
+    interactuá con los gráficos y ponete a prueba con el quiz final.
+  </p>
+</header>
+
+<!-- STEP PROGRESS -->
+<nav class="step-progress" aria-label="Progreso de pasos">
+  <a class="step-dot" href="#paso1" style="color:var(--s1);border-color:var(--s1);background:rgba(77,217,255,.1);" title="Paso 1 — Representación del vector">1</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#paso2" style="color:var(--s2);border-color:var(--s2);background:rgba(255,159,28,.1);" title="Paso 2 — Vectores colineales">2</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#paso3" style="color:var(--s3);border-color:var(--s3);background:rgba(247,37,133,.1);" title="Paso 3 — Distintas rectas de acción">3</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#paso4" style="color:var(--s4);border-color:var(--s4);background:rgba(6,214,160,.1);" title="Paso 4 — Multiplicación por escalar">4</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#paso5" style="color:var(--s5);border-color:var(--s5);background:rgba(199,125,255,.1);" title="Paso 5 — Producto escalar">5</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#paso6" style="color:var(--s6);border-color:var(--s6);background:rgba(255,209,102,.1);" title="Paso 6 — Producto vectorial">6</a>
+  <div class="step-dot-line"></div>
+  <a class="step-dot" href="#paso7" style="color:var(--s7);border-color:var(--s7);background:rgba(255,107,107,.1);" title="Paso 7 — Quiz">7</a>
+</nav>
+
+<main class="content">
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 1 — REPRESENTACIÓN DE UN VECTOR                          ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div id="paso1" class="step-banner slide-in" style="color:var(--s1);">
+  <div class="step-number">1</div>
+  <div class="step-info">
+    <div class="step-label">Paso 1 de 7</div>
+    <div class="step-title">Representación: Módulo · Dirección · Sentido · Recta de Acción</div>
+  </div>
+  <div class="step-tag">Fundamentos</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Un vector queda completamente definido por cuatro elementos. Ajustá los deslizadores para explorar cada uno de ellos en el gráfico interactivo.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon">📏</div>
+      <h4>Módulo</h4>
+      <p>La <em>longitud</em> de la flecha. Representa la magnitud de la cantidad vectorial. Siempre es positivo.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🧭</div>
+      <h4>Dirección</h4>
+      <p>La recta sobre la que actúa el vector (su soporte). Definida por el ángulo θ respecto al eje x.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">➡️</div>
+      <h4>Sentido</h4>
+      <p>Hacia dónde apunta la punta de la flecha sobre su recta de acción. Dos vectores pueden compartir dirección y tener sentidos opuestos.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">〰️</div>
+      <h4>Recta de Acción</h4>
+      <p>La línea infinita que contiene al vector. Visible en el gráfico como la línea dorada punteada.</p>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-label">Notación y módulo</div>
+    $$\vec{A} = A_x\,\hat{\imath} + A_y\,\hat{\jmath}
+      \qquad |\vec{A}| = \sqrt{A_x^2 + A_y^2}
+      \qquad \theta = \arctan\!\left(\tfrac{A_y}{A_x}\right)$$
+    <div class="formula-desc">
+      Donde $A_x = |\vec{A}|\cos\theta$ y $A_y = |\vec{A}|\sin\theta$ son las <strong>componentes cartesianas</strong>.
+    </div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>|A⃗| <input type="range" id="c1mag" min="30" max="130" value="90"/>
+    <strong id="c1magV">90</strong></label>
+    <label>θ° <input type="range" id="c1ang" min="0" max="360" value="40"/>
+    <strong id="c1angV">40°</strong></label>
+    <button class="btn-reset" onclick="initC1()">↺ Reset</button>
+  </div>
+  <div class="vec-demo">
+    <div class="vec-demo-label">① Vector — módulo, dirección, sentido, recta de acción</div>
+    <canvas id="c1" height="280"></canvas>
+  </div>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:-.3rem;">
+    🟡 Línea dorada = <strong>recta de acción</strong> (soporte).
+    🔵 Líneas punteadas cyan = <strong>componentes</strong> $A_x$ y $A_y$.
+    El arco en el origen muestra el ángulo θ.
+  </p>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 2 — VECTORES COLINEALES                                  ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="paso2" class="step-banner slide-in" style="color:var(--s2);">
+  <div class="step-number">2</div>
+  <div class="step-info">
+    <div class="step-label">Paso 2 de 7</div>
+    <div class="step-title">Suma y Resta de Vectores Colineales (misma recta de acción)</div>
+  </div>
+  <div class="step-tag">Collinear</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Cuando dos vectores comparten la misma recta de acción, la suma o resta es directa: se suman o restan
+  sus módulos según si tienen el mismo o distinto sentido.</p>
+
+  <div class="note-box">
+    <strong>Regla clave:</strong> Con A y B positivos indica el sentido →, y negativos ←.
+    El resultado R puede ser positivo (→) o negativo (←).
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-label">Suma / Resta colineal</div>
+    $$\vec{R} = \vec{A} + \vec{B} \quad\Rightarrow\quad R = A + B \text{ (mismo sentido)}$$
+    $$\vec{R} = \vec{A} - \vec{B} \quad\Rightarrow\quad R = A - B \text{ (sentidos opuestos)}$$
+    <div class="formula-desc">Si $R > 0$ el sentido resultante coincide con $\vec{A}$; si $R < 0$, es opuesto.</div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>A <input type="range" id="c2a" min="-120" max="120" value="80"/>
+    <strong id="c2aV">80</strong></label>
+    <label>B <input type="range" id="c2b" min="-120" max="120" value="50"/>
+    <strong id="c2bV">50</strong></label>
+    <button class="btn-reset" onclick="initC2()">↺ Reset</button>
+  </div>
+  <div class="vec-demo">
+    <div class="vec-demo-label">② Suma vectorial colineal — método cabeza a cola</div>
+    <canvas id="c2" height="230"></canvas>
+  </div>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:-.3rem;">
+    🔵 A⃗ — 🟠 B⃗ (colocado en la punta de A⃗) — 🩷 R⃗ (resultante, desplazada para visualizar)
+  </p>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 3 — DISTINTAS RECTAS DE ACCIÓN                          ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="paso3" class="step-banner slide-in" style="color:var(--s3);">
+  <div class="step-number">3</div>
+  <div class="step-info">
+    <div class="step-label">Paso 3 de 7</div>
+    <div class="step-title">Vectores en Distintas Rectas de Acción: Suma y Resta</div>
+  </div>
+  <div class="step-tag">Método triángulo</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Cuando los vectores tienen distintas direcciones se usa el <strong>método del triángulo</strong>:
+  el origen de $\vec{B}$ se coloca en la punta de $\vec{A}$. El vector resultante $\vec{R}$ va
+  del origen de $\vec{A}$ hasta la punta del $\vec{B}$ trasladado.</p>
+  <p>Para la <strong>resta</strong>, se invierte el sentido de $\vec{B}$ (se suma $-\vec{B}$).</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Por componentes cartesianas</div>
+    $$R_x = A_x \pm B_x \qquad R_y = A_y \pm B_y$$
+    $$|\vec{R}| = \sqrt{R_x^2+R_y^2} \qquad \theta_R = \arctan\!\left(\tfrac{R_y}{R_x}\right)$$
+    <div class="formula-desc">Este método funciona para <em>cualquier número</em> de vectores: se suman componente a componente.</div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>|A⃗| <input type="range" id="c3ma" min="20" max="110" value="80"/>
+    <strong id="c3maV">80</strong></label>
+    <label>θA° <input type="range" id="c3ta" min="0" max="360" value="35"/>
+    <strong id="c3taV">35°</strong></label>
+    <label>|B⃗| <input type="range" id="c3mb" min="20" max="110" value="65"/>
+    <strong id="c3mbV">65</strong></label>
+    <label>θB° <input type="range" id="c3tb" min="0" max="360" value="120"/>
+    <strong id="c3tbV">120°</strong></label>
+    <label style="gap:.4rem;color:var(--s3);font-weight:700;">
+      <input type="checkbox" id="c3sub"/> Resta (A⃗ − B⃗)
+    </label>
+    <button class="btn-reset" onclick="initC3()">↺ Reset</button>
+  </div>
+  <div class="vec-demo">
+    <div class="vec-demo-label" id="c3label">③ Suma vectorial — método triángulo</div>
+    <canvas id="c3" height="310"></canvas>
+  </div>
+  <div class="info-display" id="c3info"></div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 4 — MULTIPLICACIÓN POR ESCALAR                          ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="paso4" class="step-banner slide-in" style="color:var(--s4);">
+  <div class="step-number">4</div>
+  <div class="step-info">
+    <div class="step-label">Paso 4 de 7</div>
+    <div class="step-title">Multiplicación de un Vector por un Escalar</div>
+  </div>
+  <div class="step-tag">Escalar k</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Multiplicar un vector por un número real (escalar) $k$ modifica su módulo pero <em>no</em> su dirección,
+  salvo que $k < 0$, en cuyo caso el sentido se invierte.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card" style="border-color:rgba(6,214,160,.3)">
+      <div class="concept-icon" style="background:rgba(6,214,160,.1);font-size:1.5rem;">k &gt; 1</div>
+      <h4>Amplifica</h4>
+      <p>El vector crece en módulo manteniendo su sentido. El resultado apunta igual que A⃗.</p>
+    </div>
+    <div class="concept-card" style="border-color:rgba(6,214,160,.3)">
+      <div class="concept-icon" style="background:rgba(6,214,160,.1);font-size:1.5rem;">0 &lt; k &lt; 1</div>
+      <h4>Reduce</h4>
+      <p>El vector disminuye en módulo manteniendo su sentido.</p>
+    </div>
+    <div class="concept-card" style="border-color:rgba(247,37,133,.3)">
+      <div class="concept-icon" style="background:rgba(247,37,133,.1);font-size:1.5rem;">k &lt; 0</div>
+      <h4>Invierte sentido</h4>
+      <p>El vector cambia de sentido. El módulo se multiplica por |k|.</p>
+    </div>
+    <div class="concept-card" style="border-color:rgba(77,217,255,.3)">
+      <div class="concept-icon" style="background:rgba(77,217,255,.1);font-size:1.5rem;">k = 0</div>
+      <h4>Vector nulo</h4>
+      <p>El resultado es el vector nulo: módulo cero, sin dirección definida.</p>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-label">Producto escalar-vector</div>
+    $$k\vec{A} = (kA_x,\;kA_y) \qquad |k\vec{A}| = |k|\cdot|\vec{A}|$$
+    <div class="formula-desc">El ángulo θ se mantiene (si $k>0$) o se invierte en 180° (si $k<0$). Aplicación: velocidad relativa, escala de fuerzas.</div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>|A⃗| <input type="range" id="c4mag" min="20" max="100" value="70"/>
+    <strong id="c4magV">70</strong></label>
+    <label>θ° <input type="range" id="c4ang" min="0" max="360" value="30"/>
+    <strong id="c4angV">30°</strong></label>
+    <label>k <input type="range" id="c4k" min="-30" max="30" value="15" step="1"/>
+    <strong id="c4kV">1.5</strong></label>
+    <button class="btn-reset" onclick="initC4()">↺ Reset</button>
+  </div>
+  <div class="vec-demo">
+    <div class="vec-demo-label">④ k · A⃗ — Producto por escalar</div>
+    <canvas id="c4" height="280"></canvas>
+  </div>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:-.3rem;">
+    Vector punteado = A⃗ original · Vector sólido = k·A⃗. Observá cómo k negativo invierte el sentido.
+  </p>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 5 — PRODUCTO ESCALAR                                     ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="paso5" class="step-banner slide-in" style="color:var(--s5);">
+  <div class="step-number">5</div>
+  <div class="step-info">
+    <div class="step-label">Paso 5 de 7</div>
+    <div class="step-title">Producto Escalar (Dot Product) $\vec{A}\cdot\vec{B}$</div>
+  </div>
+  <div class="step-tag">Resultado: número</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>El producto escalar entre dos vectores devuelve un <strong>número real</strong> (no un vector).
+  Representa la "proyección mutua" de un vector sobre el otro, ponderada por sus módulos.</p>
+  <p>Su aplicación física más directa es el <strong>trabajo</strong>: $W = \vec{F}\cdot\vec{d} = Fd\cos\theta$.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Definición geométrica y algebraica</div>
+    $$\vec{A}\cdot\vec{B} = |\vec{A}|\,|\vec{B}|\cos\theta = A_xB_x + A_yB_y$$
+    <div class="formula-desc">
+      <strong>θ = 0°:</strong> $\cos 0 = 1$ → producto máximo (vectores paralelos).<br/>
+      <strong>θ = 90°:</strong> $\cos 90° = 0$ → producto nulo (vectores perpendiculares).<br/>
+      <strong>θ = 180°:</strong> $\cos 180° = -1$ → producto mínimo negativo (antiparalelos).
+    </div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>|A⃗| <input type="range" id="c5ma" min="20" max="110" value="80"/>
+    <strong id="c5maV">80</strong></label>
+    <label>θA° <input type="range" id="c5ta" min="0" max="360" value="20"/>
+    <strong id="c5taV">20°</strong></label>
+    <label>|B⃗| <input type="range" id="c5mb" min="20" max="110" value="70"/>
+    <strong id="c5mbV">70</strong></label>
+    <label>θB° <input type="range" id="c5tb" min="0" max="360" value="80"/>
+    <strong id="c5tbV">80°</strong></label>
+    <button class="btn-reset" onclick="initC5()">↺ Reset</button>
+  </div>
+  <div class="vec-demo">
+    <div class="vec-demo-label">⑤ Producto escalar — proyección de B⃗ sobre A⃗</div>
+    <canvas id="c5" height="290"></canvas>
+  </div>
+  <div id="c5info" style="font-family:var(--font-ui);font-size:.9rem;color:var(--s5);
+    background:var(--card-bg);border:1px solid var(--border);border-radius:8px;
+    padding:.65rem 1rem;margin-top:.5rem;"></div>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:.5rem;">
+    La <strong style="color:var(--gold)">línea dorada</strong> sobre A⃗ muestra la proyección de B⃗. El arco <strong style="color:var(--s5)">violeta</strong> es el ángulo θ entre los vectores.
+  </p>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 6 — PRODUCTO VECTORIAL                                   ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="paso6" class="step-banner slide-in" style="color:var(--s6);">
+  <div class="step-number">6</div>
+  <div class="step-info">
+    <div class="step-label">Paso 6 de 7</div>
+    <div class="step-title">Producto Vectorial (Cross Product) $\vec{A}\times\vec{B}$</div>
+  </div>
+  <div class="step-tag">Resultado: vector ⊥</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>El producto vectorial devuelve un <strong>vector perpendicular</strong> al plano que contiene a $\vec{A}$ y $\vec{B}$.
+  Su módulo mide el <em>área del paralelogramo</em> formado por los dos vectores.</p>
+  <p>Aplicaciones físicas clave: fuerza de Lorentz $\vec{F} = q\vec{v}\times\vec{B}$ y torque $\vec{\tau} = \vec{r}\times\vec{F}$.</p>
+
+  <div class="formula-box">
+    <div class="formula-label">Módulo y dirección — Regla de la mano derecha</div>
+    $$|\vec{A}\times\vec{B}| = |\vec{A}|\,|\vec{B}|\,\text{sen}\,\theta$$
+    $$\vec{A}\times\vec{B} = \begin{vmatrix}\hat{\imath}&\hat{\jmath}&\hat{k}\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}$$
+    <div class="formula-desc">
+      En 2D (plano xy): $\vec{A}\times\vec{B} = (A_xB_y - A_yB_x)\,\hat{k}$.<br/>
+      <strong>Mano derecha:</strong> dedos apuntan en $\vec{A}$, se curvan hacia $\vec{B}$, el pulgar indica la dirección de $\vec{A}\times\vec{B}$.
+    </div>
+  </div>
+
+  <div class="ctrl-row">
+    <label>|A⃗| <input type="range" id="c6ma" min="20" max="110" value="80"/>
+    <strong id="c6maV">80</strong></label>
+    <label>θA° <input type="range" id="c6ta" min="0" max="360" value="10"/>
+    <strong id="c6taV">10°</strong></label>
+    <label>|B⃗| <input type="range" id="c6mb" min="20" max="110" value="70"/>
+    <strong id="c6mbV">70</strong></label>
+    <label>θB° <input type="range" id="c6tb" min="0" max="360" value="75"/>
+    <strong id="c6tbV">75°</strong></label>
+    <button class="btn-reset" onclick="initC6()">↺ Reset</button>
+  </div>
+  <div class="vec-demo">
+    <div class="vec-demo-label">⑥ Producto vectorial — área del paralelogramo</div>
+    <canvas id="c6" height="300"></canvas>
+  </div>
+  <div id="c6info" style="font-family:var(--font-ui);font-size:.9rem;color:var(--s6);
+    background:var(--card-bg);border:1px solid var(--border);border-radius:8px;
+    padding:.65rem 1rem;margin-top:.5rem;"></div>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:.5rem;">
+    El área <strong>sombreada</strong> es el paralelogramo formado por A⃗ y B⃗. El círculo en el origen muestra si el vector resultante
+    sale (●) o entra (×) de la pantalla.
+  </p>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  PASO 7 — QUIZ CON PUNTAJE Y PDF                              ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+<div class="section-sep"></div>
+<div id="paso7" class="step-banner slide-in" style="color:var(--s7);">
+  <div class="step-number">7</div>
+  <div class="step-info">
+    <div class="step-label">Paso 7 de 7</div>
+    <div class="step-title">Quiz Final — ¡Ponete a Prueba! 🎯</div>
+  </div>
+  <div class="step-tag">Evaluación</div>
+</div>
+
+<div class="step-body fade-in">
+  <p>Respondé las 8 preguntas sobre todo lo que vimos en los pasos anteriores.
+  Al terminar podés ver el resultado detallado y descargar un <strong>PDF</strong> con tu puntaje.
+  Si acertás 7 o más... ¡te espera una sorpresa especial! 🎉</p>
+
+  <div class="quiz-wrapper" id="quizBox">
+    <div class="quiz-title">📝 Quiz de Vectores — 8 preguntas</div>
+    <div id="quizQuestions"></div>
+
+    <div id="quizControls" style="display:none;margin-top:1.5rem;">
+      <div class="quiz-score-bar"><div class="quiz-score-fill" id="scoreBar" style="width:0%"></div></div>
+      <div class="quiz-score-text" id="scoreText"></div>
+      <div id="congratsMsg" style="margin:.75rem 0;font-family:var(--font-ui);font-size:1.1rem;font-weight:700;color:#06d6a0;display:none;">
+        🎉 ¡Felicitaciones! Excelente desempeño. ¡Sos un crack de los vectores!
+      </div>
+      <button class="btn-quiz" onclick="resetQuiz()">↺ Reiniciar Quiz</button>
+      <button class="btn-quiz pdf" onclick="downloadPDF()">⬇ Descargar PDF</button>
+    </div>
+    <div id="quizSubmit" style="margin-top:1.5rem;">
+      <button class="btn-quiz" onclick="submitQuiz()">✓ Ver resultados</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<canvas id="quiz-confetti"></canvas>
+
+<footer class="page-footer">
+  <p>Física 5° Año — <strong>Prof. Javier Pereyra</strong> — Eje 0: Vectores</p>
+</footer>
+
+<!-- ================================================================
+     SCRIPTS
+================================================================ -->
+<script>
+const AXIS_COLOR = 'rgba(255,255,255,0.16)';
+const GRID_COLOR = 'rgba(255,255,255,0.05)';
+const COLORS = {
+  a: '#4dd9ff',
+  b: '#ff9f1c',
+  r: '#f72585',
+  alt: '#06d6a0',
+  gold: '#ffd166',
+  violet: '#c77dff'
+};
+
+function rad(deg){ return deg * Math.PI / 180; }
+function fmt(value, digits = 1){ return Number(value).toFixed(digits).replace(/\.0$/, ''); }
+function vec(mag, ang){
+  const t = rad(ang);
+  return { x: mag * Math.cos(t), y: mag * Math.sin(t), mag, ang };
+}
+function norm(v){ return Math.hypot(v.x, v.y); }
+function angleOf(v){ return (Math.atan2(v.y, v.x) * 180 / Math.PI + 360) % 360; }
+function setValue(id, value){ const el = document.getElementById(id); if (el) el.textContent = value; }
+function byId(id){ return document.getElementById(id); }
+
+function setupCanvas(id){
+  const canvas = byId(id);
+  if (!canvas) return null;
+  const width = Math.max(320, Math.floor(canvas.parentElement.clientWidth || 680));
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const height = Number(canvas.getAttribute('height')) || 280;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  canvas.style.width = width + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  return { canvas, ctx, width, height };
+}
+
+function clearStage(stage){
+  stage.ctx.clearRect(0, 0, stage.width, stage.height);
+  drawGrid(stage);
+}
+
+function drawGrid(stage){
+  const { ctx, width, height } = stage;
+  ctx.strokeStyle = GRID_COLOR;
+  ctx.lineWidth = 1;
+  for(let x = 0; x <= width; x += 30){
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+  }
+  for(let y = 0; y <= height; y += 30){
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+  }
+  ctx.strokeStyle = AXIS_COLOR;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(20, height / 2); ctx.lineTo(width - 20, height / 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(width / 2, 20); ctx.lineTo(width / 2, height - 20); ctx.stroke();
+}
+
+function mapPoint(stage, x, y){
+  return { x: stage.width / 2 + x, y: stage.height / 2 - y };
+}
+
+function drawArrow(stage, origin, vector, color, label, dashed){
+  const { ctx } = stage;
+  const end = mapPoint(stage, origin.x + vector.x, origin.y + vector.y);
+  const start = mapPoint(stage, origin.x, origin.y);
+  const ang = Math.atan2(-(end.y - start.y), end.x - start.x);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 3;
+  ctx.setLineDash(dashed ? [7,5] : []);
+  ctx.beginPath();
+  ctx.moveTo(start.x, start.y);
+  ctx.lineTo(end.x, end.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(end.x, end.y);
+  ctx.lineTo(end.x - 10 * Math.cos(ang - Math.PI / 6), end.y + 10 * Math.sin(ang - Math.PI / 6));
+  ctx.lineTo(end.x - 10 * Math.cos(ang + Math.PI / 6), end.y + 10 * Math.sin(ang + Math.PI / 6));
+  ctx.closePath();
+  ctx.fill();
+  if (label) {
+    ctx.font = '700 13px Rajdhani, sans-serif';
+    ctx.fillText(label, end.x + 8, end.y - 8);
+  }
+  ctx.restore();
+}
+
+function drawArc(stage, angle, radius){
+  const { ctx, width, height } = stage;
+  ctx.save();
+  ctx.strokeStyle = COLORS.gold;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(width / 2, height / 2, radius, 0, -rad(angle), true);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function initC1(){ byId('c1mag').value = 90; byId('c1ang').value = 40; drawC1(); }
+function drawC1(){
+  const mag = Number(byId('c1mag').value);
+  const ang = Number(byId('c1ang').value);
+  setValue('c1magV', fmt(mag));
+  setValue('c1angV', fmt(ang) + '°');
+  const stage = setupCanvas('c1'); if (!stage) return;
+  clearStage(stage);
+  const v = vec(mag, ang);
+  const ctx = stage.ctx;
+  const end = mapPoint(stage, v.x, v.y);
+  const center = mapPoint(stage, 0, 0);
+  ctx.save();
+  ctx.strokeStyle = COLORS.gold;
+  ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(25, end.y); ctx.lineTo(stage.width - 25, end.y); ctx.stroke();
+  ctx.strokeStyle = 'rgba(77,217,255,.45)';
+  ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(end.x, center.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+  ctx.restore();
+  drawArrow(stage, {x:0,y:0}, v, COLORS.a, 'A⃗');
+  drawArc(stage, ang, 34);
+}
+
+function initC2(){ byId('c2a').value = 80; byId('c2b').value = 50; drawC2(); }
+function drawC2(){
+  const a = Number(byId('c2a').value);
+  const b = Number(byId('c2b').value);
+  setValue('c2aV', fmt(a));
+  setValue('c2bV', fmt(b));
+  const stage = setupCanvas('c2'); if (!stage) return;
+  clearStage(stage);
+  const origin = { x: -120, y: 0 };
+  drawArrow(stage, origin, { x: a, y: 0 }, COLORS.a, 'A⃗');
+  drawArrow(stage, { x: origin.x + a, y: 0 }, { x: b, y: 0 }, COLORS.b, 'B⃗');
+  drawArrow(stage, { x: origin.x, y: -45 }, { x: a + b, y: 0 }, COLORS.r, 'R⃗');
+}
+
+function initC3(){ byId('c3ma').value = 80; byId('c3ta').value = 35; byId('c3mb').value = 65; byId('c3tb').value = 120; byId('c3sub').checked = false; drawC3(); }
+function drawC3(){
+  const a = vec(Number(byId('c3ma').value), Number(byId('c3ta').value));
+  const bBase = vec(Number(byId('c3mb').value), Number(byId('c3tb').value));
+  const sub = byId('c3sub').checked;
+  const b = sub ? { x: -bBase.x, y: -bBase.y } : bBase;
+  const r = { x: a.x + b.x, y: a.y + b.y };
+  setValue('c3maV', fmt(a.mag)); setValue('c3taV', fmt(a.ang) + '°');
+  setValue('c3mbV', fmt(bBase.mag)); setValue('c3tbV', fmt(bBase.ang) + '°');
+  byId('c3label').textContent = sub ? '③ Resta vectorial — método triángulo' : '③ Suma vectorial — método triángulo';
+  byId('c3info').textContent = `Rx = ${fmt(r.x)} · Ry = ${fmt(r.y)} · |R| = ${fmt(norm(r))} · θR = ${fmt(angleOf(r))}°`;
+  const stage = setupCanvas('c3'); if (!stage) return;
+  clearStage(stage);
+  drawArrow(stage, {x:-80,y:-30}, a, COLORS.a, 'A⃗');
+  drawArrow(stage, {x:-80 + a.x,y:-30 + a.y}, b, COLORS.b, sub ? '−B⃗' : 'B⃗');
+  drawArrow(stage, {x:-80,y:-30}, r, COLORS.r, 'R⃗');
+}
+
+function initC4(){ byId('c4mag').value = 70; byId('c4ang').value = 30; byId('c4k').value = 15; drawC4(); }
+function drawC4(){
+  const mag = Number(byId('c4mag').value);
+  const ang = Number(byId('c4ang').value);
+  const k = Number(byId('c4k').value) / 10;
+  setValue('c4magV', fmt(mag)); setValue('c4angV', fmt(ang) + '°'); setValue('c4kV', fmt(k));
+  const a = vec(mag, ang);
+  const scaled = vec(Math.abs(mag * k), k >= 0 ? ang : (ang + 180) % 360);
+  const stage = setupCanvas('c4'); if (!stage) return;
+  clearStage(stage);
+  drawArrow(stage, {x:0,y:0}, a, COLORS.a, 'A⃗', true);
+  drawArrow(stage, {x:0,y:0}, {x:scaled.x, y:scaled.y}, k >= 0 ? COLORS.alt : COLORS.r, 'k·A⃗');
+}
+
+function initC5(){ byId('c5ma').value = 80; byId('c5ta').value = 20; byId('c5mb').value = 70; byId('c5tb').value = 80; drawC5(); }
+function drawC5(){
+  const a = vec(Number(byId('c5ma').value), Number(byId('c5ta').value));
+  const b = vec(Number(byId('c5mb').value), Number(byId('c5tb').value));
+  setValue('c5maV', fmt(a.mag)); setValue('c5taV', fmt(a.ang) + '°');
+  setValue('c5mbV', fmt(b.mag)); setValue('c5tbV', fmt(b.ang) + '°');
+  const dot = a.x * b.x + a.y * b.y;
+  const theta = Math.abs((((b.ang - a.ang) + 540) % 360) - 180);
+  byId('c5info').textContent = `A·B = ${fmt(dot, 2)} · θ = ${fmt(theta)}° · proyección de B sobre A = ${fmt(dot / (a.mag || 1), 2)}`;
+  const stage = setupCanvas('c5'); if (!stage) return;
+  clearStage(stage);
+  drawArrow(stage, {x:0,y:0}, a, COLORS.a, 'A⃗');
+  drawArrow(stage, {x:0,y:0}, b, COLORS.violet, 'B⃗');
+  const projScale = dot / ((a.mag * a.mag) || 1);
+  drawArrow(stage, {x:0,y:0}, {x:a.x * projScale, y:a.y * projScale}, COLORS.gold, 'proj');
+}
+
+function initC6(){ byId('c6ma').value = 80; byId('c6ta').value = 10; byId('c6mb').value = 70; byId('c6tb').value = 75; drawC6(); }
+function drawC6(){
+  const a = vec(Number(byId('c6ma').value), Number(byId('c6ta').value));
+  const b = vec(Number(byId('c6mb').value), Number(byId('c6tb').value));
+  setValue('c6maV', fmt(a.mag)); setValue('c6taV', fmt(a.ang) + '°');
+  setValue('c6mbV', fmt(b.mag)); setValue('c6tbV', fmt(b.ang) + '°');
+  const cross = a.x * b.y - a.y * b.x;
+  byId('c6info').textContent = `|A×B| = ${fmt(Math.abs(cross), 2)} · dirección ${cross >= 0 ? '+k̂ (sale de la pantalla)' : '-k̂ (entra en la pantalla)'}`;
+  const stage = setupCanvas('c6'); if (!stage) return;
+  clearStage(stage);
+  const ctx = stage.ctx;
+  drawArrow(stage, {x:-20,y:-20}, a, COLORS.a, 'A⃗');
+  drawArrow(stage, {x:-20,y:-20}, b, COLORS.b, 'B⃗');
+  const p0 = mapPoint(stage, -20, -20);
+  const p1 = mapPoint(stage, -20 + a.x, -20 + a.y);
+  const p2 = mapPoint(stage, -20 + a.x + b.x, -20 + a.y + b.y);
+  const p3 = mapPoint(stage, -20 + b.x, -20 + b.y);
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,209,102,.16)';
+  ctx.strokeStyle = 'rgba(255,209,102,.5)';
+  ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.lineTo(p3.x,p3.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = COLORS.gold;
+  ctx.beginPath(); ctx.arc(stage.width / 2, stage.height / 2, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#071828';
+  ctx.font = '700 16px Rajdhani, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(cross >= 0 ? '●' : '×', stage.width / 2, stage.height / 2 + 1);
+  ctx.restore();
+}
+
+const quizData = [
+  { q: '¿Qué define completamente a un vector en esta unidad?', opts: ['Solo módulo', 'Módulo, dirección y sentido', 'Solo dirección', 'Módulo y color'], ans: 1 },
+  { q: 'Si dos vectores colineales tienen el mismo sentido, sus módulos...', opts: ['Se restan', 'Se dividen', 'Se suman', 'Se anulan'], ans: 2 },
+  { q: 'La resta A⃗ − B⃗ equivale a...', opts: ['A⃗ + (−B⃗)', 'B⃗ − A⃗', 'A⃗ · B⃗', 'A⃗ × B⃗'], ans: 0 },
+  { q: 'Si k es negativo en k·A⃗...', opts: ['El vector desaparece', 'Cambia de sentido', 'Pierde módulo', 'No cambia'], ans: 1 },
+  { q: 'Si A⃗·B⃗ = 0 y ambos no son nulos, entonces...', opts: ['Son paralelos', 'Son perpendiculares', 'Son iguales', 'Son opuestos'], ans: 1 },
+  { q: 'El producto escalar devuelve...', opts: ['Un vector', 'Una fuerza', 'Un número real', 'Un ángulo'], ans: 2 },
+  { q: 'El producto vectorial A⃗×B⃗ en 2D apunta...', opts: ['Sobre A⃗', 'Sobre B⃗', 'Perpendicular al plano', 'Siempre al eje x'], ans: 2 },
+  { q: 'El módulo de A⃗×B⃗ representa...', opts: ['La suma de módulos', 'El área del paralelogramo', 'La pendiente', 'La rapidez'], ans: 1 }
+];
+let quizAnswers = [];
+
+function buildQuiz(){
+  const box = byId('quizQuestions');
+  box.innerHTML = '';
+  quizAnswers = Array(quizData.length).fill(null);
+  quizData.forEach((item, qi) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'quiz-q';
+    const title = document.createElement('p');
+    title.textContent = `${qi + 1}. ${item.q}`;
+    wrap.appendChild(title);
+    const opts = document.createElement('div');
+    opts.className = 'quiz-opts';
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt';
+      btn.textContent = `${'ABCD'[oi]}) ${opt}`;
+      btn.addEventListener('click', () => {
+        quizAnswers[qi] = oi;
+        opts.querySelectorAll('.quiz-opt').forEach((node, idx) => node.style.borderColor = idx === oi ? 'var(--accent)' : 'var(--border)');
+      });
+      opts.appendChild(btn);
+    });
+    wrap.appendChild(opts);
+    box.appendChild(wrap);
+  });
+}
+
+function celebrate(){
+  const canvas = byId('quiz-confetti');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({length: 70}, () => ({ x: Math.random() * canvas.width, y: -20 - Math.random() * 200, s: 4 + Math.random() * 6, dx: -1 + Math.random() * 2, dy: 2 + Math.random() * 3, c: [COLORS.a, COLORS.b, COLORS.r, COLORS.alt, COLORS.gold][Math.floor(Math.random() * 5)] }));
+  let frame = 0;
+  (function draw(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach((p) => { ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.7); p.x += p.dx; p.y += p.dy; });
+    frame += 1;
+    if (frame < 90) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  })();
+}
+
+function submitQuiz(){
+  let score = 0;
+  quizData.forEach((item, idx) => { if (quizAnswers[idx] === item.ans) score += 1; });
+  byId('quizControls').style.display = 'block';
+  byId('quizSubmit').style.display = 'none';
+  byId('scoreBar').style.width = `${(score / quizData.length) * 100}%`;
+  byId('scoreText').textContent = `Puntaje: ${score} / ${quizData.length}`;
+  byId('congratsMsg').style.display = score >= 7 ? 'block' : 'none';
+  if (score >= 7) celebrate();
+}
+
+function resetQuiz(){
+  byId('quizControls').style.display = 'none';
+  byId('quizSubmit').style.display = 'block';
+  byId('scoreBar').style.width = '0%';
+  byId('scoreText').textContent = '';
+  byId('congratsMsg').style.display = 'none';
+  buildQuiz();
+}
+
+function downloadPDF(){
+  if (!window.jspdf) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let y = 18;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.text('Quiz de Vectores - Fisica 5to', 105, y, { align: 'center' });
+  y += 12;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.text(byId('scoreText').textContent || 'Puntaje no generado', 14, y);
+  y += 10;
+  quizData.forEach((item, idx) => {
+    const chosen = quizAnswers[idx];
+    const line = `${idx + 1}. ${item.q}`;
+    const answer = `Respuesta marcada: ${chosen == null ? 'Sin responder' : item.opts[chosen]} | Correcta: ${item.opts[item.ans]}`;
+    doc.text(line, 14, y, { maxWidth: 182 });
+    y += 6;
+    doc.text(answer, 18, y, { maxWidth: 178 });
+    y += 10;
+    if (y > 270) { doc.addPage(); y = 18; }
+  });
+  doc.save('quiz_vectores_fisica5.pdf');
+}
+
+window.initC1 = initC1;
+window.initC2 = initC2;
+window.initC3 = initC3;
+window.initC4 = initC4;
+window.initC5 = initC5;
+window.initC6 = initC6;
+window.submitQuiz = submitQuiz;
+window.resetQuiz = resetQuiz;
+window.downloadPDF = downloadPDF;
+
+window.addEventListener('resize', () => {
+  drawC1(); drawC2(); drawC3(); drawC4(); drawC5(); drawC6();
+}, { passive: true });
+window.addEventListener('load', () => {
+  initC1(); initC2(); initC3(); initC4(); initC5(); initC6(); buildQuiz();
+  [['c1mag','drawC1'],['c1ang','drawC1'],['c2a','drawC2'],['c2b','drawC2'],['c3ma','drawC3'],['c3ta','drawC3'],['c3mb','drawC3'],['c3tb','drawC3'],['c3sub','drawC3'],['c4mag','drawC4'],['c4ang','drawC4'],['c4k','drawC4'],['c5ma','drawC5'],['c5ta','drawC5'],['c5mb','drawC5'],['c5tb','drawC5'],['c6ma','drawC6'],['c6ta','drawC6'],['c6mb','drawC6'],['c6tb','drawC6']].forEach(([id, fn]) => {
+    const el = byId(id);
+    if (!el) return;
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', window[fn]);
+  });
+});
+
+</script>
+<script src="shared.js" defer></script>
+</body>
+</html>
+
