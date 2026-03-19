@@ -181,3 +181,109 @@ select {
     animation: none !important;
   }
 }
+
+/* ── Scroll-to-top button ── */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 180;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface, rgba(4,26,48,0.85));
+  border: 1px solid var(--border, rgba(77,217,255,0.2));
+  color: var(--accent, #4dd9ff);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s, border-color 0.2s;
+  backdrop-filter: blur(10px);
+}
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.scroll-top-btn:hover {
+  border-color: var(--border-h, rgba(77,217,255,0.5));
+  transform: translateY(-3px);
+}
+
+/* fade-in controlled by IntersectionObserver in shared.js */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .fade-in.visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Print styles ── */
+@media print {
+  .theme-toggle,
+  .nav-hamburger,
+  .scroll-top-btn,
+  .step-progress,
+  .btn-enter,
+  #welcome,
+  #starfield { display: none !important; }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .topnav {
+    position: static;
+    background: #fff !important;
+    border-bottom: 1px solid #ccc;
+    color: #000;
+  }
+
+  .nav-links a, .nav-home {
+    color: #000 !important;
+  }
+
+  .page-hero {
+    background: #f5f5f5 !important;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .page-title, .section-block h2, .page-eje {
+    color: #000 !important;
+    filter: none !important;
+  }
+
+  .formula-box, .example-box, .activity-box, .note-box, .concept-card {
+    background: #f9f9f9 !important;
+    border-color: #ccc !important;
+    break-inside: avoid;
+  }
+
+  .svg-figure {
+    background: #fff !important;
+    border-color: #ccc !important;
+    break-inside: avoid;
+  }
+
+  .page-footer {
+    background: #fff !important;
+    border-top: 1px solid #ccc;
+    color: #000 !important;
+  }
+
+  a { color: #000 !important; text-decoration: none !important; }
+}

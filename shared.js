@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   const sunSVG = '<path d="M12 3v1M12 20v1M3 12H2M22 12h-1M5.64 5.64l-.71-.71M19.07 19.07l-.71-.71M5.64 18.36l-.71.71M19.07 4.93l-.71.71M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z"/>';
   const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
@@ -71,9 +71,71 @@
     });
   }
 
+  function setupScrollTop() {
+    const btn = document.createElement("button");
+    btn.className = "scroll-top-btn";
+    btn.setAttribute("type", "button");
+    btn.setAttribute("aria-label", "Volver arriba");
+    btn.innerHTML = "&#8679;";
+    document.body.appendChild(btn);
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        btn.classList.add("visible");
+      } else {
+        btn.classList.remove("visible");
+      }
+    }, { passive: true });
+
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function setupFadeInObserver() {
+    const elements = document.querySelectorAll(".fade-in");
+    if (!elements.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  function setupCloseNavOutside() {
+    document.addEventListener("click", (e) => {
+      const nav = e.target.closest("nav");
+      if (!nav) {
+        document.querySelectorAll(".nav-links.open").forEach((menu) => {
+          menu.classList.remove("open");
+          const hamburger = menu.parentElement
+            ? menu.parentElement.querySelector(".nav-hamburger")
+            : null;
+          if (hamburger) {
+            hamburger.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupThemeToggle();
     setupNav();
     setupTables();
+    setupScrollTop();
+    setupFadeInObserver();
+    setupCloseNavOutside();
   });
 })();

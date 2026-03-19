@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Sitio de Física 5° Año — Prof. Javier Pereyra. Electricidad, Magnetismo, Circuitos, Electromagnetismo y Óptica con teoría interactiva, fórmulas y actividades."/>
+  <meta property="og:title" content="Física 5° Año | Prof. Javier Pereyra"/>
+  <meta property="og:description" content="Electricidad · Magnetismo · Circuitos · Electromagnetismo · Óptica — contenidos interactivos para 5° año."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>"/>
   <title>Física 5° Año | Prof. Javier Pereyra</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -238,7 +243,7 @@ body{
   color:var(--accent);font-size:1.5rem;cursor:pointer;
   position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);
 }
-@media(max-width:640px){
+@media(max-width:700px){
   .topnav{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
   .nav-brand{margin:0;flex:1}
   .nav-links{display:none;width:100%;padding-top:.5rem}
@@ -412,7 +417,7 @@ footer strong{color:var(--accent)}
 <!-- ======================================================
      THEME TOGGLE
 ====================================================== -->
-<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+<button type="button" class="theme-toggle" id="themeBtn" title="Cambiar modo">
   <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   <span id="themeLabel">Claro</span>
 </button>
@@ -426,7 +431,7 @@ footer strong{color:var(--accent)}
   <p class="welcome-sub">Electricidad &bull; Magnetismo &bull; Óptica</p>
   <div class="welcome-div"></div>
   <p class="welcome-prof">Profesor: <span>Javier Pereyra</span></p>
-  <button class="btn-enter" id="enterBtn" onclick="enterSite()">
+  <button type="button" class="btn-enter" id="enterBtn" onclick="enterSite()">
     <span>&#9654;&nbsp;&nbsp;Entrar al Curso</span>
   </button>
 </section>
@@ -447,7 +452,7 @@ footer strong{color:var(--accent)}
       <a href="electromagnetismo.html">Electromag.</a>
       <a href="optica.html">Óptica</a>
     </div>
-    <button class="nav-hamburger">&#9776;</button>
+    <button class="nav-hamburger" aria-label="Menú">&#9776;</button>
   </nav>
 
   <!-- MAIN -->
@@ -481,7 +486,7 @@ footer strong{color:var(--accent)}
             <!-- Vector A — floats -->
             <g style="animation:bounce-vec 3s ease-in-out infinite">
               <line x1="30" y1="120" x2="200" y2="48" stroke="#7ee8fa" stroke-width="3" marker-end="url(#v0g)"/>
-              <text x="112" y="72" fill="#7ee8fa" font-size="14" font-weight="bold" font-family="Rajdhani">A⃗</text>
+              <text x="112" y="72" fill="#7ee8fa" font-size="14" font-weight="bold" font-family="Rajdhani">A<tspan dy="-5" font-size="10">→</tspan></text>
             </g>
             <!-- components -->
             <line x1="30" y1="120" x2="200" y2="120" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="7,4" marker-end="url(#v0y)"/>
@@ -489,11 +494,11 @@ footer strong{color:var(--accent)}
             <!-- B -->
             <line x1="200" y1="48" x2="285" y2="90" stroke="#ff7eb3" stroke-width="2.5" marker-end="url(#v0r)"
                   style="animation:float-y 4s ease-in-out 1s infinite"/>
-            <text x="252" y="56" fill="#ff7eb3" font-size="13" font-weight="bold" font-family="Rajdhani">B⃗</text>
+            <text x="252" y="56" fill="#ff7eb3" font-size="13" font-weight="bold" font-family="Rajdhani">B<tspan dy="-5" font-size="9">→</tspan></text>
             <!-- angle -->
             <path d="M 68,120 A 38,38 0 0,0 55,93" stroke="#4dd9ff" stroke-width="1.2" fill="none"/>
             <text x="70" y="107" fill="#4dd9ff" font-size="11" font-family="Rajdhani">θ</text>
-            <text x="160" y="142" fill="rgba(77,217,255,.5)" font-size="10" font-family="Rajdhani">|A⃗| = √(Ax²+Ay²)</text>
+            <text x="160" y="142" fill="rgba(77,217,255,.5)" font-size="10" font-family="Rajdhani">|A<tspan dy="-4" font-size="7">→</tspan><tspan dy="4">| = √(Ax²+Ay²)</tspan></text>
           </svg>
         </div>
         <div class="card-body">
@@ -551,7 +556,7 @@ footer strong{color:var(--accent)}
           <h3 class="card-title">Fuerza Eléctrica y Campo</h3>
           <p class="card-desc">Cargas, Ley de Coulomb, campo eléctrico, potencial y capacitores.</p>
           <ul class="card-topics">
-            <li>Ley de Coulomb</li><li>Campo E⃗</li><li>Potencial V</li><li>Capacitores</li>
+            <li>Ley de Coulomb</li><li>Campo E<sup style="font-size:.7em;line-height:0">→</sup></li><li>Potencial V</li><li>Capacitores</li>
           </ul>
         </div>
         <span class="card-arrow" style="color:#ffd166;">&#8594;</span>
@@ -583,9 +588,9 @@ footer strong{color:var(--accent)}
         <div class="card-body">
           <span class="card-eje" style="color:#06d6a0;border-color:#06d6a0;">Eje 2 — Magnetismo</span>
           <h3 class="card-title">Campo Magnético</h3>
-          <p class="card-desc">Campo B⃗, magnetosfera terrestre, Biot-Savart y propiedades magnéticas de la materia.</p>
+          <p class="card-desc">Campo B<sup style="font-size:.7em;line-height:0">→</sup>, magnetosfera terrestre, Biot-Savart y propiedades magnéticas de la materia.</p>
           <ul class="card-topics">
-            <li>Vector B⃗</li><li>Fuerza de Lorentz</li><li>Magnetosfera</li><li>Ferro/Para/Dia</li>
+            <li>Vector B<sup style="font-size:.7em;line-height:0">→</sup></li><li>Fuerza de Lorentz</li><li>Magnetosfera</li><li>Ferro/Para/Dia</li>
           </ul>
         </div>
         <span class="card-arrow" style="color:#06d6a0;">&#8594;</span>
@@ -662,7 +667,7 @@ footer strong{color:var(--accent)}
               <line x1="200" y1="55" x2="200" y2="38" marker-end="url(#emA4)"/>
               <line x1="255" y1="55" x2="255" y2="38" marker-end="url(#emA4)"/>
             </g>
-            <text x="175" y="28" text-anchor="middle" fill="#ffd166" font-size="11" font-family="Rajdhani">Flujo Φ⃗</text>
+            <text x="175" y="28" text-anchor="middle" fill="#ffd166" font-size="11" font-family="Rajdhani">Flujo Φ<tspan dy="-4" font-size="8">→</tspan></text>
             <!-- EM wave right -->
             <g opacity=".7">
               <path d="M 310,55 Q 320,42 330,55 Q 340,68 350,55" fill="none" stroke="#4dd9ff" stroke-width="1.8"
@@ -835,11 +840,28 @@ footer strong{color:var(--accent)}
   draw();
 })();
 
+/* ── AUTO-SKIP WELCOME IF RETURNING ── */
+(function(){
+  if(localStorage.getItem('f5_visited')){
+    const w=document.getElementById('welcome');
+    const a=document.getElementById('app');
+    if(w) w.classList.add('hidden');
+    if(a) a.classList.remove('hidden');
+  }
+})();
+
+/* ── KEYBOARD: Enter/Space triggers enterSite ── */
+document.addEventListener('keydown',function(e){
+  const welcome=document.getElementById('welcome');
+  if(!welcome || welcome.classList.contains('hidden')) return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();enterSite();}
+});
+
 /* ── ENTER SITE ── */
 function enterSite(){
+  localStorage.setItem('f5_visited','1');
   document.getElementById('welcome').classList.add('hidden');
-  const app=document.getElementById('app');
-  app.classList.remove('hidden');
+  document.getElementById('app').classList.remove('hidden');
 }
 
 </script>

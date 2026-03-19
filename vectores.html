@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Vectores — Módulo, suma, resta, producto escalar y vectorial. Física 5° Año con simuladores interactivos."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>"/>
   <title>Vectores | Física 5° Año</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -75,7 +77,7 @@ body{font-family:var(--font-body);background:var(--bg0);color:var(--white);trans
   transform:scale(1.1);box-shadow:0 2px 12px rgba(77,217,255,.12);}
 .nav-links a:hover::after,.nav-links a.active::after{left:10%;right:10%}
 .nav-hamburger{display:none;background:none;border:none;color:var(--accent);font-size:1.4rem;cursor:pointer;}
-@media(max-width:640px){
+@media(max-width:700px){
   .topnav{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
   .nav-brand{margin:0;flex:1}.nav-links{display:none;width:100%;padding-top:.5rem}
   .nav-links.open{display:flex}.nav-hamburger{display:block}}
@@ -292,7 +294,7 @@ body{font-family:var(--font-body);background:var(--bg0);color:var(--white);trans
 <body>
 
 <!-- THEME TOGGLE -->
-<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+<button type="button" class="theme-toggle" id="themeBtn" title="Cambiar modo">
   <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   <span id="themeLabel">Claro</span>
 </button>
@@ -308,7 +310,7 @@ body{font-family:var(--font-body);background:var(--bg0);color:var(--white);trans
     <a href="electromagnetismo.html">Electromag.</a>
     <a href="optica.html">Óptica</a>
   </div>
-  <button class="nav-hamburger">&#9776;</button>
+  <button class="nav-hamburger" aria-label="Menú">&#9776;</button>
 </nav>
 
 <div class="breadcrumb">
@@ -837,7 +839,7 @@ function drawC1(){
   ctx.strokeStyle = 'rgba(77,217,255,.45)';
   ctx.beginPath(); ctx.moveTo(center.x, center.y); ctx.lineTo(end.x, center.y); ctx.lineTo(end.x, end.y); ctx.stroke();
   ctx.restore();
-  drawArrow(stage, {x:0,y:0}, v, COLORS.a, 'A⃗');
+  drawArrow(stage, {x:0,y:0}, v, COLORS.a, 'A\u2192');
   drawArc(stage, ang, 34);
 }
 
@@ -850,9 +852,9 @@ function drawC2(){
   const stage = setupCanvas('c2'); if (!stage) return;
   clearStage(stage);
   const origin = { x: -120, y: 0 };
-  drawArrow(stage, origin, { x: a, y: 0 }, COLORS.a, 'A⃗');
-  drawArrow(stage, { x: origin.x + a, y: 0 }, { x: b, y: 0 }, COLORS.b, 'B⃗');
-  drawArrow(stage, { x: origin.x, y: -45 }, { x: a + b, y: 0 }, COLORS.r, 'R⃗');
+  drawArrow(stage, origin, { x: a, y: 0 }, COLORS.a, 'A\u2192');
+  drawArrow(stage, { x: origin.x + a, y: 0 }, { x: b, y: 0 }, COLORS.b, 'B\u2192');
+  drawArrow(stage, { x: origin.x, y: -45 }, { x: a + b, y: 0 }, COLORS.r, 'R\u2192');
 }
 
 function initC3(){ byId('c3ma').value = 80; byId('c3ta').value = 35; byId('c3mb').value = 65; byId('c3tb').value = 120; byId('c3sub').checked = false; drawC3(); }
@@ -868,9 +870,9 @@ function drawC3(){
   byId('c3info').textContent = `Rx = ${fmt(r.x)} · Ry = ${fmt(r.y)} · |R| = ${fmt(norm(r))} · θR = ${fmt(angleOf(r))}°`;
   const stage = setupCanvas('c3'); if (!stage) return;
   clearStage(stage);
-  drawArrow(stage, {x:-80,y:-30}, a, COLORS.a, 'A⃗');
-  drawArrow(stage, {x:-80 + a.x,y:-30 + a.y}, b, COLORS.b, sub ? '−B⃗' : 'B⃗');
-  drawArrow(stage, {x:-80,y:-30}, r, COLORS.r, 'R⃗');
+  drawArrow(stage, {x:-80,y:-30}, a, COLORS.a, 'A\u2192');
+  drawArrow(stage, {x:-80 + a.x,y:-30 + a.y}, b, COLORS.b, sub ? '\u2212B\u2192' : 'B\u2192');
+  drawArrow(stage, {x:-80,y:-30}, r, COLORS.r, 'R\u2192');
 }
 
 function initC4(){ byId('c4mag').value = 70; byId('c4ang').value = 30; byId('c4k').value = 15; drawC4(); }
@@ -883,8 +885,8 @@ function drawC4(){
   const scaled = vec(Math.abs(mag * k), k >= 0 ? ang : (ang + 180) % 360);
   const stage = setupCanvas('c4'); if (!stage) return;
   clearStage(stage);
-  drawArrow(stage, {x:0,y:0}, a, COLORS.a, 'A⃗', true);
-  drawArrow(stage, {x:0,y:0}, {x:scaled.x, y:scaled.y}, k >= 0 ? COLORS.alt : COLORS.r, 'k·A⃗');
+  drawArrow(stage, {x:0,y:0}, a, COLORS.a, 'A\u2192', true);
+  drawArrow(stage, {x:0,y:0}, {x:scaled.x, y:scaled.y}, k >= 0 ? COLORS.alt : COLORS.r, 'k\u00B7A\u2192');
 }
 
 function initC5(){ byId('c5ma').value = 80; byId('c5ta').value = 20; byId('c5mb').value = 70; byId('c5tb').value = 80; drawC5(); }
@@ -898,8 +900,8 @@ function drawC5(){
   byId('c5info').textContent = `A·B = ${fmt(dot, 2)} · θ = ${fmt(theta)}° · proyección de B sobre A = ${fmt(dot / (a.mag || 1), 2)}`;
   const stage = setupCanvas('c5'); if (!stage) return;
   clearStage(stage);
-  drawArrow(stage, {x:0,y:0}, a, COLORS.a, 'A⃗');
-  drawArrow(stage, {x:0,y:0}, b, COLORS.violet, 'B⃗');
+  drawArrow(stage, {x:0,y:0}, a, COLORS.a, 'A\u2192');
+  drawArrow(stage, {x:0,y:0}, b, COLORS.violet, 'B\u2192');
   const projScale = dot / ((a.mag * a.mag) || 1);
   drawArrow(stage, {x:0,y:0}, {x:a.x * projScale, y:a.y * projScale}, COLORS.gold, 'proj');
 }
@@ -915,8 +917,8 @@ function drawC6(){
   const stage = setupCanvas('c6'); if (!stage) return;
   clearStage(stage);
   const ctx = stage.ctx;
-  drawArrow(stage, {x:-20,y:-20}, a, COLORS.a, 'A⃗');
-  drawArrow(stage, {x:-20,y:-20}, b, COLORS.b, 'B⃗');
+  drawArrow(stage, {x:-20,y:-20}, a, COLORS.a, 'A\u2192');
+  drawArrow(stage, {x:-20,y:-20}, b, COLORS.b, 'B\u2192');
   const p0 = mapPoint(stage, -20, -20);
   const p1 = mapPoint(stage, -20 + a.x, -20 + a.y);
   const p2 = mapPoint(stage, -20 + a.x + b.x, -20 + a.y + b.y);

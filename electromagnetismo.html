@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Electromagnetismo — Inducción de Faraday, Lenz, motores, generadores y espectro EM. Física 5° Año."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>"/>
   <title>Electromagnetismo | Física 5° Año</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -38,7 +40,7 @@
 <body>
 
 <!-- Theme Toggle -->
-<button class="theme-toggle" id="themeBtn" title="Cambiar modo">
+<button type="button" class="theme-toggle" id="themeBtn" title="Cambiar modo">
   <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   <span id="themeLabel">Claro</span>
 </button>
@@ -56,7 +58,7 @@
     <a href="electromagnetismo.html" class="active">Electromag.</a>
     <a href="optica.html">Óptica</a>
   </div>
-  <button class="nav-hamburger">&#9776;</button>
+  <button class="nav-hamburger" aria-label="Menú">&#9776;</button>
 </nav>
 <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span> Eje 4 — Electromagnetismo</div>
 
@@ -150,7 +152,7 @@
         <!-- Motion arrow -->
         <line x1="165" y1="100" x2="200" y2="100" stroke="#ffd166" stroke-width="2.5" marker-end="url(#indArr)"
               style="animation:svg-pulse 3s ease-in-out infinite"/>
-        <text x="182" y="90" fill="#ffd166" font-size="11" font-family="Rajdhani">v⃗</text>
+        <text x="182" y="90" fill="#ffd166" font-size="11" font-family="Rajdhani">v<tspan dy="-4" font-size="8">→</tspan></text>
 
         <!-- Flux arrows through coil — pulsing -->
         <g stroke="#ffd166" stroke-width="1.5"
@@ -403,9 +405,9 @@ function drawEMWave() {
   // Labels
   emCtx.font = '13px Rajdhani, sans-serif';
   emCtx.fillStyle = '#4dd9ff';
-  emCtx.fillText('E⃗', 10, 22);
+  emCtx.fillText('E\u2192', 10, 22);
   emCtx.fillStyle = '#ff7eb3';
-  emCtx.fillText('B⃗', 10, 42);
+  emCtx.fillText('B\u2192', 10, 42);
 
   // Propagation arrow
   emCtx.strokeStyle = 'rgba(255,255,255,0.4)';
